@@ -405,7 +405,12 @@ def screen():
     return text.value[: read.value]
 
 
-result = {"stream": type(getattr(sys.stdout, "buffer", sys.stdout).raw).__name__, "errors": []}
+buffer = getattr(sys.stdout, "buffer", sys.stdout)  # unbuffered (-u): the raw stream itself
+result = {
+    "stream": type(getattr(buffer, "raw", buffer)).__name__,
+    "buffered": hasattr(buffer, "raw"),
+    "errors": [],
+}
 with processes.on_null_device():
     for write in (
         lambda: print("inside-out", flush=True),
@@ -428,23 +433,39 @@ with open(sys.argv[1], "w", encoding="utf-8") as out:
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows console streams (_WindowsConsoleIO)")
-def test_on_null_device_on_a_windows_console_writes_nothing_there_and_raises_nothing(tmp_path: Path) -> None:
+@pytest.mark.parametrize("buffered", [True, False], ids=["buffered", "unbuffered"])
+def test_on_null_device_on_a_windows_console_writes_nothing_there_and_raises_nothing(
+    buffered: bool, tmp_path: Path
+) -> None:
     """NeuroGrid run in a console window (--jobs 1): sys.stdout and sys.stderr are console streams, which
     raise OSError when their descriptor is on the null device. Inside on_null_device neither a print nor a
     write to descriptors 1 and 2 reaches the console or raises (an exception there would end ICLabel as
     failed: a value that depends on the console); afterwards both streams write to the console again. The
-    console is a new one without a window (CREATE_NO_WINDOW); the probe reads its screen buffer. Before,
-    all four writes inside reached the console."""
+    console is a new one without a window (CREATE_NO_WINDOW); the probe reads its screen buffer. Both with
+    buffered streams and unbuffered ones (-u, PYTHONUNBUFFERED=1: sys.stdout.buffer is the console stream
+    itself); the probe gets the mode set, not the one of the shell that runs pytest. Before, all four writes
+    inside reached the console; and the probe itself failed under PYTHONUNBUFFERED=1 (AttributeError on
+    .raw, exit status 1)."""
     script, report = tmp_path / "probe.py", tmp_path / "report.json"
     script.write_text(CONSOLE_PROBE, encoding="utf-8")
+    env = {name: value for name, value in os.environ.items() if name != "PYTHONUNBUFFERED"}
+    if not buffered:
+        env["PYTHONUNBUFFERED"] = "1"
     subprocess.run(
         [sys.executable, str(script), str(report)],
+        env=env,
         creationflags=subprocess.CREATE_NO_WINDOW,
         timeout=120,
         check=True,
     )
     result = json.loads(report.read_text(encoding="utf-8"))
-    expected = {"stream": "_WindowsConsoleIO", "errors": [], "inside": False, "after": True}
+    expected = {
+        "stream": "_WindowsConsoleIO",
+        "buffered": buffered,
+        "errors": [],
+        "inside": False,
+        "after": True,
+    }
     assert result == expected, result
 
 

@@ -382,6 +382,12 @@ Treiber ein minimales Umfeld ohne `NODE_OPTIONS`, `PLAYWRIGHT_*`, `PW_*` (A-85).
 32. **Schwere Testläufe nicht parallel:** Zwei gleichzeitige pytest-Läufe auf diesem Rechner ließen
     `test_quality_review_p3.py::test_one_recording_with_jobs_4_equals_jobs_1` (Grenze 120 s) mit 138 s, 155 s bzw. 199 s
     scheitern; allein dauert er 75–90 s. Python-Versionen nacheinander prüfen (4.7.18) [D].
+33. **Ungepufferte Ströme (`-u`, `PYTHONUNBUFFERED=1`):** Dann ist `sys.stdout.buffer` der rohe Strom selbst, auf einer
+    Windows-Konsole `_WindowsConsoleIO` ohne `.raw`. Kindprozesse der Tests erben die Variable aus der Shell: die
+    Konsolenprobe von `test_on_null_device_on_a_windows_console_writes_nothing_there_and_raises_nothing` endete so mit
+    Exitcode 1 (`AttributeError`), sobald pytest mit `PYTHONUNBUFFERED=1` lief, einzeln wie im vollen Lauf; die CI setzt
+    die Variable nicht. Seit dem 29.11.2026 liest die Probe den rohen Strom in beiden Modi, und der Test setzt den Modus
+    für die Probe selbst (`[buffered]`, `[unbuffered]`) [G].
 
 ---
 
@@ -2040,7 +2046,8 @@ Suite im Zweig. Linux lief lokal nie (D-09); jeder Linux-Beleg kam erst aus der 
   `test_on_null_device_keeps_native_output_of_library_code_off_the_console`,
   `test_onnxruntime_logs_nothing_to_the_console_inside_on_null_device` (echtes onnxruntime auf VERBOSE),
   `test_on_null_device_on_a_windows_console_writes_nothing_there_and_raises_nothing` (nur Windows: Konsole mit
-  `CREATE_NO_WINDOW`, liest den Bildschirmpuffer), `test_a_window_that_runs_out_of_descriptors_changes_nothing[copy|null]`;
+  `CREATE_NO_WINDOW`, liest den Bildschirmpuffer; seit dem 29.11.2026 `[buffered|unbuffered]`, 1.6 Punkt 33),
+  `test_a_window_that_runs_out_of_descriptors_changes_nothing[copy|null]`;
   in `tests/unit/test_quality_sample.py` `test_onnxruntime_runs_inside_on_null_device`; in
   `tests/integration/test_worker_console.py` `test_the_failure_message_shows_the_offending_console_lines`.
 
