@@ -1,8 +1,10 @@
 # NeuroGrid – Nachbau-Anleitung (technisch)
 
 Diese Anleitung beschreibt, wie NeuroGrid von null auf einem eigenen Windows-11-Rechner wieder aufgebaut wird:
-Werkzeuge, Umgebungen, Repository, Arbeitsweise, Phasen P0–P6 und P9, Prüfwerkzeuge, Testkorpus und Downloads. Sie ist
+Werkzeuge, Umgebungen, Repository, Arbeitsweise, Phasen P0–P9 und P11, Prüfwerkzeuge, Testkorpus und Downloads. Sie ist
 technisch; Geschäftsinhalte der PRD stehen hier nicht (A-01). Verweise auf die PRD nennen nur Abschnittsnummern.
+
+**Stand P8:** Zweig `dev`, Commits `23b10d2` und `eccd800` (29.11.2026): Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll (4.12). CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958).
 
 **Stand P9:** Zweig `dev`, Commit `5596a8d` (02.11.2026): P9 vor P7 und P8 (D-13, D-19) nach den Bereichen Register,
 Neueinwilligung, Paket und Vergleich (Freeze `159539d`), den Merges `c00475b`, `cd08106`, `74db563`, `cc7bc9c` mit
@@ -63,7 +65,7 @@ nachstellen (1.6 Punkt 20–22).
 |---|---|---|
 | Repository `https://github.com/Ammxri/neurogrid` (D-15, 26.10.2026) | CI, Linux (D-07, D-09, D-15) | angelegt und öffentlich; `dev` wird gepusht, CI läuft (4.7.9, 4.7.12, 4.7.16, 4.7.19) [G]; Merge auf `main`, Tag und Release erst nach G1 |
 | die PRD selbst (PDF, privat) | nur für die Planung; liegt in `.local/prd/`, nie versioniert (A-01) | beim Projektverantwortlichen |
-| Normtexte GB/T 47127, YY/T 2029, ISO/IEC TS 27571 | P7, P8, P10 (D-02, A-55) | nicht vorhanden |
+| Normtexte GB/T 47127, YY/T 2029, ISO/IEC TS 27571 | P7, P8, P10 (D-02, A-55) | GB/T 47127 seit 09.11.2026 und YY/T 2029 seit 29.11.2026 lokal in `.local/normen/` (nie versioniert); ISO/IEC TS 27571 nicht vorhanden |
 | Konten: Gitee, PyPI/TestPyPI (Trusted Publishing) | Spiegel, Veröffentlichung (D-07, D-15) | nicht bekannt; weder Projektdokumente noch Faktenbasis belegen ein angelegtes Konto [NV] |
 | Freigabe von Downloads außerhalb D-06 | CC-BY-4.0-Rechtstext, npm/jsr-Lizenzdateien des Validators (D-15); LGPL-3.0/GPL-3.0-Texte für isomorphic-git (D-16); URL-Liste der acht übrigen Lücken (D-17) | freigegeben und abgelegt (`LICENSES/`, `license-gate/third_party/`, `license-gate/licence_texts.toml`; D-15/D-16 in 4.7.7) [G] |
 | Entscheidung zu den übrigen fehlenden Lizenztexten | Pakete im dist von hed-validator, hash-wasm (Brumme, argon2), `@jspm/core`, libaec/libsz im Linux-h5py-Wheel, Bibliotheken von python-build-standalone, focus-visible und material-design-color der Doku | entschieden (D-17, 27.10.2026); `license-gate/known_missing.toml` ist leer |
@@ -3090,6 +3092,85 @@ alte Sitzung verwirft; er versucht es selbst weiter.
 
 Ergebnis am 13.11.2026: `ci-integration` 43405451313 auf 024c737 grün (FORTSCHRITT, Verlauf 2026-11-13).
 
+### 4.12 P8 – YY/T 2029 (2026-11-29)
+
+#### 4.12.1 Normtext und Inventar
+
+Den Normtext YY/T 2029—2026 legt der Projektverantwortliche nach `.local/normen/` (unversioniert). pdftotext verliert
+die chinesischen Zeichen; ausgelesen wird deshalb mit pypdf nach `.local/normen/YYT-2029-2026.compact.txt` [R].
+
+Das Inventar steht in `.local/p8/inventory.md`:
+- 81 Zeilen Y-01 bis Y-81 aus den Kapiteln 4 bis 7, je Zeile Klausel, Verbalform (应, 宜, 可, dazu 建议 und 需),
+  Phase, Einstufung (A, S, M, K) und Regel-ID;
+- die Zählung für das Abdeckungsmaß;
+- die Auslegungsfragen AF-1 bis AF-14.
+
+Ins Repository kommen nur Klauselnummern und eigene Kurztexte (A-55); der Wächter in
+`tests/unit/test_norm_independence.py` vergleicht das lokal (A-122).
+
+#### 4.12.2 Aufbau
+
+| Teil | Datei | Inhalt |
+|---|---|---|
+| Regelpaket | `src/neurogrid/rulepacks/yyt2029.yaml` | 78 Regeln, `0.2.0-draft`, `source_status: inventory`, `norm: true` |
+| Prüfungen | `src/neurogrid/checks/yyt2029.py` | 15 Prüfungen: Metadatenformat, Signaltyp, Abtastrate, Auflösung, Netzbrummen, Grundrauschen, Werte und Zeiten der Labels, Labels je Datei, Vokabular, Zeitdifferenz, Abweichungsrate, Ausrichtung, Rollen, Zugriffsprotokoll |
+| Messung | `src/neurogrid/quality/noise.py`, `quality/stream.py` | 8.2.2 a und b im Signal-Durchlauf, nur mit `QualitySettings.system_noise` |
+| Vault | `src/neurogrid/model/access.py`, `vault/ledger.py`, `cli.py` | `format_version` 2, Feld `terminal` aus `NEUROGRID_TERMINAL`, `stored()` für den Hash |
+| Konfiguration | `src/neurogrid/config.py` | `[annotation] reference_onset_column`, `reference_duration_column`, `alignment_onset_column` |
+| Texte | `report/i18n/{en,zh,de}.yaml`, `docs/_data/checks.{en,zh}.yaml`, `interpretation_questions.yaml` | Prüftitel, Gründe, Messgrößen, IQ-006 bis IQ-018 |
+| Tests | `tests/rules/yyt2029_setups.py`, `tests/integration/test_p8_yyt2029.py`, `tests/unit/test_quality_noise.py`, `tests/unit/vault/test_ledger_terminal.py`, `tests/fixtures/rulepacks/draftpack.yaml` | siehe 4.12.4 |
+
+#### 4.12.3 Benutzung
+
+Aus dem Projektordner [R]:
+```powershell
+$env:NEUROGRID_TERMINAL = "WS-07"
+& .\.venv\Scripts\neurogrid.exe check <Datensatz> --rulepack yyt2029 --evidence <evidence.yaml> --out <Arbeitsordner>\results.json
+```
+
+- Die Werte des Herstellers stehen in `neurogrid.toml`, etwa `[rules."YYT2029-ACQ-015".params]` mit
+  `max_uvrms = 5`. Ohne Wert ist die Regel nicht prüfbar, der Befund nennt den Messwert.
+- Für 8.3.2 und 8.3.3 nennt `[annotation]` die Spalten der Ereignistabelle mit Referenzbeginn, Referenzdauer und
+  der Zeit des zweiten Systems.
+- Halbautomatische Regeln brauchen ein Dokument in `evidence.yaml` (Status `provided`); bedingte Klauseln den
+  Status `not_applicable` mit Begründung.
+
+Erwartet [G]: Abdeckung `yyt2029` 98,1 % im Bericht; mit allen Nachweisen, den Spalten und einem Vault bewertet ein
+Lauf jede Regel, zwei Läufe sind bytegleich (`test_complete_run_is_byte_identical_and_judges_every_rule`).
+
+#### 4.12.4 Tests
+
+- `tests/rules/test_builtin_rules.py`: ein positiver und ein negativer Fall je Regel, für die halbautomatischen
+  Regeln mit und ohne Dokument (Setups in `tests/rules/yyt2029_setups.py`); 217 Fälle.
+- `tests/rules/test_thresholds_overridable.py` (MET-02): Wirkungsfall je Parameter; für Parameter mit Standard „nicht
+  angegeben“ gibt der erste Lauf einen Wert an, den die Fixture einhält (`STATED_BASES`).
+- `tests/unit/test_quality_noise.py`: Sinus bekannter Amplitude, größte Harmonische, weißes Rauschen bekannter
+  Dichte, Band zwischen den Harmonischen, Neustart nach unbrauchbaren Abtastwerten, Sinus außerhalb des Bands.
+- `tests/unit/vault/test_ledger_terminal.py`: Version 2 mit Terminal, Protokoll aus Version-1-Ereignissen läuft weiter,
+  Regel je Version, ungültiges Terminal beendet das Kommando vor dem Schreiben, Schema.
+- `tests/integration/test_p8_yyt2029.py`: Form und Abdeckung des Pakets, vollständiger Lauf über die
+  Kommandozeile, Bericht zh und en.
+- `tests/integration/test_placeholder_pack.py` (umbenannt aus `test_yyt2029_scaffold.py`) und die Querschnittstests
+  von P6 und P9 prüfen die Platzhalter-Mechanik mit `tests/fixtures/rulepacks/draftpack.yaml`.
+
+Fallen:
+- In der Bash-Umgebung von Windows schlucken Heredocs Backslashes. Editierskripte deshalb als Datei schreiben und
+  mit `python -I <Datei>` laufen lassen [R].
+- scipy beim Import des Rauschmoduls löste in Workern die WMI-Abfrage aus
+  (`tests/integration/test_worker_console.py`); deshalb wird scipy erst beim Gebrauch geladen.
+- Der Metatest MET-02 verlangt für jeden neuen Parameter einen Wirkungsfall. Vor dem Push also auch
+  `tests/rules/test_thresholds_overridable.py` laufen lassen, nicht nur die Regelfälle.
+- Ein Wirkungsfall darf seine Konfiguration nicht in eine Fixture schreiben: `.neurogrid` der Fixture ist nur für
+  Setups mit Vault das Ziel (`VAULT_SETUPS`).
+
+#### 4.12.5 Stand heute und was offen ist
+
+- Die Annahmen A-118 bis A-123 warten auf STOPP G2.
+- Datensätze mit echten Referenz- und Zweitsystemzeiten gibt es hier nicht; die Tests nutzen synthetische
+  Ereignistabellen.
+- Der Wächter gegen den Normwortlaut läuft nur lokal (die CI hat keine Normtexte); vor jedem Release lokal laufen
+  lassen.
+
 ---
 
 ## 5 Prüfwerkzeuge (`tools/`)
@@ -3593,6 +3674,16 @@ Werkzeug-Befehle: Abschnitt 5. Prüfbefehle je Phase: 4.0.
 - [ ] `report --format dossier` (PDF-Browser nötig) → `dossier.pdf`, zwei Bauten ohne `--config` bytegleich
 - [ ] CI auf dem Endstand von P9 (`5596a8d`): grün (`ci` 41447040471, `offline` 41447040492, `ci-integration` 41447040527)
 - [ ] `tests/unit/test_norm_independence.py` grün (neue Nennungen der Norm in `KNOWN`)
+
+**P8 (4.12)**
+- [ ] `.local/normen/` enthält YY/T 2029-2026; `tests/unit/test_norm_independence.py` läuft lokal ohne Skip grün
+- [ ] `yyt2029` lädt mit 78 Regeln, `source_status: inventory`; Abdeckung 98,1 % im Bericht zh und en
+- [ ] `tests/rules/test_builtin_rules.py -k YYT2029` (217) und `tests/rules/test_thresholds_overridable.py` grün
+- [ ] `tests/integration/test_p8_yyt2029.py`, `test_placeholder_pack.py`, `tests/unit/test_quality_noise.py`,
+      `tests/unit/vault/test_ledger_terminal.py` grün
+- [ ] `gen_schemas.py --check` (access_event mit `terminal`) und `gen_docs.py --check` → Exit 0
+- [ ] `check_matrix_coverage.py` → „P8: schließt 6 ab, trägt zu 0 bei“
+- [ ] CI auf dem Endstand von P8 (`eccd800`): ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)
 
 **Nur mit dem Projektverantwortlichen (offen, STOPP G1)**
 - [x] Entscheidung zu den acht Lücken in `known_missing.toml` (D-17); fehlende Lizenztexte abgelegt (D-15, D-16,

@@ -2056,3 +2056,138 @@ der Seite der Regelpakete, alle mit Status `open`:
 - Objekte und Dateien erscheinen pseudonym wie jeder Name eines Rohordners.
 - Werte aus den Daten als Teilschlüssel oder Liste entfallen, etwa eine ParticipantId.
 - Freigabe: freigegeben mit D-23 (13.11.2026).
+
+## Annahmen aus der Umsetzung von P8
+
+**A-118 Regelpaket `yyt2029`: Umfang, Schweregrad, Platzhalterregel** (RP-02, RP-03, RP-10, V-02; Normtext seit
+29.11.2026 lokal in `.local/normen/`, Inventar `.local/p8/inventory.md`).
+- **Inventar:** 81 Zeilen Y-01 bis Y-81 aus den Kapiteln 4 bis 7 (Anforderungen); Kapitel 8 enthält die
+  Prüfmethoden, Anhang A ist informativ.
+- **Paket:** Version `0.2.0-draft`, `source_status: inventory`, `norm: true`, 78 Regeln `YYT2029-<PHASE>-NNN` in
+  Klauselreihenfolge je Phase (STO 10, ACQ 38, PROC 12, ANN 14, ACC 4).
+  - Kapitel 4 und 7.1 bis 7.7 sind storage, 7.8 und 7.9 access, 6.6 (Ausrichtung) processing.
+  - Die Platzhalterregel von P6 entfällt: Die Norm nennt keine Mindest-Abtastrate, und 5.1.2 betrifft den Aufbau
+    der Elektroden. Die ID YYT2029-ACQ-001 trägt jetzt die erste Inventarregel der Phase.
+- **Schweregrad (RP-03):**
+  - 应 → error, 宜 → warning.
+  - 建议 und 需 sind keine Verbalformen nach GB/T 1.1: 建议 wie 宜, 需 wie 应 (IQ-006).
+  - **Lesart zur Freigabe:** Die drei reinen Erlaubnisse (可) in Kapitel 4, 6.4 und 6.5.3 bekommen keine Regel. Sie
+    haben keinen Prüfinhalt; eine Hinweisregel nach dem Wortlaut von RP-03 bestünde immer (IQ-007, Option b).
+  - Ergebnis: 71 Fehler- und 7 Warnungsregeln.
+- **Titel:** eigene Kurztexte en und zh, nie der Wortlaut der Norm (A-55, A-122). Halbautomatische Regeln tragen
+  den Zusatz „(document)“/„（文件）“, manuelle „(evidence)“/„（证明材料）“.
+- Freigabe: offen (STOPP G2).
+
+**A-119 Einstufung und Abdeckungsmaß** (RP-05, RP-07).
+- **Halbautomatisch (`evidence.document`, A-15):** jede Pflicht, etwas aufzuzeichnen, zu beschreiben oder
+  anzugeben. Die Norm prüft diese Klauseln durch Durchsicht der Unterlagen (8.2.1, 8.2.3, 8.2.4, 8.3.1, 8.4).
+  NeuroGrid prüft, dass das Dokument vorhanden ist, kein Link ist und sein Hash stimmt, nicht seinen Inhalt.
+- **Manuell:** Pflichten mit einem Urteil über das Getane (Kapitel 4 nach YY/T 1833.2, 5.3.4, 6.1, 6.2, 6.3, 6.5.3,
+  6.5.5, 6.7, 7.3, 7.8 Abweisung unbefugter Zugriffe). YY/T 1833.2 liegt nicht vor; Kapitel 4 bleibt deshalb manuell.
+- **Automatisch:**
+  - aus den Daten: Metadatenformat (BIDS oder GB/T 47127, IQ-018), Signaltyp, Abtastrate und Auflösung jedes
+    EEG-Kanals (IQ-017), Geschlecht und Alter (`ai.demographics_complete`), Werte und Zeiten der Labels, Labels in
+    jeder Datei eines annotierten Datensatzes, Labels außerhalb des Vokabulars (IQ-011), Zugriffsprotokoll;
+  - die Prüfmethoden von Kapitel 8 (A-120).
+  - 7.8 Rollen ist halbautomatisch über das Rollenregister von NeuroVault (A-93).
+- **Bedingte Klauseln** (invasiv oder nicht invasiv, „wo anwendbar“): Status `not_applicable` mit Begründung in
+  `evidence.yaml`; keine eigene Einstellung für den Elektrodentyp.
+- **Verteilung:** error halbautomatisch 51, error automatisch 12, error manuell 8, warning automatisch 3, warning
+  halbautomatisch 2, warning manuell 2.
+- **Abdeckung:** 53 Muss-Klauseln (mit mindestens einer Fehlerregel). Nach A-16 zählt eine Klausel mit mindestens
+  einer nicht manuellen Fehlerregel: 52 von 53 = 98,1 % (nur Kapitel 4 manuell). In der strengen Lesart (alle
+  Fehlerregeln der Klausel nicht manuell) 45 von 53 = 84,9 % (nicht: 4, 5.3.4, 6.1, 6.2, 6.3, 6.5.3, 6.7, 7.8).
+  Der Bericht zeigt das Maß nach A-16.
+- Freigabe: offen (STOPP G2).
+
+**A-120 Prüfmethoden von Kapitel 8** (RP-06, MET-02).
+- **Allgemein:**
+  - Die Werte, mit denen die Norm vergleicht, gibt der Hersteller an. NeuroGrid führt sie als Regelparameter in
+    `neurogrid.toml`, Standard −1 = nicht angegeben: Die Regel ist dann nicht prüfbar (`yyt2029.no_stated_value`),
+    der Befund nennt den Messwert.
+  - Vollerhebung statt einer zufälligen Stichprobe von mindestens 10 % (8.1, 8.3.2): alle Datendateien und alle
+    Annotationen, damit das Ergebnis deterministisch bleibt (NG-N03, IQ-008).
+- **8.2.2 a Netzbrummen** (YYT2029-ACQ-014, `max_uvpp`, `max_uv2_per_hz`): an den EEG-Kanälen jeder Aufnahme,
+  Welch-Spektrum der Segmente von M07 (2 s, periodisches Hann, ohne Überlappung), größter Wert im Bereich ± 1 Hz um
+  die Grundfrequenz und jede Harmonische unter fs/2; Spitze-Spitze µVpp = 4·√P/Σw, Dichte µV²/Hz = 2·P/(fs·Σw²);
+  je Kanal der größte Wert über die Harmonischen (IQ-009).
+- **8.2.2 b Grundrauschen** (ACQ-015, `max_uvrms`): Effektivwert nach einem Butterworth-Bandpass 4. Ordnung im
+  breitesten Intervall in [0,75; 0,95]·fs/2, das 2 Hz Abstand zu jeder Harmonischen hält (mindestens 1 Hz breit,
+  sonst nicht prüfbar); Filter blockweise mit fortgeführtem Zustand, Neustart nach unbrauchbaren Abtastwerten
+  (IQ-010).
+  - Beide Messungen laufen im Signal-Durchlauf und nur, wenn eine Regel sie braucht (`QualitySettings.system_noise`);
+    M07 bleibt bitgleich. scipy wird erst beim Gebrauch geladen, damit Worker unter Windows kein WMI abfragen.
+- **8.3.2.1 Zeitdifferenz** (ANN-009, `max_s`): Labels ohne Dauer; ΔT = |Onset − Referenzzeit| aus der Spalte
+  `[annotation] reference_onset_column`; berichtet werden größter, kleinster und mittlerer Wert, verglichen der
+  größte (IQ-014, IQ-015).
+- **8.3.2.2 Abweichungsrate** (ANN-010, `max_onset_s`, `max_offset_s`, `max_rate_percent`): Labels mit Dauer
+  gegen Referenzbeginn und -dauer (`reference_duration_column`); Abweichung von Beginn und Ende und die Rate
+  |Dauer − Referenzdauer| / Referenzdauer.
+- **8.3.3 Ausrichtung** (PROC-008, `max_abs_mean_s`, `max_variance_s2`): Fehlerreihe e = Zeit des zweiten Systems
+  (`alignment_onset_column`) − Onset; |Mittelwert| und Varianz (Grundgesamtheit) gegen die angegebenen Werte
+  (IQ-016).
+  - Ohne gesetzte Spalte sind die drei Regeln nicht prüfbar (`yyt2029.column_not_set`).
+- **Ereignistabellen:** BIDS `events.tsv` oder die Ereignistabellen von GB/T 47127.
+- **Wirkung der Parameter (MET-02):** Jeder der neun Parameter hat einen Wirkungsfall: ein angegebener Wert, den die
+  Fixture einhält, und ein strengerer. Der Metatest verlangte das, die CI auf 23b10d2 fand die Lücke, eccd800 schließt
+  sie.
+- Freigabe: offen (STOPP G2).
+
+**A-121 Terminal im Zugriffsprotokoll** (NV-F03; YY/T 2029 7.9).
+- **Vier Angaben:** Die Norm verlangt Angaben zum Zugreifenden, zur Zeit, zum Terminal und zum Vorgang. NeuroVault
+  hatte Rolle, Zeit, Aktion und Objekte.
+- **Neu:**
+  - `format_version` 2 der Zugriffsereignisse mit dem Feld `terminal`;
+  - der Wert kommt aus der Umgebungsvariable `NEUROGRID_TERMINAL` (Muster wie die Rolle) und wird nie aus dem System
+    gelesen (kein Rechnername, A-51);
+  - ein ungültiger Wert beendet das Kommando, bevor etwas geschrieben wird (`vault.terminal_invalid`).
+- **Kompatibilität:** Ereignisse der Version 1 haben kein Feld `terminal` und bleiben gültig. Der Hash geht über das
+  gespeicherte Objekt, ein bestehendes Protokoll läuft weiter. Das Schema legt mit `allOf` fest: Version 1 ohne
+  Terminal, ab Version 2 Pflicht.
+- **Anzeige:** `vault log` zeigt das Terminal; nicht gesetzt erscheint „–“. Schema und Doku (vault, configuration,
+  `.env.example`) sind ergänzt.
+- **Prüfung:** YYT2029-ACC-004 zählt die Ereignisse vor dem Stichtag (`event_cut`), denen Rolle oder Terminal
+  fehlt. Ohne Vault ist die Regel nicht anwendbar; dann trägt ACC-003 das Dokument.
+- **Lesart:** Rolle oder Kürzel genügen für den Zugreifenden (A-30, A-51), das Terminal ist eine vom Nutzer gesetzte
+  Kennung (IQ-013).
+- Freigabe: offen (STOPP G2).
+
+**A-122 Platzhalter-Mechanik und Wächter gegen den Normwortlaut** (RP-10, V-06, A-55, A-92).
+- **Platzhalter:**
+  - Die Mechanik bleibt für eigene Pakete: `--allow-draft-rulepacks`, Banner, Abdeckung n/a, kein Einfluss auf
+    Exitcode und Ampel.
+  - Ihre Tests laufen unverändert mit dem Testpaket `tests/fixtures/rulepacks/draftpack.yaml` (vorher das eingebaute
+    Gerüst). `tests/integration/test_yyt2029_scaffold.py` heißt jetzt `test_placeholder_pack.py`. Der Ordner steht in
+    `REUSE.toml`.
+- **V-06:** gilt für v0.1.0 (Release-Stand) weiter. Der Satz der Doku lautet jetzt: v0.1 enthält keinen Inhalt aus
+  YY/T 2029-2026; `yyt2029` der späteren Versionen folgt dem Klausel-Inventar mit Klauselnummern und eigenen
+  Kurztexten, nie dem Wortlaut der Norm.
+- **Wächter (A-55):**
+  - `tests/unit/test_norm_independence.py` vergleicht jede Textdatei des Repositorys mit den lokalen Normtexten
+    YY/T 2029 und GB/T 47127: Keine Zeile darf eine Folge von 10 oder mehr Han-Zeichen mit ihnen teilen.
+  - Ohne `.local/normen` (CI) wird der Test übersprungen; er läuft nur lokal, vor jedem Release.
+  - Die Muster für Nennungen und Klauselnummern bleiben.
+- **Umformuliert für den Wächter:**
+  - zwei Titel von `yyt2029` (ACQ-007, ACQ-011);
+  - sechs zh-Texte aus P7 (GB/T 47127), ohne Änderung des Sinns: der Prüftitel `gbt47127.participants`, zwei
+    Objekte der Referenzseite (`checks.zh.yaml`), die Frage von IQ-001 sowie Frage und Begründung von IQ-003; die
+    erzeugten Seiten folgen daraus;
+  - das eigene Beispiel des Wächters ist ein erfundener Satz.
+- Freigabe: offen (STOPP G2).
+
+**A-123 Auslegungsfragen von YY/T 2029** (RP-08). Eingetragen in `docs/_data/interpretation_questions.yaml`, alle mit
+Status `open`, Wirkung `none` und der gewählten Lesart a:
+- **IQ-006** 建议 und 需 (5.2.5, 6.5.5);
+- **IQ-007** reine Erlaubnisse ohne Regel (4, 6.4, 6.5.3);
+- **IQ-008** Vollerhebung statt Stichprobe (8.1, 8.3.2);
+- **IQ-009** Fenster, Band und Harmonische beim Netzbrummen (8.2.2 a);
+- **IQ-010** Intervall und Filter des Grundrauschens (8.2.2 b);
+- **IQ-011** themenfremde Labels über das Vokabular (6.5.2);
+- **IQ-012** Neureferenzierung als Nachweis der Entscheidung (6.8);
+- **IQ-013** Zugreifender und Terminal (7.9);
+- **IQ-014** Kennzahl der Zeitdifferenz (6.5.3, 8.3.2.1);
+- **IQ-015** Herkunft der Referenzzeiten (8.3.2.1, 8.3.2.2);
+- **IQ-016** Mittelwert absolut und Varianz der Ausrichtung (6.6, 8.3.3);
+- **IQ-017** Datendateien und Begleitdateien als Unterlagen (5.2.4, 5.2.7, 5.2.8);
+- **IQ-018** BIDS und GB/T 47127 als Metadatenformat (4).
+- Freigabe: offen (STOPP G2).

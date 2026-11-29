@@ -6,12 +6,13 @@ Tabellen §12/§13 sind in `*.raw.txt` besser lesbar; Architekturbild: `architek
 
 ## Aktueller Stand
 
-**Phase P7 abgeschlossen (`dev` 2358e45, f842fc0, 36b9ddf und Phasencommit danach: GB/T 47127 – Leser und Schreiber, Regelpaket `gbt47127` mit 18 Regeln, `convert --to gbt47127`, Rundreise ohne Fehler; CI auf 36b9ddf: `offline` 42611386571 und `ci-integration` 42611386557 grün, `ci` 42611386560 mit 5 von 6 Testjobs grün (windows-latest 4895–4896 bestanden / 19–20 übersprungen, ubuntu-24.04 Python 3.11/3.12 je 4795 / 125, 0 Fehler, Abdeckung Kern 94,3–94,4 %, Prüfer 95,8–95,9 %; der Job ubuntu-24.04 Python 3.13 verlor die Verbindung zum Runner, Störung bei GitHub); CI auf dem Phasencommit 024c737 ganz grün: `ci` 42621117127, `offline` 42621117307, `ci-integration` 42621117128). P8 wartet auf YY/T 2029 (G-B), P10 auf ISO/IEC TS 27571 (G-C).**
+**Phase P8 abgeschlossen (`dev` 23b10d2 und eccd800: Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026 mit 78 Regeln, Abdeckung 98,1 %, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)). STOPP G2 ist fällig (Abschnitt „Für STOPP G2 vorgemerkt“); P10 wartet auf ISO/IEC TS 27571 (G-C).**
+Stand P7: abgeschlossen (`dev` 2358e45, f842fc0, 36b9ddf und Phasencommit danach: GB/T 47127 – Leser und Schreiber, Regelpaket `gbt47127` mit 18 Regeln, `convert --to gbt47127`, Rundreise ohne Fehler; CI auf 36b9ddf: `offline` 42611386571 und `ci-integration` 42611386557 grün, `ci` 42611386560 mit 5 von 6 Testjobs grün (windows-latest 4895–4896 bestanden / 19–20 übersprungen, ubuntu-24.04 Python 3.11/3.12 je 4795 / 125, 0 Fehler, Abdeckung Kern 94,3–94,4 %, Prüfer 95,8–95,9 %; der Job ubuntu-24.04 Python 3.13 verlor die Verbindung zum Runner, Störung bei GitHub); CI auf dem Phasencommit 024c737 ganz grün: `ci` 42621117127, `offline` 42621117307, `ci-integration` 42621117128).
 Stand P11: abgeschlossen (Ergebnisse 00f63a5, Phasencommit f103c85, CI auf f103c85 ganz grün: `ci` 42588250869, `offline` 42588250867, `ci-integration` 42588250897; NeuroArena, zwei volle Läufe exakt gleich, Bericht en und zh mit dem Befund A-111).
 Stand P9: `dev` 5596a8d (Bereiche Register, Neueinwilligung, Paket und Vergleich; vor P7 und P8 vorgezogen nach D-13
 und D-19), CI grün (`ci` 41447040471, `offline` 41447040492, `ci-integration` 41447040527).
 Freigabemodus A. Git: `main` (Doku-Commit), Arbeitszweig `dev`, gepusht nach `https://github.com/Ammxri/neurogrid`
-(D-15; nur `dev`, D-09; zuletzt gepusht: 00f63a5). Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 wird
+(D-15; nur `dev`, D-09; zuletzt gepusht: der Doku-Commit von P8 nach eccd800). Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 wird
 später aus dem P5-Stand c4f240a plus den Korrekturen der Prüfungen auf einem Release-Zweig geschnitten, ein v0.2.0
 ebenso aus dem Endstand von P6 (0ffdd90), jeweils mit Freigabe.
 Stand P6: `dev` 0ffdd90, CI ganz grün (`ci` 41422859481, `offline` 41422859830); davor auf d50158b `ci` 41402168683
@@ -22,7 +23,7 @@ STOPP G1 (29.10.2026, D-18): Annahmen A-78 bis A-89, R16 und die D-15-Lesart zu 
 Offen beim Nutzer: die übrigen Punkte von „Für STOPP G1 vorgemerkt“ (darunter die Kernbegriffe von P6 für die
 zh-Prüfung), die Punkte von „Für STOPP G2 vorgemerkt“ (darunter die Kernbegriffe von P9, der zh-Bericht von
 NeuroArena; erledigt sind der Lauf auf eigenem Runner am 13.11.2026, D-19, und die Sichtprüfung am 14.11.2026, D-24),
-YY/T-2029-Text vor P8, ISO-TS vor P10 (GB/T 47127 übergeben am 09.11.2026, D-22), Docker Desktop bei Gelegenheit.
+ISO-TS vor P10 (GB/T 47127 übergeben am 09.11.2026, D-22; YY/T 2029 am 29.11.2026), STOPP G2 mit A-118 bis A-123, Docker Desktop bei Gelegenheit.
 Die zh-Prüfung macht nach D-22 der Lead.
 
 ## Für STOPP G1 vorgemerkt
@@ -125,6 +126,13 @@ Projektverantwortlichen.
 
 ## Für STOPP G2 vorgemerkt
 
+Stand 29.11.2026 (nach P8): v0.2 ist vollständig (V-02), STOPP G2 ist fällig. Neu zur Entscheidung:
+- **Annahmen A-118 bis A-123** (P8 `yyt2029`): Umfang und Schweregrad, darunter die Lesart, reine Erlaubnisse (可) ohne Regel zu lassen (A-118); Einstufung und Abdeckung 98,1 %, streng 84,9 % (A-119); die Prüfmethoden von Kapitel 8 mit den Werten des Herstellers als Parameter (A-120); das Feld `terminal` (A-121); Platzhalter-Testpaket und Wächter gegen den Normwortlaut (A-122); die Auslegungsfragen IQ-006 bis IQ-018, je mit Lesart a (A-123).
+- **Basis von v0.2.0** (D-19): D-19 sah den Endstand von P6 (0ffdd90) vor; er enthält weder P7 noch P8. Neu vorzulegen: ein Release-Zweig aus dem Endstand von P8 auf `dev` (enthält auch P9 und P11) oder kein eigenes v0.2.0 und weiter zu v1.0.
+- **zh-Runde der P8-Texte** vor einem Release: `title_zh` der 78 Regeln, Titel und Gründe der 15 Prüfungen (`check.yyt2029.*`, `reason.yyt2029.*`, `reason.noise.no_floor_band`), `errors.vault.terminal_invalid`, `report.measure.*`, die zh-Texte von IQ-006 bis IQ-018, der Abschnitt `yyt2029` in `docs/zh/rulepacks.md` und die Ergänzungen in `configuration.md`, `vault.md`, `limitations.md`, `index.md`.
+- **ISO/IEC TS 27571** für P10 (G-C): Entscheidung über den Kauf.
+- **Nicht verifiziert in P8:** Datensätze mit echten Referenz- und Zweitsystemzeiten (nur synthetische Ereignistabellen); das Systemrauschen nur an synthetischen Aufnahmen und in Einheitentests; der Wächter gegen den Normwortlaut läuft nur lokal.
+
 Stand 13.11.2026 (nach P6, P9, P11 und P7; D-21, D-23): erledigt sind die Freigabe der Annahmen A-90 bis A-117
 und die Kenntnisnahme der bekannten Grenzen. STOPP G2 folgt
 nach Abschluss von v0.2 (A-37, KONZEPT 6); P8 wartet auf den Normtext (G-B). Jeder offene Punkt braucht
@@ -186,6 +194,26 @@ den Projektverantwortlichen.
   an den PNG.
 
 ## Verlauf
+
+### 2026-11-29 – P8 YY/T 2029: Regelpaket yyt2029 nach dem Klausel-Inventar, Prüfmethoden von Kapitel 8, Terminal im Zugriffsprotokoll (RP-02, RP-03, RP-06, RP-07, RP-08, V-02, NV-F03)
+- **Abgeschlossen:** RP-02, RP-03, RP-06, RP-07, RP-08, V-02; NV-F03 jetzt `erfüllt` (Code 23b10d2, eccd800; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)).
+- **Beigetragen zu:** RP-10 (das Paket ist kein Platzhalter mehr), V-06 (gilt für v0.1.0; Wächter nach A-55).
+- **Normtext:** YY/T 2029-2026 am 29.11.2026 vom Projektverantwortlichen nach `.local/normen/` gelegt (G-B erfüllt); Text mit pypdf ausgelesen; Inventar `.local/p8/inventory.md` mit 81 Zeilen und den Auslegungsfragen AF-1 bis AF-14.
+- **Gebaut:**
+  - Regelpaket `yyt2029` 0.2.0-draft, `source_status: inventory`: 78 Regeln über die Kapitel 4 bis 7, Schweregrad nach der Verbalform, eigene Kurztexte (A-118, A-119).
+  - `checks/yyt2029.py` mit 15 Prüfungen; `quality/noise.py` für 8.2.2 im Signal-Durchlauf (A-120).
+  - NeuroVault: Ereignisse der Version 2 mit `terminal` aus `NEUROGRID_TERMINAL`; Version 1 bleibt gültig (A-121).
+  - Konfiguration `[annotation] reference_onset_column`, `reference_duration_column`, `alignment_onset_column`.
+  - Testpaket `tests/fixtures/rulepacks/draftpack.yaml` für die Platzhalter-Mechanik; Wächter gegen den Normwortlaut (A-122).
+  - Auslegungsfragen IQ-006 bis IQ-018 (A-123); Texte en, zh, de; Referenzseiten; Benutzer-Doku en und zh (rulepacks, configuration, vault, commands, data-model, limitations, index).
+- **Ergebnis:** Abdeckung 98,1 % (52 von 53 Muss-Klauseln; streng 84,9 %); ein vollständiger Lauf mit Nachweisen, Ereignissen und Vault bewertet jede Regel, zwei Läufe sind bytegleich; der Bericht zh und en nennt das Maß.
+- **Tests:**
+  - Regelfälle von `yyt2029` (positiv und negativ je Regel, `tests/rules/yyt2029_setups.py`): 217 bestanden; neue Einheitentests `test_quality_noise.py` und `vault/test_ledger_terminal.py`; `test_p8_yyt2029.py`.
+  - Lokaler Lauf über Unit und Integration: 3780 bestanden, 2 Fehler, beide behoben (scipy beim Import im Worker, Feld `terminal` im Ereignis eines alten Tests) und einzeln grün.
+  - In der CI auf 23b10d2 fehlte dem Metatest MET-02 der Wirkungsfall der neun neuen Parameter (`tests/rules` lief lokal nur mit den yyt2029-Fällen); eccd800 ergänzt sie, die Fixture `yyt_events` hat dafür eine Fehlerreihe mit Varianz.
+  - Angepasst, nicht abgeschwächt: die Tests des Gerüsts laufen mit dem Testpaket; Felder des Zugriffsereignisses in den Vault-Tests; die erwarteten Auslegungsfragen im Doku-Test.
+- **Annahmen:** A-118 bis A-123, Freigabe bei STOPP G2.
+- **Nicht verifiziert:** echte Referenz- und Zweitsystemzeiten; das Systemrauschen nur synthetisch; der Wächter nur lokal.
 
 ### 2026-11-16 – Gitee-Spiegel und Gitee-Release v0.1.0 (TECH-08; D-25)
 - **Erfüllt:** TECH-08. Der Projektverantwortliche hat das leere Repository https://gitee.com/Ammxri/neurogrid angelegt,
@@ -961,21 +989,9 @@ den Projektverantwortlichen.
 
 ## Nächster Schritt
 
-P11 ist abgeschlossen (Ergebnisse 00f63a5; CI siehe den Eintrag von P11). Keine normunabhängige Phase ist mehr
-offen.
-- **P7:** abgeschlossen am 09.11.2026 (2358e45, f842fc0, 36b9ddf; CI auf 36b9ddf: `offline` 42611386571 und `ci-integration` 42611386557 grün, `ci` 42611386560 mit 5 von 6 Testjobs grün (windows-latest 4895–4896 bestanden / 19–20 übersprungen, ubuntu-24.04 Python 3.11/3.12 je 4795 / 125, 0 Fehler, Abdeckung Kern 94,3–94,4 %, Prüfer 95,8–95,9 %; der Job ubuntu-24.04 Python 3.13 verlor die Verbindung zum Runner, Störung bei GitHub); CI auf dem Phasencommit 024c737 ganz grün: `ci` 42621117127, `offline` 42621117307, `ci-integration` 42621117128).
-- **P8 und P10:** P8 wartet auf den YY/T-2029-Text (G-B), P10 auf ISO/IEC TS 27571 (G-C). Empfehlung an den
-  Projektverantwortlichen: YY/T 2029 jetzt beschaffen, über den Kauf der TS nach P8 entscheiden.
-- **Keine Normtexte:** Die am 07.11.2026 übergebene Zusammenfassung „BCI-Datenstandards“ ist eine Sekundärquelle und
-  kein Normtext.
+P8 ist abgeschlossen (23b10d2, eccd800; CI siehe den Eintrag von P8). Damit ist v0.2 vollständig, und **STOPP G2** ist fällig.
+- **STOPP G2:** Freigabe der Annahmen A-118 bis A-123, Entscheidung über die Basis von v0.2.0 (D-19 neu), zh-Runde der P8-Texte, die übrigen Punkte von „Für STOPP G2 vorgemerkt“.
+- **P10:** wartet auf ISO/IEC TS 27571 (G-C); Empfehlung: über den Kauf jetzt entscheiden, P10 ist die letzte Phase vor P12.
 - **P12:** Die Abnahme mit der Matrix Zeile für Zeile folgt nach KONZEPT 5 auf P10.
 
-Beim Lead parallel (D-22): die Beispiel-Nachweismappe für REP-08 liegt vor; der Lauf auf dem eigenen Runner ist
-erledigt (13.11.2026, `ci-integration` 43405451313). Die zh-Prüfung über alle 4172 Texte ist erledigt
-(09.11.2026, A-112).
-Beim Projektverantwortlichen (die Sichtprüfung ist erledigt, 14.11.2026, D-24): die übrigen
-Punkte von „Für STOPP G2 vorgemerkt“ (juristische Prüfung der
-PIA-Vorlage vor der ersten echten Verwendung, echter Lauf der GitLab-Vorlage). v0.1.0 ist veröffentlicht
-(15.11.2026, D-25), auf Gitee seit dem 16.11.2026 (TECH-08); die Anfrage an den BIDS-Validator ist gesendet (16.11.2026, #470). v0.2.0 (V-02)
-erst nach P8, weil `yyt2029` nach Klausel-Inventar fehlt; der P6-Endstand 0ffdd90 enthält P7 (GB/T 47127) nicht, die
-Basis nach D-19 wird dann neu vorgelegt.
+Beim Projektverantwortlichen: STOPP G2; juristische Prüfung der PIA-Vorlage vor der ersten echten Verwendung; echter Lauf der GitLab-Vorlage. v0.1.0 ist veröffentlicht (15.11.2026, D-25; Gitee 16.11.2026, TECH-08).

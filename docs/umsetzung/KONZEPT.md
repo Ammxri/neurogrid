@@ -277,7 +277,7 @@ Die zehn PRD-Objekte behalten ihren Inhalt; Namen und Felder sind englisch. Die 
 | Split | `Split` | name (train/val/test), recording_ids | – |
 | ProcessingStep | `ProcessingStep` | schritt→step, werkzeug→tool, version, parameter→parameters, eingabe_hash→input_hash, ausgabe_hash→output_hash | – |
 | ConsentScope | `ConsentScope` | subject, version, datum→date, erlaubte_nutzungen→permitted_uses{training, validation, publication, sharing, commercial}, widerruf→withdrawn, ethikvotum_ref→ethics_approval_ref | – |
-| AccessEvent | `AccessEvent` | zeit→time (UTC), rolle→role, aktion→action, objekte→objects, zweck→purpose, genehmigung_ref→approval_ref, vorheriger_hash→previous_hash, hash | – (kein OS-Benutzer, kein Rechner) |
+| AccessEvent | `AccessEvent` | zeit→time (UTC), rolle→role, aktion→action, objekte→objects, zweck→purpose, genehmigung_ref→approval_ref, vorheriger_hash→previous_hash, hash | terminal (seit `format_version` 2, aus `NEUROGRID_TERMINAL`, A-121); kein OS-Benutzer, kein Rechnername |
 | Finding | `Finding` | regel_id→rule_id, klausel→clause, schweregrad→severity (error/warning/info), status, messwert→measured_value, schwelle→threshold, objekt→object, belege→**details** | rulepack, rulepack_version, source_status, phase, subkey, file, channel, time_ranges, message_key, params, key |
 
 Hilfsmodelle (A-09): `Rule`, `Rulepack`, `CheckSpec`, `Measurement`, `MetricValue`, `Manifest`, `EvidenceItem`,
@@ -290,17 +290,17 @@ dazu `ExportIndex` (`index.json` des Export-ZIP). `Role`, `Risk`, `RetentionItem
 ```yaml
 rulepack: yyt2029
 version: 0.2.0-draft
-source: "YY/T 2029-2026, norm text not read"
-source_status: placeholder          # placeholder | secondary | inventory | final
-norm: true                          # A-62; P8 switches only source_status (A-92)
+source: "YY/T 2029-2026, clause inventory of the norm text (P8)"
+source_status: inventory           # placeholder | secondary | inventory | final
+norm: true                          # A-62
 rules:
-  - id: YYT2029-ACQ-001
-    clause: "TBD"                   # clause number from the norm text once it has been read
-    title_zh: "采样率已记录且一致"     # the published title of the check (A-92)
-    title_en: "Sampling rate documented and consistent"
+  - id: YYT2029-ACQ-015
+    clause: "5.2.6"                 # clause number of the norm (A-55: never its wording)
+    title_zh: 基底噪声不超过声称值   # own short text (A-118)
+    title_en: Noise floor within the stated value
     phase: acquisition              # acquisition|processing|annotation|storage|access
-    check: signal.sampling_rate_consistency
-    params: {min_hz: 500}           # placeholder until the norm text is read
+    check: yyt2029.noise_floor      # test method 8.2.2 b (A-120)
+    params: {max_uvrms: -1}         # the maker's stated value; -1 = not stated (default, not checkable)
     severity: error                 # error|warning|info
     verification: automatic         # automatic|semi_automatic|manual
 ```
@@ -579,7 +579,7 @@ approval_ref = "EC-2026-17"
 | Nr. | Risiko / Punkt | Folge | Gegenmaßnahme | vor Phase |
 |---|---|---|---|---|
 | R1 | GB/T 47127-PDF fehlt (D-02) | NG-F03, RP-11, ARC-04 offen | **Go/No-Go G-A** | P7 |
-| R2 | YY/T 2029-Text fehlt (D-02) | RP-02/03/06/07/08, V-02 offen | **Go/No-Go G-B** | P8 |
+| R2 | YY/T 2029-Text fehlt (D-02) | RP-02/03/06/07/08, V-02 offen | **Go/No-Go G-B** (erfüllt am 29.11.2026, P8 umgesetzt) | P8 |
 | R3 | ISO/IEC TS 27571 nicht gekauft | NG-F04, V-03 offen | **Go/No-Go G-C** | P10 |
 | R4 | NG-N02 verfehlt | Abnahme offen | gemessen 89 s; DoD P3 mit 64/128/256 Kanälen, sonst STOPP | P3 |
 | R5 | Validator-JSON ändert sich | Abbildung bricht | exakte Pins, Vertragstest | P2 |
@@ -611,7 +611,7 @@ STOPPs nach P5 und nach Abschluss von v0.2. Diese Abweichung von „Stopp bei fe
 Stand 02.11.2026 (D-18, D-19): P6 lief parallel zur zh- und Sichtprüfung von STOPP G1 und ist abgeschlossen; G-A und
 G-B sind nicht erfüllt (`.local/normen/` fehlt), deshalb lief P9 vor P7 und P8 (Regel „Fehlende Normtexte“ in
 Abschnitt 5, D-13) und ist abgeschlossen (`dev` 5596a8d). G-C (ISO/IEC TS 27571) fehlt ebenfalls, deshalb folgt P11 vor
-P10; P7, P8 und P10 warten auf die Normtexte. Seit 09.11.2026 liegt GB/T 47127 vor (D-22, G-A erfüllt): P7 nach P11.
+P10; P7, P8 und P10 warten auf die Normtexte. Seit 09.11.2026 liegt GB/T 47127 vor (D-22, G-A erfüllt): P7 nach P11. Seit 29.11.2026 liegt YY/T 2029 vor (G-B erfüllt): P8 nach P7, danach STOPP G2; P10 wartet auf G-C.
 Stand 03.11.2026 (D-20): P11 mit den Datensätzen Zhou2016, Cho2017 und
 Kalunga2016, 16 Bedingungen, Bericht en und zh.
 
@@ -757,7 +757,7 @@ zieht torch und NVIDIA-Pakete nach. **Empfehlung:** Abweichung freigeben.
 
 **Aufgaben des Projektverantwortlichen** (außerhalb der Software):
 - GB/T 47127-PDF nach `.local/normen/` (vor P7)
-- YY/T 2029-Text (vor P8)
+- YY/T 2029-Text (vor P8; übergeben am 29.11.2026)
 - ISO/IEC TS 27571 (vor P10)
 - GitHub-Repo (E2)
 - Docker Desktop starten (E2)
