@@ -79,6 +79,7 @@ nachstellen (1.6 Punkt 20–22).
 | Kernbegriffe von P9 in der zh-Prüfung, vollständige P9-Texte vor v1.0 | D-19 wie D-17 Option C (Liste in FORTSCHRITT „Für STOPP G2 vorgemerkt“) | erledigt in der zh-Prüfung des Leads über alle Texte am 09.11.2026 (A-112) |
 | Bestätigung der Annahmen A-118..A-123 (darunter die Lesart zu 可 gegen den Wortlaut von RP-03), Basis von v0.2.0, Kauf von ISO/IEC TS 27571 | STOPP G2 (4.12) | entschieden (D-26, 29.11.2026) |
 | zh-Prüfung der neuen und geänderten Texte von P7 und P8 | vor dem Release von v0.2.0 (D-26, wie A-112) | erledigt am 29.11.2026 (811d91c, A-124) |
+| Merge und Veröffentlichung von v0.2.0, je Schritt | V-02 (D-26) | `main` ef51772 und Tag `v0.2.0` am 29.11.2026; offen: Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release |
 | Sichtprüfung einer Nachweismappe (`dossier.pdf`) | REP-08 (Muster D-18) | erledigt am 14.11.2026 an der Beispielmappe, ohne Befund (D-24) |
 | juristische Prüfung der PIA-Vorlage durch eine in der VR China zugelassene Rechtsberatung | NV-F05, vor der ersten echten Verwendung, kein Release-Gate (D-19) | offen |
 | ein echter Lauf der GitLab-Vorlage | V-03 (A-98) | offen, nie auf GitLab gelaufen |
@@ -409,9 +410,9 @@ Logs und Messungen (`.local/perf/`), Review-Material. Nach einem Klon fehlt sie 
 
 ### 2.2 Zweige und Ablauf in git
 
-- `main`: seit dem 15.11.2026 1ee4299 (Fast-Forward von `75e05a6`, Tag `v0.1.0`, D-25; gespiegelt auf https://gitee.com/Ammxri/neurogrid seit dem 16.11.2026); Releases kommen von `main` (Release-Gate). Nach D-19 wird
+- `main`: vom 15.11.2026 bis 29.11.2026 1ee4299 (Fast-Forward von `75e05a6`, Tag `v0.1.0`, D-25; gespiegelt auf https://gitee.com/Ammxri/neurogrid seit dem 16.11.2026); Releases kommen von `main` (Release-Gate). Seit dem 29.11.2026 steht `main` auf ef51772 (Fast-Forward von 1ee4299, Tag `v0.2.0`, D-26). Nach D-19 wird
   v0.1.0 aus dem P5-Stand `c4f240a` plus den Korrekturen der Prüfungen auf einem Release-Zweig geschnitten, nicht aus
-  `dev`; ein v0.2.0 ebenso aus dem Endstand von P6. Den Zweig `release/v0.1.0` gibt es seit dem 15.11.2026 (D-25), vorerst lokal: b54a077 (Korrekturen der
+  `dev`; v0.2.0 nach D-26 aus dem Endstand von P8 (fff6318) auf `release/v0.2.0`: 07ac092 (Version, Adressen), ef51772 (Merge von `main` mit `-s ours`); der Zweig liegt nur lokal in einem eigenen Worktree. Den Zweig `release/v0.1.0` gibt es seit dem 15.11.2026 (D-25), vorerst lokal: b54a077 (Korrekturen der
   zh-Prüfung für die Texte von 0.1), 1ee4299 (Adresse, PyPI-Adresse, Version 0.1.0). Der Zweig liegt nur lokal; sein Stand ist `main` mit dem Tag
   `v0.1.0`.
 - `dev`: Arbeitszweig (D-07, D-09). Remote `origin` = `https://github.com/Ammxri/neurogrid.git` [G]; seit dem
@@ -3197,6 +3198,20 @@ Fallen:
    Wächter, er braucht `.local/normen`), `tests/rules`, `tests/acceptance/test_zh_review_package.py` und
    `tests/packaging/test_packaging_texts.py`. Die Wortprüfung verbietet „klinisch“ und 临床 in jedem Text für
    Nutzer (ARC-05).
+4. Release-Zweig `release/v0.2.0` aus dem Endstand von `dev` in einem eigenen Worktree (ohne Junctions; eigene
+   `.venv` mit `uv sync --locked --no-build`; `.local/normen` für den Wächter als Kopie ablegen). Release-Commit:
+   `__version__ = "0.2.0"`; `INSTALLER_ADDRESS` in `tools/gen_docs.py` und `tests/docs/test_docs_sync.py` auf
+   `https://github.com/Ammxri/neurogrid/releases/download/v<version>/install_pdf_browser.py`; die Hinweise mit
+   `<REPO_URL>` und `<PYPI_RELEASE>` in docs/en und docs/zh (index, rulepacks, installation, ci) durch diese Adresse
+   und https://pypi.org/project/neurogrid/0.2.0/ ersetzen; in ci.md `uses: Ammxri/neurogrid@v<version>`; die
+   README-Statuszeile; `tools/gen_docs.py`. Danach `git merge -s ours --no-ff main`, nachdem jede Zeile von
+   `git diff c4f240a main` geprüft ist (nur Release-Werte von v0.1.0 oder später auf `dev` geänderter Text).
+5. Lokal ohne `PYTHONUNBUFFERED` (1.6 Punkt 33) die Tests aus Schritt 3 plus
+   `tests/packaging/test_release_check.py` und `tests/cli/test_report_pdf_cli.py`; ruff; `gen_docs.py --check`.
+6. Je mit Freigabe: Push des Zweig-Commits nach `main` (Fast-Forward), CI auf `main` abwarten; annotierter Tag
+   `v0.2.0`, `tools/release_check.py --tag v0.2.0`, Push des Tags (startet `release.yml`); dann wie bei v0.1.0
+   (D-25) Entwurf veröffentlichen, `publish-pypi` mit `testpypi`, Prüfung der Installation, `pypi`,
+   `mirror-gitee` mit dem Tag und das Gitee-Release.
 
 ---
 

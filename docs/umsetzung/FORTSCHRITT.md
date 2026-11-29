@@ -6,15 +6,15 @@ Tabellen §12/§13 sind in `*.raw.txt` besser lesbar; Architekturbild: `architek
 
 ## Aktueller Stand
 
-**Phase P8 abgeschlossen (`dev` 23b10d2 und eccd800: Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026 mit 78 Regeln, Abdeckung 98,1 %, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)). STOPP G2 am 29.11.2026 entschieden (D-26): A-118 bis A-123 freigegeben, v0.2.0 aus dem Endstand von P8 nach der zh-Prüfung der Texte von P7 und P8; P10 wartet auf ISO/IEC TS 27571 (G-C, Kauf beim Projektverantwortlichen). zh-Prüfung der Texte von P7 und P8 erledigt (811d91c, A-124), Versionsangaben für v0.2.0 angeglichen (A-125).**
+**Phase P8 abgeschlossen (`dev` 23b10d2 und eccd800: Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026 mit 78 Regeln, Abdeckung 98,1 %, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)). STOPP G2 am 29.11.2026 entschieden (D-26): A-118 bis A-123 freigegeben, v0.2.0 aus dem Endstand von P8 nach der zh-Prüfung der Texte von P7 und P8; P10 wartet auf ISO/IEC TS 27571 (G-C, Kauf beim Projektverantwortlichen). zh-Prüfung der Texte von P7 und P8 erledigt (811d91c, A-124), Versionsangaben für v0.2.0 angeglichen (A-125). Release-Zweig `release/v0.2.0` (07ac092, ef51772), `main` ef51772 und Tag `v0.2.0` am 29.11.2026 gepusht (D-26); offen je mit Freigabe: Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release.**
 Stand P7: abgeschlossen (`dev` 2358e45, f842fc0, 36b9ddf und Phasencommit danach: GB/T 47127 – Leser und Schreiber, Regelpaket `gbt47127` mit 18 Regeln, `convert --to gbt47127`, Rundreise ohne Fehler; CI auf 36b9ddf: `offline` 42611386571 und `ci-integration` 42611386557 grün, `ci` 42611386560 mit 5 von 6 Testjobs grün (windows-latest 4895–4896 bestanden / 19–20 übersprungen, ubuntu-24.04 Python 3.11/3.12 je 4795 / 125, 0 Fehler, Abdeckung Kern 94,3–94,4 %, Prüfer 95,8–95,9 %; der Job ubuntu-24.04 Python 3.13 verlor die Verbindung zum Runner, Störung bei GitHub); CI auf dem Phasencommit 024c737 ganz grün: `ci` 42621117127, `offline` 42621117307, `ci-integration` 42621117128).
 Stand P11: abgeschlossen (Ergebnisse 00f63a5, Phasencommit f103c85, CI auf f103c85 ganz grün: `ci` 42588250869, `offline` 42588250867, `ci-integration` 42588250897; NeuroArena, zwei volle Läufe exakt gleich, Bericht en und zh mit dem Befund A-111).
 Stand P9: `dev` 5596a8d (Bereiche Register, Neueinwilligung, Paket und Vergleich; vor P7 und P8 vorgezogen nach D-13
 und D-19), CI grün (`ci` 41447040471, `offline` 41447040492, `ci-integration` 41447040527).
 Freigabemodus A. Git: `main` (Doku-Commit), Arbeitszweig `dev`, gepusht nach `https://github.com/Ammxri/neurogrid`
-(D-15; nur `dev`, D-09; zuletzt gepusht: der Doku-Commit nach fff6318). Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 wird
-später aus dem P5-Stand c4f240a plus den Korrekturen der Prüfungen auf einem Release-Zweig geschnitten, ein v0.2.0
-ebenso aus dem Endstand von P6 (0ffdd90), jeweils mit Freigabe.
+(D-15; nur `dev`, D-09; zuletzt gepusht: `main` ef51772 und Tag `v0.2.0` am 29.11.2026, D-26, danach auf `dev` der Doku-Commit dazu).
+Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 kam aus dem P5-Stand c4f240a plus den Korrekturen der
+Prüfungen (D-25), v0.2.0 aus dem Endstand von P8 (D-26), jeweils auf einem Release-Zweig.
 Stand P6: `dev` 0ffdd90, CI ganz grün (`ci` 41422859481, `offline` 41422859830); davor auf d50158b `ci` 41402168683
 rot nur an fünf Tests außerhalb der Bereiche, behoben in 2f2a5a5. Die volle Testsuite läuft nur in der CI (A-87);
 lokal liefen nur die betroffenen Tests (Zahlen in den Einträgen von P9 und P6). Stand P5: CI auf 27c3e90 ganz grün (`ci` 40680346160, `offline` 40680346176); G1-Endlauf
@@ -23,7 +23,7 @@ STOPP G1 (29.10.2026, D-18): Annahmen A-78 bis A-89, R16 und die D-15-Lesart zu 
 Offen beim Nutzer: die übrigen Punkte von „Für STOPP G1 vorgemerkt“ (darunter die Kernbegriffe von P6 für die
 zh-Prüfung), die Punkte von „Für STOPP G2 vorgemerkt“ (darunter die Kernbegriffe von P9, der zh-Bericht von
 NeuroArena; erledigt sind der Lauf auf eigenem Runner am 13.11.2026, D-19, und die Sichtprüfung am 14.11.2026, D-24),
-ISO-TS vor P10 (GB/T 47127 übergeben am 09.11.2026, D-22; YY/T 2029 am 29.11.2026), der Kauf von ISO/IEC TS 27571 (D-26), jeder Schritt von Merge und Veröffentlichung von v0.2.0 (D-26), Docker Desktop bei Gelegenheit.
+ISO-TS vor P10 (GB/T 47127 übergeben am 09.11.2026, D-22; YY/T 2029 am 29.11.2026), der Kauf von ISO/IEC TS 27571 (D-26), die übrigen Schritte der Veröffentlichung von v0.2.0 (Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release; D-26), Docker Desktop bei Gelegenheit.
 Die zh-Prüfung macht nach D-22 der Lead.
 
 ## Für STOPP G1 vorgemerkt
@@ -194,6 +194,17 @@ den Projektverantwortlichen.
   an den PNG.
 
 ## Verlauf
+
+### 2026-11-29 – Release-Zweig v0.2.0, `main` und Tag `v0.2.0` (V-02; D-26)
+
+- **Release-Zweig `release/v0.2.0`** aus fff6318 (Endstand von P8 mit der zh-Prüfung, A-124, den Versionsangaben, A-125, und der Konsolenprobe des Eintrags darunter) in einem eigenen Worktree:
+  - 07ac092: Version 0.2.0. Die Platzhalter `<REPO_URL>` und `<PYPI_RELEASE>` in docs/en und docs/zh (Startseite, Regelpakete, Installation, CI) nennen jetzt die Adresse des Installers am Release (`https://github.com/Ammxri/neurogrid/releases/download/v0.2.0/install_pdf_browser.py`, auch in `tools/gen_docs.py` und `tests/docs/test_docs_sync.py`) und https://pypi.org/project/neurogrid/0.2.0/; `uses: Ammxri/neurogrid@v0.2.0`; README-Status 0.2.0; die generierten Seiten neu erzeugt.
+  - ef51772: `main` (v0.1.0) mit `-s ours` hineingemergt, damit `main` per Fast-Forward folgt. Vorher Zeile für Zeile geprüft: Jede Zeile, die `main` nach c4f240a hinzufügte, ist ein Release-Wert von v0.1.0 (Adresse, Version; vom Release-Commit neu gesetzt) oder ein Text, den `dev` später geändert hat (V-02, D-26). Der Baum von ef51772 gleicht dem von 07ac092.
+  - `dev` bleibt bei 1.0.0.dev0 und den Platzhaltern bis zu seinem eigenen Release (wie nach D-25).
+- **Geprüft (lokal auf dem Zweig, Windows 11, Python 3.12, ohne `PYTHONUNBUFFERED`):** tests/docs, tests/unit (mit dem Wächter gegen den Normwortlaut, `.local/normen` vorhanden), tests/rules, `tests/packaging/test_packaging_texts.py`, `tests/packaging/test_release_check.py`, `tests/acceptance/test_zh_review_package.py` und `tests/cli/test_report_pdf_cli.py`: 3807 bestanden, 25 übersprungen, 0 Fehler. Auf dem getaggten Stand der Wächter erneut (13 bestanden), ruff sauber, `gen_docs.py --check` aktuell. `tools/release_check.py --tag v0.2.0` nach dem Taggen und vor dem Push grün.
+- **Schritte**, je mit Freigabe des Projektverantwortlichen (D-26): `main` per Fast-Forward von 1ee4299 auf ef51772 gepusht; CI darauf ganz grün (`ci` 46280436174, `ci-integration` 46280436171, `docs` 46280436165, `research` 46280436207, `offline` 46280436145, `corpus` 46280436151). Dann Tag `v0.2.0` (annotiert, „NeuroGrid 0.2.0“) auf ef51772: `release.yml` 46305377215 ganz grün (Release-Gate mit Bau und Signatur, `ci.yml` auf dem Tag mit Windows und Ubuntu, Python 3.11 bis 3.13, Lizenz-Gate und beiden Kommandozeilen, alle Reinräume, Entwurf des GitHub-Release); der Job der unsignierten Entwicklungsbündel ist beim Tag wie bei v0.1.0 übersprungen.
+- **Beigetragen zu:** V-02 (der Inhalt ist seit P8 `erfüllt`; jetzt auf dem Weg zur Auslieferung).
+- **Offen, je mit Freigabe:** Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release; vor `pypi` prüft der Lead die Installation von TestPyPI.
 
 ### 2026-11-29 – Konsolenprobe von test_processes gepuffert und ungepuffert (NG-N05, TECH-05; A-51)
 
@@ -1011,8 +1022,8 @@ den Projektverantwortlichen.
 
 P8 ist abgeschlossen (23b10d2, eccd800; CI siehe den Eintrag von P8), STOPP G2 ist entschieden (D-26, 29.11.2026).
 - **zh-Prüfung der Texte von P7 und P8:** erledigt (811d91c, A-124); die Versionsangaben folgen D-26 (A-125).
-- **v0.2.0:** Release-Zweig `release/v0.2.0` aus dem Endstand danach; Merge, Tag und Veröffentlichung je Schritt mit Freigabe.
+- **v0.2.0:** Release-Zweig (07ac092, ef51772), `main` und Tag `v0.2.0` erledigt (29.11.2026, D-26); offen je mit Freigabe: Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release.
 - **P10:** wartet auf ISO/IEC TS 27571 (G-C); den Kauf macht der Projektverantwortliche (D-26).
 - **P12:** Die Abnahme mit der Matrix Zeile für Zeile folgt nach KONZEPT 5 auf P10.
 
-Beim Projektverantwortlichen: der Kauf von ISO/IEC TS 27571; die Freigaben von Merge und Veröffentlichung von v0.2.0; juristische Prüfung der PIA-Vorlage vor der ersten echten Verwendung; echter Lauf der GitLab-Vorlage. v0.1.0 ist veröffentlicht (15.11.2026, D-25; Gitee 16.11.2026, TECH-08).
+Beim Projektverantwortlichen: der Kauf von ISO/IEC TS 27571; die Veröffentlichung des Entwurfs von v0.2.0 auf GitHub und die Freigaben von `testpypi`, `pypi` und Gitee; juristische Prüfung der PIA-Vorlage vor der ersten echten Verwendung; echter Lauf der GitLab-Vorlage. v0.1.0 ist veröffentlicht (15.11.2026, D-25; Gitee 16.11.2026, TECH-08).
