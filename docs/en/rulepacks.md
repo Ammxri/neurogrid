@@ -172,8 +172,7 @@ When a clause can be read in more than one way, NeuroGrid records the reading in
 rule's title or parameters. Questions and proposals for another reading go to the issue tracker of the public
 repository; the list of interpretation questions below records each such clause.
 
-!!! warning "Placeholder"
-    The address of the public repository is `<REPO_URL>`; it is filled in when the repository is published.
+The address of the public repository is <https://github.com/Ammxri/neurogrid>.
 
 <!-- BEGIN GENERATED interpretation questions -->
 ### Interpretation questions {#questions}

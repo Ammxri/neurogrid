@@ -30,7 +30,7 @@ jobs:
     runs-on: [self-hosted, neurogrid]
     steps:
       - uses: actions/checkout@v4
-      - uses: <owner>/neurogrid@v<version>
+      - uses: Ammxri/neurogrid@v<version>
         with:
           path: data
           rulepacks: |
@@ -40,9 +40,7 @@ jobs:
           fail-on: new-errors
 ```
 
-!!! warning "Placeholder"
-    `<owner>/neurogrid` is the public repository at `<REPO_URL>`; it is filled in when the repository is
-    published. `v<version>` is a NeuroGrid release from version 0.2 on.
+The action is in the public repository <https://github.com/Ammxri/neurogrid>; `v<version>` is a NeuroGrid release from version 0.2 on.
 
 Every input reaches the scripts of the action through environment variables, never as an expression inside a
 script.

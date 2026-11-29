@@ -62,7 +62,7 @@ QUESTIONS = DATA / "interpretation_questions.yaml"
 FORBIDDEN = ROOT / "src" / "neurogrid" / "report" / "wording" / "forbidden.yaml"
 # The PDF browser installer that every release attaches as it is in the repository (release.yml).
 INSTALLER = Path(__file__).resolve().parent / "install_pdf_browser.py"
-INSTALLER_ADDRESS = "<REPO_URL>/releases/download/v<version>/install_pdf_browser.py"
+INSTALLER_ADDRESS = "https://github.com/Ammxri/neurogrid/releases/download/v<version>/install_pdf_browser.py"
 LANGUAGES = ("en", "zh")
 # The built-in packs in the order of the pages; the placeholder pack is listed with its clause and rule IDs
 # marked as placeholders (A-41, A-92).

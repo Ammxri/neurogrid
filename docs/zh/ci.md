@@ -28,7 +28,7 @@ jobs:
     runs-on: [self-hosted, neurogrid]
     steps:
       - uses: actions/checkout@v4
-      - uses: <owner>/neurogrid@v<version>
+      - uses: Ammxri/neurogrid@v<version>
         with:
           path: data
           rulepacks: |
@@ -38,9 +38,7 @@ jobs:
           fail-on: new-errors
 ```
 
-!!! warning "占位符"
-    `<owner>/neurogrid` 是位于 `<REPO_URL>` 的公开仓库，将在仓库发布时填写。`v<version>` 是 0.2 版起的 NeuroGrid
-    发布版本。
+该 Action 位于公开仓库 <https://github.com/Ammxri/neurogrid>；`v<version>` 是 0.2 版起的 NeuroGrid 发布版本。
 
 每个输入项都通过环境变量传给 Action 的脚本，从不作为表达式写进脚本。
 
