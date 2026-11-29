@@ -2211,3 +2211,57 @@ Status `open`, Wirkung `none` und der gewählten Lesart a:
 - **IQ-017** Datendateien und Begleitdateien als Unterlagen (5.2.4, 5.2.7, 5.2.8);
 - **IQ-018** BIDS und GB/T 47127 als Metadatenformat (4).
 - Freigabe: freigegeben mit D-26 (29.11.2026).
+
+## Annahmen aus STOPP G2 und der zh-Prüfung von P7 und P8
+
+**A-124 zh-Prüfung der Texte von P7 und P8 durch den Lead** (D-26; Vorgehen wie A-112).
+- **Vorgehen (29.11.2026):**
+  - Prüfpaket `tools/zh_review_package.py --since 3dfb795` (Stand a0dd96c): 5687 Texte aus 46 Dateien, davon 941
+    neu und 50 geändert seit der Prüfung von A-112.
+  - Drei Prüfdurchgänge des Leads über die Quellen: Sprachtabelle und Beschriftungen der Prüfungen; Regeltitel von
+    `gbt47127` und `yyt2029` und die Auslegungsfragen; die handgeschriebenen Seiten von docs/zh. Die generierten
+    Seiten folgen aus ihren Quellen.
+  - Jeder Text verglichen mit seiner englischen Quelle, der Klausel und den Benennungen beider Normen. Jeder
+    Vorschlag geprüft gegen den Wächter von A-122: keine Folge von 10 oder mehr Han-Zeichen aus einer der Normen.
+- **Funde:** 76, davon 7 Fehler, 36 zur Einheitlichkeit, 16 zum Stil und 17 Begriffsfragen.
+  - Übernommen: alle Fehler-, Einheitlichkeits- und Stilfunde; Dubletten zwischen den Durchgängen sind
+    zusammengeführt.
+  - Nicht übernommen: die Benennung 数据集制造责任方 der Norm (es bleibt 制造方, kürzer und ohne Nähe zum Wortlaut) und
+    eine einheitliche Schreibweise des Prozentzeichens außerhalb der Texte von P7 und P8.
+- **Fehler, die auch das Englische betrafen:**
+  - YYT2029-ACQ-025 nannte die Zweckbestimmung; 5.3.4 bindet die Übertragungsrate an die Funktion des Produkts.
+    Der Titel sagt jetzt „Funktion des Produkts“, ohne das Wort „klinisch“ (ARC-05; der erste Vorschlag mit 临床
+    scheiterte an der Wortprüfung).
+  - Die Grenzen nannten für die Zeiten des zweiten Systems die Methode der Annotation; sie gehören zur Methode der
+    Ausrichtung (8.3.3).
+- **Wortlaut der Norm:** Die Frage von IQ-002 teilte eine Folge von 10 Han-Zeichen mit einer Tabelle von
+  GB/T 47127. Der Wächter fand sie nicht, weil die Textextraktion die Zellen der Tabelle ineinanderschiebt.
+  Umformuliert. **Grenze des Wächters:** Er erkennt Übernahmen aus Tabellen nicht sicher; die Durchgänge prüften
+  jeden Vorschlag zusätzlich gegen beide Extraktionen von GB/T 47127.
+- **Begriffe (Entscheidung des Leads):**
+  - 工频噪声 für das Netzbrummen der Prüfmethode von YY/T 2029 (Benennung der Norm); 工频干扰 bzw. 工频干扰比 für die
+    Kennzahl M07 und das Feld PowerlineFrequency von GB/T 47127. Zwei Größen, zwei Begriffe.
+  - 时刻级标注 und 时间段级标注 für die Labels ohne und mit Dauer, überall (Benennungen der Norm).
+  - EEG 通道 statt 脑电通道, wie in den schon geprüften Texten.
+  - 声称值 für die Werte des Herstellers, auch in YYT2029-PROC-008 und IQ-016; 基底噪声, 时间差, 偏差率, 时间对齐 und
+    终端 bleiben.
+  - Aus A-112 durchgesetzt: 角色登记册, „vault“ lateinisch (statt 数据保管库), 附属元数据文件, 基准日期 für den
+    Stichtag, 含“应”或“不应”的条款, 目录结构 für den Aufbau der Ordner, 自拟 für die eigenen Kurztexte; 能愿动词 nach
+    GB/T 1.1—2020.
+- **Grenze:** eine Selbstprüfung eigener Texte wie A-112, keine unabhängige muttersprachliche Prüfung.
+- Freigabe: Vorgehen nach D-26; die Begriffsentscheidungen zur Kenntnis bei der Vorlage des Release-Zweigs.
+
+**A-125 Versionsangaben der Doku nach D-26** (V-02, D-26).
+- **Anlass:** v0.2.0 kommt aus dem Endstand von P8 und enthält P7, P9 und P11. Die Doku auf `dev` nannte für die
+  Teile von P9 „ab Version 1.0“, und P7 und P9 hatten die Liste „Was Version 0.1 enthält“ erweitert.
+- **Geändert (en und zh):**
+  - Die Startseite beschreibt unter „Was Version 0.1 enthält“ wieder den Inhalt des Tags v0.1.0 (`convert --to
+    bids`, M01–M13). Neu ist „Was Version 0.2 hinzufügt“: GB/T 47127, `yyt2029`, NeuroVault mit Registern und
+    Exportpaket, `diff`, Nachweismappe, Action und GitLab-Vorlage.
+  - Register, Exportpaket, `diff` und Nachweismappe (Grenzen), Rolle und Aufbewahrung (Datenmodell) und die Action
+    (CI) kommen mit 0.2 statt 1.0. `vault init` ergänzt einen Vault „von vor den Registern“ statt „der Version 0.2“.
+  - README: Die Statuszeile sagte seit v0.1.0 „Not yet released“, auch im Paket 0.1.0 auf PyPI. Jetzt: Entwicklung
+    zu 1.0, 0.1.0 auf PyPI; auf dem Release-Zweig die Version 0.2.0.
+- **Grenze:** Die Reinräume der CI prüfen weiter nur die Kommandos von 0.1 aus dem Offline-Bündel; `installation.md`
+  sagt das so. Die Kommandos von 0.2 laufen in den Testjobs der CI.
+- Freigabe: Folge von D-26, zur Kenntnis bei der Vorlage des Release-Zweigs.

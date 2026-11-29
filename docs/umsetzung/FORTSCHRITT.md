@@ -6,7 +6,7 @@ Tabellen §12/§13 sind in `*.raw.txt` besser lesbar; Architekturbild: `architek
 
 ## Aktueller Stand
 
-**Phase P8 abgeschlossen (`dev` 23b10d2 und eccd800: Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026 mit 78 Regeln, Abdeckung 98,1 %, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)). STOPP G2 am 29.11.2026 entschieden (D-26): A-118 bis A-123 freigegeben, v0.2.0 aus dem Endstand von P8 nach der zh-Prüfung der Texte von P7 und P8; P10 wartet auf ISO/IEC TS 27571 (G-C, Kauf beim Projektverantwortlichen).**
+**Phase P8 abgeschlossen (`dev` 23b10d2 und eccd800: Regelpaket `yyt2029` nach dem Klausel-Inventar von YY/T 2029-2026 mit 78 Regeln, Abdeckung 98,1 %, Prüfmethoden von Kapitel 8, Feld `terminal` im Zugriffsprotokoll; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)). STOPP G2 am 29.11.2026 entschieden (D-26): A-118 bis A-123 freigegeben, v0.2.0 aus dem Endstand von P8 nach der zh-Prüfung der Texte von P7 und P8; P10 wartet auf ISO/IEC TS 27571 (G-C, Kauf beim Projektverantwortlichen). zh-Prüfung der Texte von P7 und P8 erledigt (811d91c, A-124), Versionsangaben für v0.2.0 angeglichen (A-125).**
 Stand P7: abgeschlossen (`dev` 2358e45, f842fc0, 36b9ddf und Phasencommit danach: GB/T 47127 – Leser und Schreiber, Regelpaket `gbt47127` mit 18 Regeln, `convert --to gbt47127`, Rundreise ohne Fehler; CI auf 36b9ddf: `offline` 42611386571 und `ci-integration` 42611386557 grün, `ci` 42611386560 mit 5 von 6 Testjobs grün (windows-latest 4895–4896 bestanden / 19–20 übersprungen, ubuntu-24.04 Python 3.11/3.12 je 4795 / 125, 0 Fehler, Abdeckung Kern 94,3–94,4 %, Prüfer 95,8–95,9 %; der Job ubuntu-24.04 Python 3.13 verlor die Verbindung zum Runner, Störung bei GitHub); CI auf dem Phasencommit 024c737 ganz grün: `ci` 42621117127, `offline` 42621117307, `ci-integration` 42621117128).
 Stand P11: abgeschlossen (Ergebnisse 00f63a5, Phasencommit f103c85, CI auf f103c85 ganz grün: `ci` 42588250869, `offline` 42588250867, `ci-integration` 42588250897; NeuroArena, zwei volle Läufe exakt gleich, Bericht en und zh mit dem Befund A-111).
 Stand P9: `dev` 5596a8d (Bereiche Register, Neueinwilligung, Paket und Vergleich; vor P7 und P8 vorgezogen nach D-13
@@ -194,6 +194,15 @@ den Projektverantwortlichen.
   an den PNG.
 
 ## Verlauf
+
+### 2026-11-29 – STOPP G2, zh-Prüfung der Texte von P7 und P8, Versionsangaben für v0.2.0 (NG-F13, NG-N06, RP-02, RP-08, V-02; D-26)
+
+- **D-26** (a0dd96c): A-118 bis A-123 freigegeben, v0.2.0 aus dem Endstand von P8, ISO/IEC TS 27571 wird gekauft (beim Projektverantwortlichen).
+- **zh-Prüfung (A-124, 811d91c):** Prüfpaket seit 3dfb795 (941 neue, 50 geänderte Texte), drei Durchgänge, 76 Funde, an den Quellen korrigiert, generierte Seiten neu erzeugt. Funde und Paket privat in `.local/zh_review_p8/`.
+- **Versionsangaben (A-125):** Startseite (0.1 wie der Tag, neuer Abschnitt 0.2), Grenzen, Datenmodell, CI, `vault init`, README.
+- **Lokal (Windows 11, Python 3.12):** tests/docs, tests/unit, tests/rules, `test_zh_review_package.py` und `test_packaging_texts.py` 3780 bestanden, 23 übersprungen, 2 rot: die Wortprüfung für Aussagen über Patienten (ARC-05; der erste neue Titel von ACQ-025 sagte „klinisch“, umformuliert) und einmal `test_processes.py::test_on_null_device_on_a_windows_console_writes_nothing_there_and_raises_nothing`. Dieser Test ist einzeln und mit seiner Datei grün, im vollen Lauf von tests/unit rot, ebenso auf 0419eda vor P8; in der CI grün: eine Eigenheit dieses Rechners, nicht von P8. Danach die betroffenen Dateien grün (62 und 346 bestanden); ruff sauber, `gen_docs.py --check` aktuell, der Wächter gegen den Normwortlaut grün.
+- **CI auf 811d91c:** `offline` 46261033083 und `ci-integration` 46261033092 grün; `ci` 46261033093 rot an einem Test in einem von sechs Testjobs: windows-latest Python 3.12 `tests/integration/test_report_pdf.py::test_pdf_tests_pass_with_a_long_basetemp` (5145 bestanden, 21 übersprungen), die bekannte Zeitabhängigkeit auf dem Runner (NACHBAU, „chrome-log“); die übrigen fünf Testjobs grün, lokal `tests/integration/test_report_pdf.py` 49 von 49 grün. Neuer Lauf mit dem nächsten Push.
+- **Nächster Schritt:** Release-Zweig `release/v0.2.0` (D-26).
 
 ### 2026-11-29 – P8 YY/T 2029: Regelpaket yyt2029 nach dem Klausel-Inventar, Prüfmethoden von Kapitel 8, Terminal im Zugriffsprotokoll (RP-02, RP-03, RP-06, RP-07, RP-08, V-02, NV-F03)
 - **Abgeschlossen:** RP-02, RP-03, RP-06, RP-07, RP-08, V-02; NV-F03 jetzt `erfüllt` (Code 23b10d2, eccd800; CI auf 23b10d2: `offline` 46239592182 und `ci-integration` 46239592192 grün, `ci` 46239592187 rot an einem Test in allen sechs Testjobs (Metatest MET-02 `test_every_registry_parameter_has_an_effect_case`: die neun Parameter der Prüfmethoden hatten keinen Wirkungsfall; ubuntu-24.04 Python 3.11 5035 bestanden / 127 übersprungen, windows-latest Python 3.13 5136 / 21), behoben in eccd800; CI auf eccd800: ganz grün (`ci` 46245122691, `offline` 46245122733, `ci-integration` 46245122958)).
@@ -991,7 +1000,7 @@ den Projektverantwortlichen.
 ## Nächster Schritt
 
 P8 ist abgeschlossen (23b10d2, eccd800; CI siehe den Eintrag von P8), STOPP G2 ist entschieden (D-26, 29.11.2026).
-- **zh-Prüfung der Texte von P7 und P8** durch den Lead (D-26, wie A-112), die Korrekturen auf `dev`.
+- **zh-Prüfung der Texte von P7 und P8:** erledigt (811d91c, A-124); die Versionsangaben folgen D-26 (A-125).
 - **v0.2.0:** Release-Zweig `release/v0.2.0` aus dem Endstand danach; Merge, Tag und Veröffentlichung je Schritt mit Freigabe.
 - **P10:** wartet auf ISO/IEC TS 27571 (G-C); den Kauf macht der Projektverantwortliche (D-26).
 - **P12:** Die Abnahme mit der Matrix Zeile für Zeile folgt nach KONZEPT 5 auf P10.

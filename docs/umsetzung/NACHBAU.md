@@ -78,7 +78,7 @@ nachstellen (1.6 Punkt 20–22).
 | Bestätigung der Annahmen A-93..A-99 (darunter die Abweichung von A-95 vom Entwurf) | Freigabe nach P9, STOPP G2 (4.9.9) | bestätigt (D-21, 09.11.2026) |
 | Kernbegriffe von P9 in der zh-Prüfung, vollständige P9-Texte vor v1.0 | D-19 wie D-17 Option C (Liste in FORTSCHRITT „Für STOPP G2 vorgemerkt“) | erledigt in der zh-Prüfung des Leads über alle Texte am 09.11.2026 (A-112) |
 | Bestätigung der Annahmen A-118..A-123 (darunter die Lesart zu 可 gegen den Wortlaut von RP-03), Basis von v0.2.0, Kauf von ISO/IEC TS 27571 | STOPP G2 (4.12) | entschieden (D-26, 29.11.2026) |
-| zh-Prüfung der neuen und geänderten Texte von P7 und P8 | vor dem Release von v0.2.0 (D-26, wie A-112) | durch den Lead |
+| zh-Prüfung der neuen und geänderten Texte von P7 und P8 | vor dem Release von v0.2.0 (D-26, wie A-112) | erledigt am 29.11.2026 (811d91c, A-124) |
 | Sichtprüfung einer Nachweismappe (`dossier.pdf`) | REP-08 (Muster D-18) | erledigt am 14.11.2026 an der Beispielmappe, ohne Befund (D-24) |
 | juristische Prüfung der PIA-Vorlage durch eine in der VR China zugelassene Rechtsberatung | NV-F05, vor der ersten echten Verwendung, kein Release-Gate (D-19) | offen |
 | ein echter Lauf der GitLab-Vorlage | V-03 (A-98) | offen, nie auf GitLab gelaufen |
@@ -3172,6 +3172,24 @@ Fallen:
   Ereignistabellen.
 - Der Wächter gegen den Normwortlaut läuft nur lokal (die CI hat keine Normtexte); vor jedem Release lokal laufen
   lassen.
+
+#### 4.12.6 STOPP G2 und zh-Prüfung der Texte von P7 und P8 (D-26, A-124, A-125)
+
+1. Prüfpaket gegen den Stand der letzten Prüfung (A-112, Commit 3dfb795) erzeugen:
+
+   ```powershell
+   .venv\Scripts\python tools\zh_review_package.py --out .local\zh_review_p8\zh_review.md --since 3dfb795
+   ```
+
+   Die Markierungen „new“ und „changed“ beziehen sich auf `--since` (die Kopfzeile des Pakets sagt „P1“).
+2. Drei Prüfdurchgänge über die markierten Texte der Quellen (Sprachtabelle und Beschriftungen; Regeltitel und
+   Auslegungsfragen; handgeschriebene Seiten von docs/zh), mit dem Glossar von A-112
+   (`.local/zh_review_p11/glossary.md`) und den lokalen Normtexten nur für Benennungen. Funde als JSON-Listen
+   `.local/zh_review_p8/findings_{A,B,C}.json` (Quelle, Schlüssel, Text, Vorschlag, Kategorie, Grund).
+3. Funde an den Quellen übernehmen, `tools/gen_docs.py` laufen lassen. Dann `tests/docs`, `tests/unit` (mit dem
+   Wächter, er braucht `.local/normen`), `tests/rules`, `tests/acceptance/test_zh_review_package.py` und
+   `tests/packaging/test_packaging_texts.py`. Die Wortprüfung verbietet „klinisch“ und 临床 in jedem Text für
+   Nutzer (ARC-05).
 
 ---
 
