@@ -362,6 +362,26 @@ Befund:
 - **`dev` behält die Platzhalter** bis zu seinem eigenen Release.
 - **Umgesetzt am 15.11.2026**, jeder Schritt mit eigener Freigabe: `main` 1ee4299 (Fast-Forward), CI darauf grün (`ci`, `offline`, `docs`, `corpus`); Tag `v0.1.0`, `release.yml` 43687115010 grün (Release-Gate, `ci.yml` auf dem Tag, Reinräume); GitHub-Release veröffentlicht; `publish-pypi` 43733498024 (TestPyPI) und 43734938851 (PyPI); wheel und sdist auf beiden identisch mit den signierten SHA256SUMS. Der Projektverantwortliche hat den Entwurf veröffentlicht und beide Uploads freigegeben; der Lead hat die Installation von TestPyPI und PyPI geprüft. `publish-pypi` erschien in GitHub erst nach einem Push auf `dev`, der seine Datei ändert (765c2d1); ohne Push-Auslöser registriert GitHub einen Workflow erst dann. Der Gitee-Spiegel ist ohne die Variable `GITEE_MIRROR` übersprungen (R15, Lauf 43728807678); er blieb zunächst offen (TECH-08, von der PRD für v0.1 verlangt). Nachgeholt am 16.11.2026: `mirror-gitee` 43838642328 (von Hand, Tag `v0.1.0`) grün, `main` 1ee4299 und Tag `v0.1.0` auf https://gitee.com/Ammxri/neurogrid; Gitee-Release v0.1.0 vom Projektverantwortlichen veröffentlicht, Wheel, sdist, `SHA256SUMS` und Signatur Byte für Byte gleich dem GitHub-Release, Text gleich `gitee-release-text.md`. Die Variablen und das Secret liegen auf Repository-Ebene; die Übertragung per SSH nach Gitee dauerte rund 12 Minuten.
 
+## Entscheidungen vom 29.11.2026
+
+**D-26 STOPP G2 (29.11.2026).** Der Projektverantwortliche folgt den Empfehlungen des Leads zu den Punkten von
+„Für STOPP G2 vorgemerkt“ (Stand 29.11.2026):
+- **A-118 bis A-123 freigegeben**, mit den dort genannten Lesarten. Eingeschlossen ist die Abweichung vom Wortlaut von
+  RP-03: Die drei reinen Erlaubnisse (可) in Kapitel 4, 6.4 und 6.5.3 bekommen keine Regel (A-118, IQ-007). Die
+  Auslegungsfragen IQ-006 bis IQ-018 bleiben `open`, bis sie einer zuständigen Stelle gestellt sind (wie A-116).
+- **Basis von v0.2.0** (ersetzt für v0.2.0 den Punkt „Release-Linie“ von D-19, der den Endstand von P6 vorsah):
+  - ein Release-Zweig `release/v0.2.0` aus dem Endstand von P8 auf `dev`; er enthält auch P7, P9 und P11;
+  - vorher die zh-Prüfung der neuen und geänderten Texte von P7 und P8 durch den Lead, wie A-112;
+  - Merge nach `main`, Tag `v0.2.0`, die Freigaben der Umgebungen `testpypi` und `pypi`, Gitee-Spiegel und
+    Gitee-Release brauchen je Schritt eine eigene Freigabe (D-18, D-25).
+- **ISO/IEC TS 27571 (G-C):** wird gekauft. Den Kauf macht der Projektverantwortliche; P10 beginnt, sobald der Text
+  in `.local/normen/` liegt.
+- **Zur Kenntnis genommen:** die in P8 nicht verifizierten Punkte (nur synthetische Ereignistabellen mit Referenz-
+  und Zweitsystemzeiten; das Systemrauschen nur an synthetischen Aufnahmen und in Einheitentests; der Wächter gegen
+  den Normwortlaut läuft nur lokal, vor jedem Release).
+- **Nicht Teil dieser Entscheidung:** jeder Schritt von Merge und Veröffentlichung; die geschäftlichen Gates von
+  BIZ-05 (G2 am 15.1.2027) bewertet der Projektverantwortliche selbst.
+
 ## Annahmen (Nicht-Blocker)
 
 **A-00 Nicht ausgefüllte Eingaben des Auftrags.** Ausgangslage: neues Projekt unter `Projekte/neurogrid`.
@@ -2076,7 +2096,7 @@ der Seite der Regelpakete, alle mit Status `open`:
   - Ergebnis: 71 Fehler- und 7 Warnungsregeln.
 - **Titel:** eigene Kurztexte en und zh, nie der Wortlaut der Norm (A-55, A-122). Halbautomatische Regeln tragen
   den Zusatz „(document)“/„（文件）“, manuelle „(evidence)“/„（证明材料）“.
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).
 
 **A-119 Einstufung und Abdeckungsmaß** (RP-05, RP-07).
 - **Halbautomatisch (`evidence.document`, A-15):** jede Pflicht, etwas aufzuzeichnen, zu beschreiben oder
@@ -2098,7 +2118,7 @@ der Seite der Regelpakete, alle mit Status `open`:
   einer nicht manuellen Fehlerregel: 52 von 53 = 98,1 % (nur Kapitel 4 manuell). In der strengen Lesart (alle
   Fehlerregeln der Klausel nicht manuell) 45 von 53 = 84,9 % (nicht: 4, 5.3.4, 6.1, 6.2, 6.3, 6.5.3, 6.7, 7.8).
   Der Bericht zeigt das Maß nach A-16.
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).
 
 **A-120 Prüfmethoden von Kapitel 8** (RP-06, MET-02).
 - **Allgemein:**
@@ -2131,7 +2151,7 @@ der Seite der Regelpakete, alle mit Status `open`:
 - **Wirkung der Parameter (MET-02):** Jeder der neun Parameter hat einen Wirkungsfall: ein angegebener Wert, den die
   Fixture einhält, und ein strengerer. Der Metatest verlangte das, die CI auf 23b10d2 fand die Lücke, eccd800 schließt
   sie.
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).
 
 **A-121 Terminal im Zugriffsprotokoll** (NV-F03; YY/T 2029 7.9).
 - **Vier Angaben:** Die Norm verlangt Angaben zum Zugreifenden, zur Zeit, zum Terminal und zum Vorgang. NeuroVault
@@ -2150,7 +2170,7 @@ der Seite der Regelpakete, alle mit Status `open`:
   fehlt. Ohne Vault ist die Regel nicht anwendbar; dann trägt ACC-003 das Dokument.
 - **Lesart:** Rolle oder Kürzel genügen für den Zugreifenden (A-30, A-51), das Terminal ist eine vom Nutzer gesetzte
   Kennung (IQ-013).
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).
 
 **A-122 Platzhalter-Mechanik und Wächter gegen den Normwortlaut** (RP-10, V-06, A-55, A-92).
 - **Platzhalter:**
@@ -2173,7 +2193,7 @@ der Seite der Regelpakete, alle mit Status `open`:
     Objekte der Referenzseite (`checks.zh.yaml`), die Frage von IQ-001 sowie Frage und Begründung von IQ-003; die
     erzeugten Seiten folgen daraus;
   - das eigene Beispiel des Wächters ist ein erfundener Satz.
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).
 
 **A-123 Auslegungsfragen von YY/T 2029** (RP-08). Eingetragen in `docs/_data/interpretation_questions.yaml`, alle mit
 Status `open`, Wirkung `none` und der gewählten Lesart a:
@@ -2190,4 +2210,4 @@ Status `open`, Wirkung `none` und der gewählten Lesart a:
 - **IQ-016** Mittelwert absolut und Varianz der Ausrichtung (6.6, 8.3.3);
 - **IQ-017** Datendateien und Begleitdateien als Unterlagen (5.2.4, 5.2.7, 5.2.8);
 - **IQ-018** BIDS und GB/T 47127 als Metadatenformat (4).
-- Freigabe: offen (STOPP G2).
+- Freigabe: freigegeben mit D-26 (29.11.2026).

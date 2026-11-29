@@ -65,18 +65,20 @@ nachstellen (1.6 Punkt 20–22).
 |---|---|---|
 | Repository `https://github.com/Ammxri/neurogrid` (D-15, 26.10.2026) | CI, Linux (D-07, D-09, D-15) | angelegt und öffentlich; `dev` wird gepusht, CI läuft (4.7.9, 4.7.12, 4.7.16, 4.7.19) [G]; Merge auf `main`, Tag und Release erst nach G1 |
 | die PRD selbst (PDF, privat) | nur für die Planung; liegt in `.local/prd/`, nie versioniert (A-01) | beim Projektverantwortlichen |
-| Normtexte GB/T 47127, YY/T 2029, ISO/IEC TS 27571 | P7, P8, P10 (D-02, A-55) | GB/T 47127 seit 09.11.2026 und YY/T 2029 seit 29.11.2026 lokal in `.local/normen/` (nie versioniert); ISO/IEC TS 27571 nicht vorhanden |
+| Normtexte GB/T 47127, YY/T 2029, ISO/IEC TS 27571 | P7, P8, P10 (D-02, A-55) | GB/T 47127 seit 09.11.2026 und YY/T 2029 seit 29.11.2026 lokal in `.local/normen/` (nie versioniert); ISO/IEC TS 27571 nicht vorhanden, der Kauf ist beschlossen (D-26, beim Projektverantwortlichen) |
 | Konten: Gitee, PyPI/TestPyPI (Trusted Publishing) | Spiegel, Veröffentlichung (D-07, D-15) | nicht bekannt; weder Projektdokumente noch Faktenbasis belegen ein angelegtes Konto [NV] |
 | Freigabe von Downloads außerhalb D-06 | CC-BY-4.0-Rechtstext, npm/jsr-Lizenzdateien des Validators (D-15); LGPL-3.0/GPL-3.0-Texte für isomorphic-git (D-16); URL-Liste der acht übrigen Lücken (D-17) | freigegeben und abgelegt (`LICENSES/`, `license-gate/third_party/`, `license-gate/licence_texts.toml`; D-15/D-16 in 4.7.7) [G] |
 | Entscheidung zu den übrigen fehlenden Lizenztexten | Pakete im dist von hed-validator, hash-wasm (Brumme, argon2), `@jspm/core`, libaec/libsz im Linux-h5py-Wheel, Bibliotheken von python-build-standalone, focus-visible und material-design-color der Doku | entschieden (D-17, 27.10.2026); `license-gate/known_missing.toml` ist leer |
 | Versand der Anfrage an die Validator-Entwickler (D-16) | Ersatz des LGPL-Abschnitts in isomorphic-git | Entwurf liegt privat in `.local/p5/upstream_issue_bids_validator.md`; am 16.11.2026 vom Projektverantwortlichen gesendet: https://github.com/bids-standard/bids-validator/issues/470 |
 | muttersprachliche zh-Prüfung | alle zh-Texte (A-07, STOPP G1); Prüfpaket aus `tools/zh_review_package.py` (4.7.8), nach dem letzten G1-Lauf neu erzeugt | erledigt am 09.11.2026 durch den Lead (D-22, A-112) |
 | Bestätigung der Annahmen A-78..A-89, der R16-Lesart und der bekannten Grenzen; Freigabe von Merge und Release | STOPP G1 (4.7.21) | Annahmen und Lesarten bestätigt (D-18, 29.10.2026); Grenzen zur Kenntnis genommen (D-21); v0.1.0 freigegeben (D-25) und am 15.11.2026 veröffentlicht (`main` 1ee4299, Tag, GitHub-Release, TestPyPI, PyPI) |
-| Kernbegriffe von P6 in der zh-Prüfung, vollständige P6-Texte vor v0.2 | D-17 Option C (Liste in FORTSCHRITT „Für STOPP G1 vorgemerkt“) | offen |
-| Bestätigung der Annahmen A-90..A-92 | STOPP G2 (4.8.11) | offen |
+| Kernbegriffe von P6 in der zh-Prüfung, vollständige P6-Texte vor v0.2 | D-17 Option C (Liste in FORTSCHRITT „Für STOPP G1 vorgemerkt“) | erledigt in der zh-Prüfung des Leads über alle Texte am 09.11.2026 (A-112) |
+| Bestätigung der Annahmen A-90..A-92 | STOPP G2 (4.8.11) | bestätigt (D-21, 09.11.2026) |
 | vorübergehender eigener Runner für den echten Lauf der CI-Integration | V-03, vor dem Release von v1.0 (D-19) | erledigt am 13.11.2026 (`ci-integration` 43405451313, 4.11.6); Registrierung entfernt |
-| Bestätigung der Annahmen A-93..A-99 (darunter die Abweichung von A-95 vom Entwurf) | Freigabe nach P9, STOPP G2 (4.9.9) | offen |
-| Kernbegriffe von P9 in der zh-Prüfung, vollständige P9-Texte vor v1.0 | D-19 wie D-17 Option C (Liste in FORTSCHRITT „Für STOPP G2 vorgemerkt“) | offen |
+| Bestätigung der Annahmen A-93..A-99 (darunter die Abweichung von A-95 vom Entwurf) | Freigabe nach P9, STOPP G2 (4.9.9) | bestätigt (D-21, 09.11.2026) |
+| Kernbegriffe von P9 in der zh-Prüfung, vollständige P9-Texte vor v1.0 | D-19 wie D-17 Option C (Liste in FORTSCHRITT „Für STOPP G2 vorgemerkt“) | erledigt in der zh-Prüfung des Leads über alle Texte am 09.11.2026 (A-112) |
+| Bestätigung der Annahmen A-118..A-123 (darunter die Lesart zu 可 gegen den Wortlaut von RP-03), Basis von v0.2.0, Kauf von ISO/IEC TS 27571 | STOPP G2 (4.12) | entschieden (D-26, 29.11.2026) |
+| zh-Prüfung der neuen und geänderten Texte von P7 und P8 | vor dem Release von v0.2.0 (D-26, wie A-112) | durch den Lead |
 | Sichtprüfung einer Nachweismappe (`dossier.pdf`) | REP-08 (Muster D-18) | erledigt am 14.11.2026 an der Beispielmappe, ohne Befund (D-24) |
 | juristische Prüfung der PIA-Vorlage durch eine in der VR China zugelassene Rechtsberatung | NV-F05, vor der ersten echten Verwendung, kein Release-Gate (D-19) | offen |
 | ein echter Lauf der GitLab-Vorlage | V-03 (A-98) | offen, nie auf GitLab gelaufen |
@@ -3165,7 +3167,7 @@ Fallen:
 
 #### 4.12.5 Stand heute und was offen ist
 
-- Die Annahmen A-118 bis A-123 warten auf STOPP G2.
+- Die Annahmen A-118 bis A-123 sind mit D-26 (29.11.2026) freigegeben.
 - Datensätze mit echten Referenz- und Zweitsystemzeiten gibt es hier nicht; die Tests nutzen synthetische
   Ereignistabellen.
 - Der Wächter gegen den Normwortlaut läuft nur lokal (die CI hat keine Normtexte); vor jedem Release lokal laufen

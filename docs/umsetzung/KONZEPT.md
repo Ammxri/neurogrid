@@ -590,7 +590,7 @@ approval_ref = "EC-2026-17"
 | R10 | Kein GitHub-/Linux-Lauf vor v0.1 | NG-N04, TECH-05/11 spät geprüft | E2; seit D-15 läuft `ci.yml`, seit Review R10 auch `offline.yml` auf jedem Push auf `dev` (Stand 55335ca: `offline` grün, Testjobs von `ci` rot; dcec9bd nach der zweiten CI-Fix-Runde: beide ganz grün; 18da12f: Testjobs von `ci` rot; 27c3e90 nach der dritten CI-Fix-Runde: beide ganz grün) | P1 |
 | R11 | zh-Texte, Rechtstexte | Qualität | Platzhalter, Prüfung vor Veröffentlichung | P5, P9 |
 | R12 | Gate G1 (BIZ-05) | – | **STOPP nach P5** | nach P5 |
-| R13 | Gate G2 (BIZ-05) | – | **STOPP nach Abschluss von v0.2** (nach P8, oder früher, wenn nur normabhängige Phasen übrig sind) | nach P8 |
+| R13 | Gate G2 (BIZ-05) | – | **STOPP nach Abschluss von v0.2** (nach P8, oder früher, wenn nur normabhängige Phasen übrig sind); entschieden am 29.11.2026 (D-26) | nach P8 |
 | R14 | EEGLAB eingebettet nicht blockweise | Speicher ≈ Dateigröße | Bericht weist es aus | P2 |
 | R15 | Stichprobe übersieht örtliche Störungen | M06/M09 unvollständig | M08 über volle Länge; Stichprobe ausgewiesen | P3 |
 | R16 | M09-Methodik (autoreject 0 %, ICLabel hängt an n) | schwer vergleichbar | Parameter fest; Kalibrierung auf echten Daten; Erkennungstests | P3 |
