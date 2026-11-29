@@ -50,10 +50,12 @@ def event(**changes: Any) -> dict[str, Any]:
 def test_access_event_fields_dm09_no_user_host() -> None:
     fields = set(AccessEvent.model_fields)
     assert PRD_FIELDS <= fields
-    assert fields - PRD_FIELDS == {"format_version", "seq", "tool_version"}
+    assert fields - PRD_FIELDS == {"format_version", "seq", "tool_version", "terminal"}  # terminal: A-121
     for forbidden in ("user", "host", "pid", "path", "machine", "login", "computer"):
         assert not [name for name in fields if forbidden in name], forbidden
-    assert all(field.is_required() for field in AccessEvent.model_fields.values())  # the hash input is fixed
+    # the hash input is fixed: every field is required, the terminal by the format version (absent in 1,
+    # required in 2; tests/unit/vault/test_ledger_terminal.py)
+    assert all(field.is_required() for name, field in AccessEvent.model_fields.items() if name != "terminal")
 
 
 def test_actions_are_the_vocabulary_of_the_role_register() -> None:
@@ -136,7 +138,7 @@ def test_strict_rejections(field: str, value: Any) -> None:
         AccessEvent.model_validate(event(**{field: value}), strict=True)
 
 
-@pytest.mark.parametrize("missing", sorted(AccessEvent.model_fields))
+@pytest.mark.parametrize("missing", sorted(set(AccessEvent.model_fields) - {"terminal"}))
 def test_every_field_is_required(missing: str) -> None:
     data = event()
     del data[missing]
@@ -219,7 +221,10 @@ def test_schema_is_generated_and_checked_in() -> None:
     assert gen_schemas.MODELS["access_event"] is AccessEvent
     path = ROOT / "src" / "neurogrid" / "schemas" / "access_event.schema.json"
     schema = json.loads(path.read_text(encoding="utf-8"))
-    assert set(schema["required"]) == set(AccessEvent.model_fields)
+    assert set(schema["required"]) == set(AccessEvent.model_fields) - {"terminal"}
+    (by_version,) = schema["allOf"]  # terminal absent in format version 1, required from 2 on
+    assert by_version["then"] == {"not": {"required": ["terminal"]}}
+    assert by_version["else"] == {"required": ["terminal"]}
     assert schema["additionalProperties"] is False
     assert schema["properties"]["action"]["enum"] == list(ACTIONS)
     assert path.read_text(encoding="utf-8") == gen_schemas.render(AccessEvent)

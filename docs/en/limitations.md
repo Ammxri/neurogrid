@@ -16,7 +16,11 @@ and it is not a medical device. It gives no legal advice.
 - **Calibrated thresholds** (M06, M07, M09) are the 95th percentile over five public OpenNeuro data sets
   (22 recordings, 1050 channels). They may not fit other devices, montages or populations; check and override
   them with a justification.
-- This version contains no content from YY/T 2029-2026. The placeholder pack yyt2029 (one example rule without clause, loaded only with `--allow-draft-rulepacks`, never counted) is not based on the norm text either; the clause-based pack follows once the norm text has been read.
+- Version 0.1 contains no content from YY/T 2029-2026; the rule pack yyt2029 of the later versions follows the clause inventory of the norm, with clause numbers and own short texts, never the wording of the norm.
+- A semi-automatic rule of yyt2029 checks only that the filed document exists, is no link and matches its
+  recorded hash, never what it says. The pack measures the system noise on the recordings by the method
+  of the norm, not on a short-circuited input; the reference and second-system times of the annotation
+  methods come from columns of the events table that you fill in ([Rule packs](rulepacks.md#yyt2029)).
 
 ## Methods {#methods}
 
@@ -56,8 +60,8 @@ supported ([Installation](installation.md#platforms)).
 
 NeuroVault is partly available: the vault folder, the consent records, the hash-chained access log with
 `vault init`, `vault log` and `vault verify`, the role register, the retention periods, the risk register and the
-impact assessment and the export package ([NeuroVault](vault.md)). The details of the access log that
-depend on the text of YY/T 2029 follow once the norm text has been read.
+impact assessment and the export package ([NeuroVault](vault.md)). Since format version 2 every new
+access event records the terminal set in `NEUROGRID_TERMINAL`; NeuroGrid never reads a host name.
 
 - The hash chain detects changing, inserting, deleting and reordering entries inside the chain. Truncation at
   the end and complete rewriting are detected only with `vault verify --expect-head` against a head hash

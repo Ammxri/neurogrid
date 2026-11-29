@@ -10,6 +10,9 @@ the writer and by the verifier alike); ``seq`` counts 1..n. Reading is content-b
 line ends and a missing LF after the last line are tolerated; JSON is strict (no duplicate keys, NaN or
 Infinity) and a line holds at most MAX_LINE_BYTES.
 
+Versions (A-121): new events have format version 2 and carry the terminal of NEUROGRID_TERMINAL (null
+when unset); events of version 1, written before the field existed, are read and verified as stored.
+
 Locking (neurogrid.vault.lock): ``append`` takes the vault lock for reading the tail and appending;
 ``append_locked`` does both under a lock the caller holds. Readers (``verify``, ``vault log --show``, the
 CORE-NV03-01 measurement) take the lock only to note the size S of the log (``snapshot``) and read the bytes
@@ -51,6 +54,7 @@ from neurogrid.model.access import (
     MAX_APPROVAL_REF_CHARS,
     MAX_OBJECTS,
     MAX_PURPOSE_CHARS,
+    TERMINAL_VARIABLE,
     AccessEvent,
     format_time,
     object_problem,
@@ -90,16 +94,27 @@ def compact_event(data: AccessEvent | Mapping[str, Any]) -> bytes:
     of text; tests/unit/vault/test_ledger.py compares both) without the generic normalisation, which a log of
     a million lines would pay for on every entry. Only for validated values (no lone surrogates)."""
     if isinstance(data, AccessEvent):
-        data = data.model_dump(mode="json")
+        data = data.stored()
     text = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return text.encode("utf-8")
 
 
 def event_hash(event: AccessEvent | Mapping[str, Any]) -> str:
     """SHA-256 (hex) over the canonical compact JSON of the event without its ``hash`` field."""
-    data = event.model_dump(mode="json") if isinstance(event, AccessEvent) else dict(event)
+    data = event.stored() if isinstance(event, AccessEvent) else dict(event)
     data.pop("hash", None)
     return hashlib.sha256(compact_event(data)).hexdigest()
+
+
+def terminal() -> str | None:
+    """The terminal of new events: NEUROGRID_TERMINAL (empty or unset: none, A-121). A value that is no
+    label (model.access.ROLE_PATTERN) is the tool error errors.vault.terminal_invalid (exit 2)."""
+    value = os.environ.get(TERMINAL_VARIABLE, "").strip()
+    if not value:
+        return None
+    if not role_valid(value):
+        raise InputError("vault.terminal_invalid")
+    return value
 
 
 def normalize_head(text: str) -> str:
@@ -125,6 +140,7 @@ def check_fields(
     long, a control character or a lone surrogate). ValueError for an empty object list."""
     if role is not None and not role_valid(role):
         raise InputError("vault.role_invalid")
+    terminal()  # an invalid NEUROGRID_TERMINAL ends the command before anything is read or written
     if action not in ACTIONS:
         raise InputError("vault.action_invalid", allowed=", ".join(ACTIONS))
     if not objects:
@@ -141,7 +157,7 @@ def check_fields(
         if value is not None and (not value or len(value) > limit or text_problem(value) is not None):
             raise InputError("vault.text_invalid", field=name)
     sample = _body(
-        _LARGEST_SEQ, "2000-01-01T00:00:00Z", role, action, objects, purpose, approval_ref, GENESIS
+        _LARGEST_SEQ, "2000-01-01T00:00:00Z", role, action, objects, purpose, approval_ref, GENESIS, "x" * 80
     )
     if len(compact_event({**sample, "hash": GENESIS})) > MAX_LINE_BYTES:
         raise InputError("vault.too_many_objects", limit=MAX_OBJECTS)
@@ -156,9 +172,11 @@ def _body(
     purpose: str | None,
     approval_ref: str | None,
     previous_hash: str,
+    terminal_label: str | None,
 ) -> dict[str, Any]:
     return {
         "format_version": FORMAT_VERSION,
+        "terminal": terminal_label,
         "seq": seq,
         "time": moment,
         "role": role,
@@ -593,7 +611,9 @@ def append_locked(
             return AppendOutcome("log_damaged")
         previous, terminate = tail
         seq, previous_hash = (1, GENESIS) if previous is None else (previous.seq + 1, previous.hash)
-        body = _body(seq, format_time(now()), role, action, objects, purpose, approval_ref, previous_hash)
+        body = _body(
+            seq, format_time(now()), role, action, objects, purpose, approval_ref, previous_hash, terminal()
+        )
         event = AccessEvent.model_validate({**body, "hash": event_hash(body)}, strict=True)
         data = (b"\n" if terminate else b"") + compact_event(event) + b"\n"
         view = memoryview(data)

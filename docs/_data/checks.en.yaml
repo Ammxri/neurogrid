@@ -152,3 +152,38 @@ structure.storage_format:
   passes: "the storage format is one of `formats` (comma-separated list, case-insensitive)"
 structure.supported_format:
   object: "each data file"
+yyt2029.access_log:
+  object: "the dataset: the events of its vault's access log before the day before the reference date"
+yyt2029.alignment:
+  object: "each recording with an events table: the events with a time in `onset` and in `[annotation] alignment_onset_column`"
+  passes: "the absolute mean of the error series (second time − onset) is at most `max_abs_mean_s` and its variance at most `max_variance_s2`, each where stated (−1 = not stated)"
+yyt2029.label_times:
+  object: "each signal recording with labels"
+yyt2029.label_values:
+  object: "each signal recording with labels"
+yyt2029.label_vocabulary:
+  object: "each signal recording with labels and each label value"
+yyt2029.labels_present:
+  object: "each signal recording, once the dataset carries labels at all"
+yyt2029.line_noise:
+  object: "each EEG channel (Welch spectrum of the streaming pass)"
+  passes: "the largest line component over the fundamental and its harmonics is at most `max_uvpp` (µVpp) and `max_uv2_per_hz` (µV²/Hz), each where stated (−1 = not stated)"
+yyt2029.metadata_format:
+  object: "the dataset"
+yyt2029.noise_floor:
+  object: "each EEG channel (band-pass near half the sampling rate, clear of the line harmonics)"
+  passes: "the RMS after the band-pass is at most `max_uvrms` (µVrms) where stated (−1 = not stated)"
+yyt2029.resolution:
+  object: "each recording"
+yyt2029.roles:
+  object: "the dataset: the role register roles.yaml of its vault"
+yyt2029.sampling_rate:
+  object: "each recording"
+yyt2029.segment_deviation:
+  object: "each recording with an events table: the labels with duration > 0 and a reference onset and duration"
+  passes: "the largest onset difference is at most `max_onset_s`, the largest end difference at most `max_offset_s` and the largest deviation rate at most `max_rate_percent`, each where stated (−1 = not stated)"
+yyt2029.signal_type:
+  object: "each recording"
+yyt2029.time_difference:
+  object: "each recording with an events table: the labels with duration 0 or n/a and a reference time"
+  passes: "the largest difference between label time and reference time is at most `max_s` where stated (−1 = not stated)"

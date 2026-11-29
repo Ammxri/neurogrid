@@ -1,25 +1,724 @@
-# NeuroGrid rule pack yyt2029: placeholder scaffold (RP-10, A-41, A-92), not based on the norm text.
-# The norm text has not been read, so nothing in this file is taken from it (V-06, A-55): the only rule is
-# the example of the product specification, with the clause TBD and a placeholder parameter, and no further
-# rule is invented before the text is read (A-41). The pack loads only with --allow-draft-rulepacks; its
-# findings are listed as "not evaluated" and never count for the exit code, the traffic light or the
-# coverage measure. norm: true and severity error are set on purpose: the tests show that even then nothing
-# counts and the coverage stays n/a, and the clause inventory (P8) only has to switch source_status.
-# The titles are the published title of the check signal.sampling_rate_consistency.
-# No line of this file may name the norm or the pack followed by a dotted number within 40 characters
-# (tests/unit/test_norm_independence.py), so the version stands on its own line.
+# NeuroGrid rule pack for YY/T 2029—2026, quality requirements and evaluation methods of EEG datasets for AI
+# algorithms of brain-computer interface medical devices (RP-02, RP-03, RP-06, RP-10; P8). Built from the norm
+# text the owner handed over: every requirement of chapters 4 to 7 has a rule (clause inventory, A-118). Clause
+# numbers only; titles are own short texts (A-55). Severity by the verbal form (GB/T 1.1): shall/shall not =
+# error, should = warning (also for the form "recommended"), "need" as shall (AF-2); permissions carry no rule.
+# Most clauses ask the dataset's maker to record or describe something; the norm checks them by reviewing the
+# documents (8.2.1 to 8.2.4, 8.4): semi-automatic rules with evidence.document (the filed document exists and
+# its hash matches; NeuroGrid does not judge its content, A-15, A-119), manual where a judgement is needed.
+# The automatic rules and the four test methods of chapter 8 live in neurogrid/checks/yyt2029.py (A-120). The
+# stated values of the methods (system noise, annotation accuracy, alignment) are parameters: -1 = not
+# stated, then the rule is not checkable and only reports the measured value. Clauses on invasive or
+# non-invasive electrodes and "where applicable" are not_applicable with a justification in evidence.yaml
+# (AF-12). Rule IDs follow PACK-PHASE-NNN in clause order.
 rulepack: yyt2029
 version: "0.2.0-draft"
-source: "YY/T 2029-2026, norm text not read"
-source_status: placeholder
+source: "YY/T 2029-2026, clause inventory of the norm text (P8)"
+source_status: inventory
 norm: true
 rules:
+  # --- chapter 4 -------------------------------------------------------------------------------------------
+  - id: YYT2029-STO-001
+    clause: "4"
+    title_zh: 数据集说明按 YY/T 1833.2 第 4 章编写（证明材料）
+    title_en: Dataset description written per YY/T 1833.2 chapter 4 (evidence)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-STO-002
+    clause: "4"
+    title_zh: 元数据采用结构化格式（BIDS 或 GB/T 47127）
+    title_en: Metadata in a structured format (BIDS or GB/T 47127)
+    phase: storage
+    check: yyt2029.metadata_format
+    severity: warning
+    verification: automatic
+
+  # --- chapter 5: acquisition ------------------------------------------------------------------------------
   - id: YYT2029-ACQ-001
-    clause: TBD
-    title_zh: 采样率已记录且一致
-    title_en: Sampling rate documented and consistent
+    clause: "5.1.1"
+    title_zh: 电极类型说明（文件）
+    title_en: Electrode type described (document)
     phase: acquisition
-    check: signal.sampling_rate_consistency
-    params: {min_hz: 500}
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-002
+    clause: "5.1.2"
+    title_zh: 电极几何结构与触点（文件）
+    title_en: Electrode geometry and contacts (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-003
+    clause: "5.1.3"
+    title_zh: 电极阻抗测试方法与初始结果（文件）
+    title_en: Electrode impedance test method and initial result (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-004
+    clause: "5.1.4"
+    title_zh: 电极安全性：注册证或安全性试验结果（文件）
+    title_en: "Electrode safety: registration or safety test results (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-005
+    clause: "5.2.1"
+    title_zh: 与电极类型相应的电极布局（文件）
+    title_en: Electrode layout for the electrode type (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-006
+    clause: "5.2.1"
+    title_zh: 电极布局细节：数量、位置、参考与接地或植入位点（文件）
+    title_en: "Layout details: count, positions, reference and ground or implant sites (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: warning
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-007
+    clause: "5.2.2"
+    title_zh: 非侵入式：电极使用之前、期间及之后的接触阻抗与其测量条件（文件）
+    title_en: "Non-invasive: contact impedance before, during and after use, with test conditions (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-008
+    clause: "5.2.3"
+    title_zh: 侵入式：植入相关信息（文件）
+    title_en: "Invasive: implantation information (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-009
+    clause: "5.2.4"
+    title_zh: 记录的信号类型可知
+    title_en: Signal type of the recordings recorded
+    phase: acquisition
+    check: yyt2029.signal_type
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-010
+    clause: "5.2.5"
+    title_zh: 非侵入式：测试前后睁眼、闭眼与眨眼时的背景脑电（文件）
+    title_en: "Non-invasive: background EEG eyes open, closed and blinking before and after the test (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-011
+    clause: "5.2.5"
+    title_zh: 侵入式：植入后、使用期间与取出前的背景脑电及其标注（文件）
+    title_en: "Invasive: background EEG after implantation, during use and before removal, annotated (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-012
+    clause: "5.2.5"
+    title_zh: 侵入式：每次背景脑电不短于 30 min 并含静息态（文件）
+    title_en: "Invasive: background EEG of at least 30 min each, with rest (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: warning
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-013
+    clause: "5.2.6"
+    title_zh: 系统噪声声称值：工频噪声与基底噪声（文件）
+    title_en: "Stated system noise: line noise and noise floor (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-014
+    clause: "5.2.6"
+    title_zh: 工频噪声不超过声称值
+    title_en: Line noise within the stated value
+    phase: acquisition
+    check: yyt2029.line_noise
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-015
+    clause: "5.2.6"
+    title_zh: 基底噪声不超过声称值
+    title_en: Noise floor within the stated value
+    phase: acquisition
+    check: yyt2029.noise_floor
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-016
+    clause: "5.2.7"
+    title_zh: 采样率已记录
+    title_en: Sampling rate recorded
+    phase: acquisition
+    check: yyt2029.sampling_rate
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-017
+    clause: "5.2.8"
+    title_zh: 分辨率已记录
+    title_en: Resolution recorded
+    phase: acquisition
+    check: yyt2029.resolution
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-018
+    clause: "5.2.9"
+    title_zh: 滤波器设置及实现方式（文件）
+    title_en: Filter settings and implementation (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-019
+    clause: "5.2.10"
+    title_zh: 尖峰检测设定（如适用）（文件）
+    title_en: Spike detection settings, where used (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-020
+    clause: "5.2.11"
+    title_zh: 尖峰分选方法与参数（如适用）（文件）
+    title_en: Spike sorting methods and parameters, where used (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-021
+    clause: "5.3.1"
+    title_zh: 传输稳定性指标（文件）
+    title_en: Transmission stability (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-022
+    clause: "5.3.2"
+    title_zh: 传输方案与系统延迟（文件）
+    title_en: Transmission scheme and latency (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-023
+    clause: "5.3.3"
+    title_zh: 多设备时钟同步情况（文件）
+    title_en: Clock synchronisation between devices (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-024
+    clause: "5.3.4"
+    title_zh: 数据传输速率（文件）
+    title_en: Data transfer rate (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-025
+    clause: "5.3.4"
+    title_zh: 多通道传输速率与器械预期用途相匹配（证明材料）
+    title_en: Multichannel transfer rate fits the intended use of the device (evidence)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-ACQ-026
+    clause: "5.4.1"
+    title_zh: 实验范式类型（文件）
+    title_en: Paradigm type (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-027
+    clause: "5.4.2.1"
+    title_zh: 任务要求（文件）
+    title_en: Task requirements (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-028
+    clause: "5.4.2.2"
+    title_zh: 条件集合（文件）
+    title_en: Set of conditions (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-029
+    clause: "5.4.2.3"
+    title_zh: 条件顺序、随机化与盲法（文件）
+    title_en: Order of conditions, randomisation and blinding (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-030
+    clause: "5.4.2.4"
+    title_zh: 试次数量及其设计依据（文件）
+    title_en: Trial numbers and their rationale (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-031
+    clause: "5.4.3.1"
+    title_zh: 刺激的类型、格式、参数与时间（文件）
+    title_en: "Stimuli: type, format, parameters and timing (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-032
+    clause: "5.4.3.2"
+    title_zh: 引导信号（实验前及实验中）（文件）
+    title_en: Cues before and during the experiment (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-033
+    clause: "5.4.4.1"
+    title_zh: 任务、流程时序与其他情况（文件）
+    title_en: Tasks, timing of the procedure and incidents (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-034
+    clause: "5.4.4.2"
+    title_zh: 交互方式（文件）
+    title_en: Interaction method (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-035
+    clause: "5.4.4.3"
+    title_zh: 行为评估：结果分类与判断标准（文件）
+    title_en: "Behaviour evaluation: classes and criteria (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-036
+    clause: "5.4.4.4"
+    title_zh: 行为反馈：每试次与总结性反馈（文件）
+    title_en: "Behaviour feedback: per trial and summary (document)"
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACQ-037
+    clause: "5.4.5"
+    title_zh: 每名受试者的性别和年龄已记录
+    title_en: Sex and age of every subject recorded
+    phase: acquisition
+    check: ai.demographics_complete
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ACQ-038
+    clause: "5.4.5"
+    title_zh: 个体特征与脑机接口经验（文件）
+    title_en: Individual characteristics and BCI experience (document)
+    phase: acquisition
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  # --- chapter 6: processing and annotation ----------------------------------------------------------------
+  - id: YYT2029-PROC-001
+    clause: "6.1"
+    title_zh: 隐私保护手段与脱敏规则（文件）
+    title_en: Privacy protection and de-identification rules (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-002
+    clause: "6.1"
+    title_zh: 数据已按所述规则脱敏（证明材料）
+    title_en: Data de-identified as described (evidence)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-PROC-003
+    clause: "6.2"
+    title_zh: 筛选条件与方法（文件）
+    title_en: Screening criteria and method (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-004
+    clause: "6.2"
+    title_zh: 数据已按所述条件筛选（证明材料）
+    title_en: Data screened as described (evidence)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-PROC-005
+    clause: "6.3"
+    title_zh: 清洗方法与要求（文件）
+    title_en: Cleaning method and requirements (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-006
+    clause: "6.3"
+    title_zh: 数据已按所述方法清洗（证明材料）
+    title_en: Data cleaned as described (evidence)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-PROC-007
+    clause: "6.3"
+    title_zh: 清洗过程记录（文件）
+    title_en: Records of the cleaning (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-008
+    clause: "6.6"
+    title_zh: 不同系统间时间对齐误差不超过规定值
+    title_en: Time alignment between systems within the stated values
+    phase: processing
+    check: yyt2029.alignment
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-PROC-009
+    clause: "6.6"
+    title_zh: 时间误差序列均值与方差的规定（文件）
+    title_en: Limits of the time error series, mean and variance (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-010
+    clause: "6.7"
+    title_zh: 数据分段的含义、方法与参数（如适用）（文件）
+    title_en: Segmentation, its meaning, method and parameters, where used (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-PROC-011
+    clause: "6.7"
+    title_zh: 分段数据以标准化格式存储（证明材料）
+    title_en: Segmented data stored in a standardised format (evidence)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-PROC-012
+    clause: "6.8"
+    title_zh: 是否重参考的决定（文件）
+    title_en: Decision on re-referencing (document)
+    phase: processing
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-001
+    clause: "6.4"
+    title_zh: 标签内容：标签值、说明与时间（文件）
+    title_en: "Label content: value, description and time (document)"
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-002
+    clause: "6.4"
+    title_zh: 标签值由数字或字母组成
+    title_en: Label values of digits or letters
+    phase: annotation
+    check: yyt2029.label_values
+    severity: warning
+    verification: automatic
+
+  - id: YYT2029-ANN-003
+    clause: "6.4"
+    title_zh: 标签时间为采样点索引
+    title_en: Label times as sample indices
+    phase: annotation
+    check: yyt2029.label_times
+    severity: warning
+    verification: automatic
+
+  - id: YYT2029-ANN-004
+    clause: "6.5.1"
+    title_zh: 标注的数据集中每个数据文件均含标签
+    title_en: Labels in every data file of an annotated dataset
+    phase: annotation
+    check: yyt2029.labels_present
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ANN-005
+    clause: "6.5.1"
+    title_zh: 标注说明：对象、粒度、依据、方法、工具、人员与复核（文件）
+    title_en: "Annotation: objects, granularity, basis, method, tools, staff and review (document)"
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-006
+    clause: "6.5.2"
+    title_zh: 无声明词表以外的标签
+    title_en: No labels outside the declared vocabulary
+    phase: annotation
+    check: yyt2029.label_vocabulary
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ANN-007
+    clause: "6.5.3"
+    title_zh: 标注粒度与标注对象相符（证明材料）
+    title_en: Annotation granularity fits the annotated objects (evidence)
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-ANN-008
+    clause: "6.5.3"
+    title_zh: 粒度类型与准确性指标（文件）
+    title_en: Granularity type and accuracy measures (document)
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-009
+    clause: "6.5.3"
+    title_zh: 时刻级标注时间差不超过声称值
+    title_en: Time difference of instant labels within the stated value
+    phase: annotation
+    check: yyt2029.time_difference
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ANN-010
+    clause: "6.5.3"
+    title_zh: 时间段级标注偏差不超过声称值
+    title_en: Deviation of segment labels within the stated values
+    phase: annotation
+    check: yyt2029.segment_deviation
+    severity: error
+    verification: automatic
+
+  - id: YYT2029-ANN-011
+    clause: "6.5.4"
+    title_zh: 标注依据、方法与质量验证记录（文件）
+    title_en: Annotation basis, method and quality verification records (document)
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-012
+    clause: "6.5.5"
+    title_zh: 标注人员编号与复核机制（文件）
+    title_en: Annotator IDs and review mechanism (document)
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ANN-013
+    clause: "6.5.5"
+    title_zh: 至少两人交叉核对（证明材料）
+    title_en: Cross-check by at least two persons (evidence)
+    phase: annotation
+    check: evidence.document
+    severity: warning
+    verification: manual
+
+  - id: YYT2029-ANN-014
+    clause: "6.5.5"
+    title_zh: 争议记录及其最终确认（文件）
+    title_en: Disputes and their resolution recorded (document)
+    phase: annotation
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  # --- chapter 7: storage and access -----------------------------------------------------------------------
+  - id: YYT2029-STO-003
+    clause: "7.1"
+    title_zh: 存储管理与维护（文件）
+    title_en: Storage management and maintenance (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-004
+    clause: "7.2"
+    title_zh: 存储与传输的安全措施（文件）
+    title_en: Security measures for storage and transfer (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-005
+    clause: "7.3"
+    title_zh: 采用无损压缩（证明材料）
+    title_en: Lossless compression (evidence)
+    phase: storage
+    check: evidence.document
+    severity: warning
+    verification: manual
+
+  - id: YYT2029-STO-006
+    clause: "7.3"
+    title_zh: 压缩与解压缩的方法和工具（如已压缩）（文件）
+    title_en: Compression and decompression method and tools, if compressed (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-007
+    clause: "7.4"
+    title_zh: 存储内容、方式与路径；保留原始数据；说明处理方法（文件）
+    title_en: Storage content, way and paths; raw data kept; processing explained (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-008
+    clause: "7.5"
+    title_zh: 命名规则与字段含义（文件）
+    title_en: Naming rules and field meanings (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-009
+    clause: "7.6"
+    title_zh: 备份方案、定期备份与恢复流程（文件）
+    title_en: Backup plan, regular backups and recovery procedure (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-STO-010
+    clause: "7.7"
+    title_zh: 更新记录与版本控制（文件）
+    title_en: Update history and version control (document)
+    phase: storage
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACC-001
+    clause: "7.8"
+    title_zh: 按角色设置访问权限（角色登记表）
+    title_en: Access permissions set per role (role register)
+    phase: access
+    check: yyt2029.roles
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACC-002
+    clause: "7.8"
+    title_zh: 拒绝未经授权的访问（证明材料）
+    title_en: Unauthorised access refused (evidence)
+    phase: access
+    check: evidence.document
+    severity: error
+    verification: manual
+
+  - id: YYT2029-ACC-003
+    clause: "7.9"
+    title_zh: 访问记录：访问者、时间、终端与操作（文件）
+    title_en: "Access records: accessor, time, terminal and operation (document)"
+    phase: access
+    check: evidence.document
+    severity: error
+    verification: semi_automatic
+
+  - id: YYT2029-ACC-004
+    clause: "7.9"
+    title_zh: NeuroVault 访问日志记录访问者、时间、终端与操作
+    title_en: NeuroVault access log with accessor, time, terminal and operation
+    phase: access
+    check: yyt2029.access_log
     severity: error
     verification: automatic

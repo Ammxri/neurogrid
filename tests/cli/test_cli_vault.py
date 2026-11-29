@@ -658,6 +658,7 @@ def test_vault_log_show(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
             seq=number,
             time=event["time"],
             role="QA",
+            terminal="–",  # NEUROGRID_TERMINAL not set (A-121)
             action="read",
             objects="**",
             purpose=event["purpose"],

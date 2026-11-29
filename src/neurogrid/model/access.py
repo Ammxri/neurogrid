@@ -3,10 +3,14 @@ model (tools/gen_schemas.py: schemas/access_event.schema.json).
 
 PRD → English (D-03): zeit→time (UTC), rolle→role, aktion→action, objekte→objects, zweck→purpose,
 genehmigung_ref→approval_ref, vorheriger_hash→previous_hash, hash. Added: format_version, seq (position in the
-chain, 1..n) and tool_version (the NeuroGrid version that wrote the entry).
+chain, 1..n) and tool_version (the NeuroGrid version that wrote the entry); since format version 2 the
+terminal (A-121: YY/T 2029 7.9 asks the access log for the access terminal), a label the user sets in
+the environment variable NEUROGRID_TERMINAL (same rule as a role), never read from the system. Events of
+format version 1 have no field terminal and stay valid: the hash is taken over the stored object.
 
 An event holds no OS user, host name, process ID or absolute path (A-30, A-51): ``role`` is a role name or
-initials chosen by the user (ROLE_PATTERN, KONZEPT 2.8, NZ-09), ``objects`` are relative POSIX paths or
+initials chosen by the user (ROLE_PATTERN, KONZEPT 2.8, NZ-09), ``terminal`` a label set by the user (the same
+pattern), ``objects`` are relative POSIX paths or
 patterns in two namespaces (A-14, A-66): data events name the dataset (``**`` = the whole dataset, manual
 entries dataset-relative paths and patterns), events about vault files name the file relative to the project
 root (``.neurogrid/vault/consents.yaml``). The hash rule and the chain live in neurogrid.vault.ledger.
@@ -18,13 +22,16 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime
-from typing import Annotated, Literal, get_args
+from typing import Annotated, Any, Literal, get_args
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from neurogrid.kernel.provenance import SHA256_PATTERN
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2  # the version NeuroGrid writes; version 1 (without terminal) is read as well (A-121)
+FIRST_FORMAT_VERSION = 1
+TERMINAL_SINCE = 2
+TERMINAL_VARIABLE = "NEUROGRID_TERMINAL"
 # The action vocabulary of the role register (KONZEPT 2.8); every NeuroGrid command that touches the dataset
 # or the vault maps to one of them.
 Action = Literal["read", "check", "convert", "report", "export", "consent_manage"]
@@ -104,13 +111,28 @@ def format_time(moment: datetime) -> str:
     return moment.astimezone(UTC).strftime(TIME_FORMAT)
 
 
+# The JSON schema (tools/gen_schemas.py): ``terminal`` is required from format version 2 on and absent before.
+_TERMINAL_BY_VERSION: dict[str, Any] = {
+    "allOf": [
+        {
+            "if": {"properties": {"format_version": {"const": FIRST_FORMAT_VERSION}}},
+            "then": {"not": {"required": ["terminal"]}},
+            "else": {"required": ["terminal"]},
+        }
+    ]
+}
+
+
 class AccessEvent(BaseModel):
-    """One entry of access.jsonl (DM-09). Every field is required (null where the value is unknown), so the
-    hash input is exactly the stored object without ``hash`` (neurogrid.vault.ledger)."""
+    """One entry of access.jsonl (DM-09). Every field is required (null where the value is unknown; terminal
+    from format version 2 on, absent in version 1), so the hash input is exactly the stored object without
+    ``hash`` (neurogrid.vault.ledger)."""
 
-    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+    model_config = ConfigDict(
+        strict=True, extra="forbid", frozen=True, json_schema_extra=_TERMINAL_BY_VERSION
+    )
 
-    format_version: int = Field(ge=FORMAT_VERSION, le=FORMAT_VERSION)
+    format_version: int = Field(ge=FIRST_FORMAT_VERSION, le=FORMAT_VERSION)
     seq: int = Field(ge=1)
     time: str = Field(pattern=TIME_PATTERN)
     role: str | None = Field(pattern=ROLE_PATTERN)
@@ -123,6 +145,26 @@ class AccessEvent(BaseModel):
     tool_version: str = Field(min_length=1, max_length=MAX_TOOL_VERSION_CHARS)
     previous_hash: str = Field(pattern=SHA256_PATTERN)
     hash: str = Field(pattern=SHA256_PATTERN)
+    terminal: str | None = Field(default=None, pattern=ROLE_PATTERN)  # from format version 2 on (A-121)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _terminal_by_version(cls, data: object) -> object:
+        """Version 1 has no field terminal, version 2 always has it (null when unknown)."""
+        if isinstance(data, dict):
+            version = data.get("format_version")
+            if version == FIRST_FORMAT_VERSION and "terminal" in data:
+                raise ValueError("format version 1 has no terminal")
+            if version == TERMINAL_SINCE and "terminal" not in data:
+                raise ValueError("format version 2 records the terminal")
+        return data
+
+    def stored(self) -> dict[str, Any]:
+        """The stored object (JSON types): an event of format version 1 has no field terminal."""
+        data = self.model_dump(mode="json")
+        if self.format_version == FIRST_FORMAT_VERSION:
+            data.pop("terminal", None)
+        return data
 
     @field_validator("time")
     @classmethod
@@ -131,11 +173,11 @@ class AccessEvent(BaseModel):
             raise ValueError("expected a UTC time YYYY-MM-DDTHH:MM:SSZ")
         return value
 
-    @field_validator("role")
+    @field_validator("role", "terminal")
     @classmethod
     def _role(cls, value: str | None) -> str | None:
         if value is not None and not role_valid(value):
-            raise ValueError("expected a role name or initials")
+            raise ValueError("expected a role name, initials or a terminal label")
         return value
 
     @field_validator("objects")

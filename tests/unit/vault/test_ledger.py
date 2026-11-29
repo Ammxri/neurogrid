@@ -132,7 +132,8 @@ def test_compact_event_equals_kernel_canonical_compact(changes: dict[str, Any]) 
     event = body(7, "b" * 64, **changes)
     assert ledger.compact_event(event) == canonical.compact(event)
     parsed = AccessEvent.model_validate(event, strict=True)
-    assert ledger.compact_event(parsed) == canonical.compact(parsed)
+    # the stored object of a format version 1 event has no field terminal (A-121)
+    assert ledger.compact_event(parsed) == canonical.compact(parsed.stored())
     assert event_hash(parsed) == event["hash"]
 
 

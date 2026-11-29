@@ -29,7 +29,7 @@ questions:
     topic_en: "Spelling of the modality folders"
     topic_zh: "模态目录名的大小写"
     question_en: "Clause 6.2 says the modality folders use English lower-case abbreviations, but its list writes EEG, fNIRS, MEG, fMRI, iEEG and uEphys, and the file name suffixes of 7.5.7.1 use the same mixed spelling. Which spelling is required?"
-    question_zh: "6.2 规定模态目录采用英文小写字母缩写，但其列表写作 EEG、fNIRS、MEG、fMRI、iEEG 和 uEphys，7.5.7.1 中的文件名后缀也采用同样的大小写混合写法。应采用哪种写法？"
+    question_zh: "6.2 规定模态目录用英文小写缩写命名，但其列表写作 EEG、fNIRS、MEG、fMRI、iEEG 和 uEphys，7.5.7.1 中的文件名后缀也采用同样的大小写混合写法。应采用哪种写法？"
     readings:
       - {id: a, en: "Only the spelling of the list (EEG, fNIRS …).", zh: "只能采用列表中的写法（EEG、fNIRS 等）。"}
       - {id: b, en: "Only lower case (eeg, fnirs …).", zh: "只能采用全小写（eeg、fnirs 等）。"}
@@ -63,13 +63,13 @@ questions:
     topic_en: "<matches> of the event table"
     topic_zh: "事件元数据文件中的 <matches>"
     question_en: "Clause 7.6 names an event table <matches>_events.<extension>, where <matches> is the file name of the signal file. Does <matches> include the extension of the signal file?"
-    question_zh: "7.6 规定事件元数据文件命名为 <matches>_events.<extension>，其中 <matches> 为对应信号记录数据文件的文件名。<matches> 是否包含信号记录数据文件的扩展名？"
+    question_zh: "7.6 规定事件元数据文件命名为 <matches>_events.<extension>，<matches> 取自与之配套的那个信号记录数据文件之名。<matches> 是否包含该信号记录数据文件的扩展名？"
     readings:
       - {id: a, en: "Without the extension (sub-01_task-rest_EEG_events.tsv).", zh: "不含扩展名（sub-01_task-rest_EEG_events.tsv）。"}
       - {id: b, en: "With the extension (sub-01_task-rest_EEG.edf_events.tsv).", zh: "含扩展名（sub-01_task-rest_EEG.edf_events.tsv）。"}
     chosen: a
     rationale_en: "The sidecar shares the name without its extension (7.5.7.2), and so do the channel and electrode tables; NeuroGrid reads both forms and reports the second as an info."
-    rationale_zh: "附属元数据文件与信号记录数据文件仅扩展名不同（7.5.7.2），通道和电极元数据文件的命名也不含扩展名；NeuroGrid 两种形式都能读取，对第二种给出提示。"
+    rationale_zh: "附属元数据文件与信号记录数据文件仅扩展名不同（7.5.7.2），通道元数据文件和电极元数据文件的名称也不含扩展名；NeuroGrid 两种形式都能读取，对第二种给出提示。"
     status: open
     effect: none
   - id: IQ-004
@@ -102,5 +102,217 @@ questions:
     chosen: a
     rationale_en: "The identifiers of the format are English, the definitions Chinese; both forms are accepted, without regard to case."
     rationale_zh: "该格式的标识符为英文，定义为中文；两种形式均接受，不区分大小写。"
+    status: open
+    effect: none
+  - id: IQ-006
+    rulepack: yyt2029
+    clause: "5.2.5, 6.5.5"
+    rules: [YYT2029-ACQ-012, YYT2029-ANN-013, YYT2029-ANN-014]
+    topic_en: "Wording other than shall, should and may"
+    topic_zh: "“应”“宜”“可”以外的措辞"
+    question_en: "Two clauses use the words 'recommended' (5.2.5, 6.5.5) and 'needs to' (6.5.5), which are not among the verbal forms of GB/T 1.1. How binding are they?"
+    question_zh: "有两个条款使用了“建议”（5.2.5、6.5.5）和“需”（6.5.5），它们不属于 GB/T 1.1 规定的助动词。其约束力如何？"
+    readings:
+      - {id: a, en: "'Recommended' as should (warning), 'needs to' as shall (error).", zh: "“建议”按“宜”处理（警告），“需”按“应”处理（错误）。"}
+      - {id: b, en: "Both as may (info).", zh: "两者均按“可”处理（提示）。"}
+      - {id: c, en: "'Needs to' as should (warning).", zh: "“需”按“宜”处理（警告）。"}
+    chosen: a
+    rationale_en: "The verbal form closest in meaning; the severity of the rules shows the reading."
+    rationale_zh: "按含义取最接近的助动词；规则的严重程度体现了这一解读。"
+    status: open
+    effect: none
+  - id: IQ-007
+    rulepack: yyt2029
+    clause: "4, 6.4, 6.5.3"
+    rules: []
+    topic_en: "Permissions without a rule"
+    topic_zh: "无对应规则的许可性条文"
+    question_en: "Some sentences only permit something: a data file may hold several segments, label values may be numbers, letters, symbols or text, the granularity may be instant, segment or whole. Do they need a check of their own?"
+    question_zh: "部分条文仅表示许可：一个数据文件允许含有多段数据，标签值允许是数字、字母、符号或文本，粒度允许是时刻、时间段或整体。是否需要单独检查？"
+    readings:
+      - {id: a, en: "No rule; the clause inventory lists them.", zh: "不设规则；条款清单中列出。"}
+      - {id: b, en: "An info rule each that always passes.", zh: "各设一条始终通过的提示规则。"}
+    chosen: a
+    rationale_en: "A permission states nothing that could be missed; a rule that always passes would only add noise."
+    rationale_zh: "许可不包含可能被违反的内容；始终通过的规则只会增加干扰。"
+    status: open
+    effect: none
+  - id: IQ-008
+    rulepack: yyt2029
+    clause: "8.1, 8.3.2"
+    rules: [YYT2029-ACQ-014, YYT2029-ACQ-015, YYT2029-ANN-009, YYT2029-ANN-010]
+    topic_en: "Sample of at least 10 percent"
+    topic_zh: "不低于 10 % 的抽样"
+    question_en: "The test methods examine a uniform random sample of at least 10 % of the data files and of the labels. May a tool examine all of them instead?"
+    question_zh: "测试方法对数据文件和标签做均匀随机的抽样，抽取比例至少 10 %。工具能否改为检验全部数据文件和标签？"
+    readings:
+      - {id: a, en: "All data files and labels; the result never depends on chance.", zh: "全部数据文件和标签；结果从不取决于偶然。"}
+      - {id: b, en: "A random sample with a recorded seed.", zh: "按记录的随机种子随机抽样。"}
+    chosen: a
+    rationale_en: "Examining all of them covers at least 10 % and keeps two runs identical."
+    rationale_zh: "检验全部即覆盖了不低于 10 % 的比例，并使两次运行结果相同。"
+    status: open
+    effect: none
+  - id: IQ-009
+    rulepack: yyt2029
+    clause: "8.2.2"
+    rules: [YYT2029-ACQ-014]
+    topic_en: "Measuring the line noise"
+    topic_zh: "工频噪声的测量"
+    question_en: "The method takes the peak amplitude or the power spectral density at the fundamental and its harmonics, but names no window, no band around each harmonic and no rule for combining the harmonics. Which ones apply?"
+    question_zh: "该方法取基波及各次谐波处的峰值幅值或功率谱密度，但没有规定窗口、各谐波周围的频带以及如何合并各谐波。应采用哪些？"
+    readings:
+      - {id: a, en: "Welch spectrum of the whole recording (2-s periodic Hann windows), the largest bin within 1 Hz of each harmonic below half the sampling rate, the largest value over the harmonics.", zh: "整段记录的 Welch 频谱（2 秒周期 Hann 窗），在低于半采样频率的每个谐波 1 Hz 范围内取最大频点，再取各谐波中的最大值。"}
+      - {id: b, en: "The fundamental only.", zh: "仅取基波。"}
+      - {id: c, en: "The sum over the harmonics.", zh: "取各谐波之和。"}
+    chosen: a
+    rationale_en: "The spectrum of NeuroGrid's line noise metric; the largest component is the strictest comparison with the stated value."
+    rationale_zh: "沿用 NeuroGrid 工频噪声指标的频谱；取最大分量与声称值比较最为严格。"
+    status: open
+    effect: none
+  - id: IQ-010
+    rulepack: yyt2029
+    clause: "8.2.2"
+    rules: [YYT2029-ACQ-015]
+    topic_en: "Band of the noise floor"
+    topic_zh: "基底噪声的频带"
+    question_en: "The noise floor is the RMS of the signal after a band-pass in an interval near half the sampling rate, which should avoid the line noise and the band of the signal source. Which interval and which filter?"
+    question_zh: "基底噪声是信号在靠近采样频率一半的某个区间内经带通滤波后的均方根值；该区间宜避开工频及其谐波以及信号本身的频段。应采用哪个区间和哪种滤波器？"
+    readings:
+      - {id: a, en: "The widest interval between 0.75 and 0.95 of half the sampling rate that keeps 2 Hz from every line harmonic; a Butterworth band-pass of order 4 over the whole recording.", zh: "在半采样频率的 0.75 至 0.95 倍之间、与每个工频谐波相距 2 Hz 以上的最宽区间；对整段记录使用 4 阶巴特沃斯带通滤波器。"}
+      - {id: b, en: "A fixed interval set by the dataset's maker.", zh: "由数据集制造方设定的固定区间。"}
+    chosen: a
+    rationale_en: "Near half the sampling rate the EEG holds little brain activity, and the interval avoids the line harmonics without a notch filter."
+    rationale_zh: "半采样频率附近几乎不含脑电活动，且该区间无需陷波滤波即可避开工频谐波。"
+    status: open
+    effect: none
+  - id: IQ-011
+    rulepack: yyt2029
+    clause: "6.5.2"
+    rules: [YYT2029-ANN-006]
+    topic_en: "Labels unrelated to the topic"
+    topic_zh: "与主题无关的标签"
+    question_en: "Labels unrelated to the topic of the dataset must not occur. How can a tool tell which labels are related?"
+    question_zh: "数据集中不得出现与其主题无关的标签。工具如何判断哪些标签与主题相关？"
+    readings:
+      - {id: a, en: "The declared vocabulary (configured, or the event descriptions of the dataset) defines the related labels; without one the rule is not checkable.", zh: "声明的词表（配置的词表或数据集的事件说明）界定相关标签；没有词表时该规则无法检查。"}
+      - {id: b, en: "Only an expert review can tell (manual rule).", zh: "只能由专家审查判断（人工规则）。"}
+    chosen: a
+    rationale_en: "The maker states the topic through the vocabulary; NeuroGrid compares exactly and does not guess."
+    rationale_zh: "制造方通过词表表明主题；NeuroGrid 精确比较，不作猜测。"
+    status: open
+    effect: none
+  - id: IQ-012
+    rulepack: yyt2029
+    clause: "6.8"
+    rules: [YYT2029-PROC-012]
+    topic_en: "Decision on re-referencing"
+    topic_zh: "是否重参考的决定"
+    question_en: "The maker decides whether to re-reference according to the actual situation. What can be checked?"
+    question_zh: "是否重参考由制造方视具体情况决定。可以检查什么？"
+    readings:
+      - {id: a, en: "A document that records the decision (semi-automatic).", zh: "记录该决定的文件（半自动）。"}
+      - {id: b, en: "Evidence with a judgement (manual).", zh: "附有判断的证明材料（人工）。"}
+      - {id: c, en: "Nothing; it is no requirement to check.", zh: "无可检查内容；这不是需要检查的要求。"}
+    chosen: a
+    rationale_en: "A decision is a fact that a record shows; whether it was right is for the maker."
+    rationale_zh: "决定是可由记录证明的事实；其是否得当由制造方负责。"
+    status: open
+    effect: none
+  - id: IQ-013
+    rulepack: yyt2029
+    clause: "7.9"
+    rules: [YYT2029-ACC-003, YYT2029-ACC-004]
+    topic_en: "Accessor and terminal in the access log"
+    topic_zh: "访问日志中的访问者和终端"
+    question_en: "The access records name the accessor and the access terminal. Does a role or initials suffice for the accessor, and may the terminal be a label set by the user instead of the computer's name?"
+    question_zh: "访问记录应包含访问者和访问终端。访问者用角色或姓名缩写是否足够？终端能否使用用户设定的标识而非计算机名称？"
+    readings:
+      - {id: a, en: "Role or initials, and a terminal label set by the user (NEUROGRID_TERMINAL).", zh: "角色或姓名缩写，以及用户设定的终端标识（NEUROGRID_TERMINAL）。"}
+      - {id: b, en: "The computer's name, read by the tool.", zh: "由工具读取的计算机名称。"}
+      - {id: c, en: "The terminal only in a document.", zh: "终端仅记录在文件中。"}
+    chosen: a
+    rationale_en: "NeuroGrid never records personal names or host names (privacy); a label still tells the workstations apart."
+    rationale_zh: "NeuroGrid 从不记录人名或主机名（隐私保护）；标识仍可区分各工作站。"
+    status: open
+    effect: none
+  - id: IQ-014
+    rulepack: yyt2029
+    clause: "6.5.3, 8.3.2.1"
+    rules: [YYT2029-ANN-009]
+    topic_en: "Which statistic of the time difference"
+    topic_zh: "时间差采用哪个统计量"
+    question_en: "The method reports the largest, the smallest and the mean time difference and then compares the granularity with its recorded accuracy. Which statistic is compared?"
+    question_zh: "该方法统计时间差的最大、最小和平均值，然后与记录的准确性指标比较。比较哪一个？"
+    readings:
+      - {id: a, en: "The largest: every label lies within the stated accuracy.", zh: "最大值：每个标签都在声称的准确度以内。"}
+      - {id: b, en: "The mean.", zh: "平均值。"}
+    chosen: a
+    rationale_en: "The strictest reading; the report shows all three values."
+    rationale_zh: "这是最严格的解读；报告列出全部三个值。"
+    status: open
+    effect: none
+  - id: IQ-015
+    rulepack: yyt2029
+    clause: "8.3.2.1, 8.3.2.2"
+    rules: [YYT2029-ANN-009, YYT2029-ANN-010]
+    topic_en: "Source of the reference times"
+    topic_zh: "参考时间的来源"
+    question_en: "The reference times come from the acquisition system where it records them, and for segment labels from features of the EEG or from an expert reading. Where does a tool read them?"
+    question_zh: "参考时间在采集系统有记录时取自该系统；对于时间段级标签，取自脑电特征或专家判读。工具从哪里读取？"
+    readings:
+      - {id: a, en: "From columns of the events table that the maker fills in and names in the configuration.", zh: "从制造方填写并在配置中指定的事件表列读取。"}
+      - {id: b, en: "From the trigger channel of the recording.", zh: "从记录的触发通道读取。"}
+    chosen: a
+    rationale_en: "It works for every source the clauses name; NeuroGrid does not derive reference times itself."
+    rationale_zh: "适用于条款提到的所有来源；NeuroGrid 不自行推导参考时间。"
+    status: open
+    effect: none
+  - id: IQ-016
+    rulepack: yyt2029
+    clause: "6.6, 8.3.3"
+    rules: [YYT2029-PROC-008]
+    topic_en: "Error series of the alignment"
+    topic_zh: "对齐的误差序列"
+    question_en: "The alignment of two systems uses the differences of their common event markers; their mean and variance shall stay within the stated values. Is the mean compared as an absolute value, and which variance is meant?"
+    question_zh: "两个系统的对齐使用其共同事件标记的时间差；其均值和方差应在规定值以内。均值是否按绝对值比较？方差指哪一种？"
+    readings:
+      - {id: a, en: "The absolute mean and the population variance of the series.", zh: "均值的绝对值和序列的总体方差。"}
+      - {id: b, en: "The signed mean and the sample variance.", zh: "带符号的均值和样本方差。"}
+    chosen: a
+    rationale_en: "A delay in either direction counts the same; the population variance describes the series itself."
+    rationale_zh: "两个方向的延迟同等对待；总体方差描述序列本身。"
+    status: open
+    effect: none
+  - id: IQ-017
+    rulepack: yyt2029
+    clause: "5.2.4, 5.2.7, 5.2.8"
+    rules: [YYT2029-ACQ-009, YYT2029-ACQ-016, YYT2029-ACQ-017]
+    topic_en: "Data files as records of the acquisition"
+    topic_zh: "以数据文件作为采集记录"
+    question_en: "The acquisition clauses are checked by reviewing the documents of the maker. Do the data files and their sidecars count as such documents for the signal type, the sampling rate and the resolution?"
+    question_zh: "采集相关条款通过审查制造方提供的文件来检验。对于信号类型、采样率和分辨率，数据文件及其附属文件是否可视为此类文件？"
+    readings:
+      - {id: a, en: "Yes: NeuroGrid reads them from the layout, the sidecars and the header.", zh: "是：NeuroGrid 从数据结构、附属文件和文件头读取。"}
+      - {id: b, en: "No: a separate document is needed.", zh: "否：需要单独的文件。"}
+    chosen: a
+    rationale_en: "The data files are provided by the maker and record these values in a fixed place."
+    rationale_zh: "数据文件由制造方提供，并在固定位置记录这些数值。"
+    status: open
+    effect: none
+  - id: IQ-018
+    rulepack: yyt2029
+    clause: "4"
+    rules: [YYT2029-STO-002]
+    topic_en: "A suitable metadata format"
+    topic_zh: "合适的元数据格式"
+    question_en: "The maker should use a metadata format fit for chapters 5 to 7; the annex gives an example. Does BIDS or GB/T 47127 count as such a format?"
+    question_zh: "制造方宜采用合适的元数据格式（附录有举例）。BIDS 或 GB/T 47127 是否可视为合适的格式？"
+    readings:
+      - {id: a, en: "Yes, both; a raw folder without sidecars does not.", zh: "是，两者均可；没有附属文件的原始目录不可。"}
+      - {id: b, en: "Only the format of the annex.", zh: "只有附录中的格式。"}
+    chosen: a
+    rationale_en: "The annex is informative; BIDS and GB/T 47127 describe the data, the channels and the events in fixed fields."
+    rationale_zh: "附录为资料性附录；BIDS 和 GB/T 47127 以固定字段描述数据、通道和事件。"
     status: open
     effect: none

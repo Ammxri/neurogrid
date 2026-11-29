@@ -131,7 +131,9 @@ def test_check_appends_one_event(tmp_path: Path, capsys: pytest.CaptureFixture[s
         "tool_version",
         "previous_hash",
         "hash",
+        "terminal",  # format version 2, null without NEUROGRID_TERMINAL (A-121)
     }
+    assert event["format_version"] == 2 and event["terminal"] is None
     results = json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))
     assert results["config"]["effective_settings"]["vault"]["role"] == "QA.lead"
     assert _statuses(results, "CORE-NV03-01") == [("passed", None)]  # measured before the own event

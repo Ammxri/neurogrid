@@ -36,6 +36,7 @@ from neurogrid.checks import consent as consent_checks
 from neurogrid.checks import evidence as evidence_module
 from neurogrid.checks import provenance as provenance_checks
 from neurogrid.checks import retention as retention_checks
+from neurogrid.checks import yyt2029 as yyt2029_checks
 from neurogrid.checks.context import CheckContext
 from neurogrid.checks.quality import SAMPLE_CHECKS, STREAM_CHECKS
 from neurogrid.checks.registry import REGISTRY, measure
@@ -426,11 +427,16 @@ def run_check(raw_target: str | Path, options: CheckOptions | None = None) -> Re
             )
             ctx.consent_required = strict or cfg.consent.configured
         _load_vault_files(ctx, check_ids, vault)  # the registers are control files too (A-93 to A-95)
-        stream = bool(check_ids & (STREAM_CHECKS | ai_dataset.STREAM_CHECKS))  # M12 needs the signal hash
+        # M12 needs the signal hash, yyt2029 the system noise (A-120)
+        stream = bool(check_ids & (STREAM_CHECKS | ai_dataset.STREAM_CHECKS | yyt2029_checks.STREAM_CHECKS))
         sample = bool(check_ids & SAMPLE_CHECKS)
         if stream or sample:
             ctx.compute_quality(
-                stream=stream, sample=sample, jobs=options.jobs, on_recompute=options.on_recompute
+                stream=stream,
+                sample=sample,
+                jobs=options.jobs,
+                on_recompute=options.on_recompute,
+                system_noise=bool(check_ids & yyt2029_checks.STREAM_CHECKS),
             )
         measurements = measure(ctx, check_ids)
         ai_outputs = ai_dataset.outputs(ctx, check_ids)
@@ -589,7 +595,7 @@ def _load_vault_files(ctx: CheckContext, check_ids: set[str], vault: VaultLocati
     a vault without the file no_file. config.<file>_sha256 of results.json comes from these fields."""
     if vault is None:
         return
-    if ROLES_CHECK in check_ids:
+    if check_ids & {ROLES_CHECK, yyt2029_checks.ROLES}:
         ctx.roles = vault_roles.load_for_check(vault)
     if any(check_id.startswith(RETENTION_CHECKS) for check_id in check_ids):
         ctx.retention = vault_retention.load_for_check(vault)

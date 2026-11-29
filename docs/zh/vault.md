@@ -68,10 +68,11 @@ vault 是 `neurogrid.toml` 中 `[vault] path` 指定的文件夹，相对于项�
 
 | 字段 | 内容 |
 |---|---|
-| `format_version` | 1 |
+| `format_version` | 2；在字段 `terminal` 出现之前写入的事件为 1（两者均可读取和验证） |
 | `seq` | 在哈希链中的位置，1、2、3…… |
 | `time` | UTC，精确到秒，`YYYY-MM-DDTHH:MM:SSZ`，取自本地时钟 |
 | `role` | 角色名称或姓名缩写（以字母开头，其后为字母、数字、`_`、`.` 或 `-`，最多 80 个字符），或 `null` |
+| `terminal` | 自格式版本 2 起：环境变量 `NEUROGRID_TERMINAL` 中设置的标识（形式与角色相同），未设置时为 `null` |
 | `action` | `read`、`check`、`convert`、`report`、`export` 或 `consent_manage` |
 | `objects` | 1 至 1000 个相对 POSIX 路径或模式（每个最多 1024 个字符） |
 | `purpose` | 最多 200 个字符，或 `null` |
@@ -80,7 +81,7 @@ vault 是 `neurogrid.toml` 中 `[vault] path` 指定的文件夹，相对于项�
 | `previous_hash` | 前一个条目的 `hash`；第一个条目为 64 个零 |
 | `hash` | 不含 `hash` 字段的条目的 SHA-256（见下文） |
 
-事件中不含用户名、计算机名、进程 ID 和绝对路径。对象分属两个命名空间：数据事件指向数据集——`**` 表示整个数据集，
+事件中不含用户名、计算机名、进程 ID 和绝对路径；终端是您为工作站选定的标识（YY/T 2029 的条款 7.9 要求记录终端），NeuroGrid 从不读取主机名。对象分属两个命名空间：数据事件指向数据集——`**` 表示整个数据集，
 或者是交给 `vault log` 的、相对于数据集的路径和模式；涉及 vault 文件的事件以相对于项目根目录的路径指明该文件，例如
 `.neurogrid/vault/consents.yaml`。在原始文件夹中，`vault log` 的对象若指向现有文件，则以其假名化文件名记录
 （`rec-<8 位十六进制数字>.<扩展名>`，与 `verify` 的显示相同），文件名含通配符，或在 Windows 下仅大小写或末尾的点和

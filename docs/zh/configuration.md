@@ -89,6 +89,9 @@ M06 和 M09 基于抽样片段运行：`mode = "sample"` 将记录等分为 `seg
 | `vocabulary` | 允许的代码（精确匹配）；未设置时使用 `events.json` 中的 `Levels`。 |
 | `annotators` | 参与计算的标注者 ID 的匹配模式（`*`、`?`）。 |
 | `files` | `[[annotation.files]]`，含 `path`、`recording` 和可选的 `annotator`：仅含标注的文件（例如睡眠分期图）及其所属的记录。 |
+| `reference_onset_column` | 事件表中记录每个标签参考时间的列，单位为秒（yyt2029：标签的时间差和偏差，[规则包](rulepacks.md#yyt2029)）。 |
+| `reference_duration_column` | 记录每个时间段级标签参考时长的列，单位为秒。 |
+| `alignment_onset_column` | 记录同一事件在第二个采集系统中时间的列，单位为秒；与 `onset` 比较。 |
 
 ## [ai] {#ai}
 
@@ -119,6 +122,8 @@ M06 和 M09 基于抽样片段运行：`mode = "sample"` 将记录等分为 `seg
 | `role` | `check`、`convert` 和 `report --config` 的访问事件的角色，也是 `vault log` 的默认角色：符合 `^[A-Za-z][A-Za-z0-9_.-]{0,79}$` 的角色名称或姓名缩写（不含空格，不是人名）；否则退出码为 2。`check --role` 可在单次运行中覆盖它。 |
 | `purpose` | 这些事件的目的，1 至 200 个字符，不含控制字符；也是 `vault log --purpose` 的默认值。 |
 | `approval_ref` | 这些事件的批准编号（例如伦理委员会的批件编号），1 至 120 个字符，不含控制字符；也是 `vault log --approval-ref` 的默认值。 |
+
+事件的终端取自环境变量 `NEUROGRID_TERMINAL`（形式与角色相同的标识，从不使用主机名）；`[vault]` 中没有对应的键，因为项目文件由多台计算机共用。
 
 未设置 `role` 时，自动事件不记录角色，命令会给出提示。`purpose` 或 `approval_ref` 为空或含控制字符（制表符、换行）
 时，与不符合模式的 `role` 一样属于无效值：无论是否存在 vault，所有读取该文件的命令都在读取数据之前以退出码 2 结束并指明该

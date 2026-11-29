@@ -1019,6 +1019,7 @@ def _show_entry(entry: Entry) -> None:
         seq=event.seq,
         time=event.time,
         role=_shown_text(event.role),
+        terminal=_shown_text(event.terminal),
         action=event.action,
         objects=_shown_text(", ".join(event.objects)),
         purpose=_shown_text(event.purpose),

@@ -17,6 +17,7 @@ from neurogrid.checks import (
     retention,
     signal,
     structure,
+    yyt2029,
 )
 from neurogrid.checks.context import CheckContext
 from neurogrid.kernel.rules import CheckSpec, Measurement, evidence_spec
@@ -25,7 +26,7 @@ Measurer = Callable[[CheckContext], list[Measurement]]
 
 # NeuroVault is a supplier of the checks (ARC-01): access reads the vault's access log (P6) and compares it
 # with the role register, consent its consent records (P6), retention the retention periods and the impact
-# assessment (P9)
+# assessment (P9); yyt2029 the role register and the access log for the clauses on access (P8)
 _MODULES = (
     structure,
     metadata,
@@ -39,6 +40,7 @@ _MODULES = (
     access,
     retention,
     gbt47127,
+    yyt2029,
 )
 
 REGISTRY: dict[str, CheckSpec] = {spec.id: spec for module in _MODULES for spec in module.SPECS}

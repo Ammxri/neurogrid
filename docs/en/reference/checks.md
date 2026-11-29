@@ -41,7 +41,7 @@ Every check a rule pack may name in `check`, generated from the registry of this
 | Parameters | – |
 | Passes when | no deviation found |
 | Measured on | the dataset (participants.tsv): age and sex of every subject |
-| Built-in rules | [CORE-M11-02](rules.md#CORE-M11-02) |
+| Built-in rules | [CORE-M11-02](rules.md#CORE-M11-02), [YYT2029-ACQ-037](rules.md#YYT2029-ACQ-037) |
 
 ## ai.duplicate_recordings {#ai.duplicate_recordings}
 
@@ -211,7 +211,7 @@ Every check a rule pack may name in `check`, generated from the registry of this
 | Parameters | – |
 | Passes when | the evidence in evidence.yaml is filed (status provided or a justified not_applicable) |
 | Measured on | the rule itself (manual or semi-automatic evidence from evidence.yaml) |
-| Built-in rules | [GXDSL008-ACC-001](rules.md#GXDSL008-ACC-001) |
+| Built-in rules | [GXDSL008-ACC-001](rules.md#GXDSL008-ACC-001), [YYT2029-STO-001](rules.md#YYT2029-STO-001), [YYT2029-ACQ-001](rules.md#YYT2029-ACQ-001), [YYT2029-ACQ-002](rules.md#YYT2029-ACQ-002), [YYT2029-ACQ-003](rules.md#YYT2029-ACQ-003), [YYT2029-ACQ-004](rules.md#YYT2029-ACQ-004), [YYT2029-ACQ-005](rules.md#YYT2029-ACQ-005), [YYT2029-ACQ-006](rules.md#YYT2029-ACQ-006), [YYT2029-ACQ-007](rules.md#YYT2029-ACQ-007), [YYT2029-ACQ-008](rules.md#YYT2029-ACQ-008), [YYT2029-ACQ-010](rules.md#YYT2029-ACQ-010), [YYT2029-ACQ-011](rules.md#YYT2029-ACQ-011), [YYT2029-ACQ-012](rules.md#YYT2029-ACQ-012), [YYT2029-ACQ-013](rules.md#YYT2029-ACQ-013), [YYT2029-ACQ-018](rules.md#YYT2029-ACQ-018), [YYT2029-ACQ-019](rules.md#YYT2029-ACQ-019), [YYT2029-ACQ-020](rules.md#YYT2029-ACQ-020), [YYT2029-ACQ-021](rules.md#YYT2029-ACQ-021), [YYT2029-ACQ-022](rules.md#YYT2029-ACQ-022), [YYT2029-ACQ-023](rules.md#YYT2029-ACQ-023), [YYT2029-ACQ-024](rules.md#YYT2029-ACQ-024), [YYT2029-ACQ-025](rules.md#YYT2029-ACQ-025), [YYT2029-ACQ-026](rules.md#YYT2029-ACQ-026), [YYT2029-ACQ-027](rules.md#YYT2029-ACQ-027), [YYT2029-ACQ-028](rules.md#YYT2029-ACQ-028), [YYT2029-ACQ-029](rules.md#YYT2029-ACQ-029), [YYT2029-ACQ-030](rules.md#YYT2029-ACQ-030), [YYT2029-ACQ-031](rules.md#YYT2029-ACQ-031), [YYT2029-ACQ-032](rules.md#YYT2029-ACQ-032), [YYT2029-ACQ-033](rules.md#YYT2029-ACQ-033), [YYT2029-ACQ-034](rules.md#YYT2029-ACQ-034), [YYT2029-ACQ-035](rules.md#YYT2029-ACQ-035), [YYT2029-ACQ-036](rules.md#YYT2029-ACQ-036), [YYT2029-ACQ-038](rules.md#YYT2029-ACQ-038), [YYT2029-PROC-001](rules.md#YYT2029-PROC-001), [YYT2029-PROC-002](rules.md#YYT2029-PROC-002), [YYT2029-PROC-003](rules.md#YYT2029-PROC-003), [YYT2029-PROC-004](rules.md#YYT2029-PROC-004), [YYT2029-PROC-005](rules.md#YYT2029-PROC-005), [YYT2029-PROC-006](rules.md#YYT2029-PROC-006), [YYT2029-PROC-007](rules.md#YYT2029-PROC-007), [YYT2029-PROC-009](rules.md#YYT2029-PROC-009), [YYT2029-PROC-010](rules.md#YYT2029-PROC-010), [YYT2029-PROC-011](rules.md#YYT2029-PROC-011), [YYT2029-PROC-012](rules.md#YYT2029-PROC-012), [YYT2029-ANN-001](rules.md#YYT2029-ANN-001), [YYT2029-ANN-005](rules.md#YYT2029-ANN-005), [YYT2029-ANN-007](rules.md#YYT2029-ANN-007), [YYT2029-ANN-008](rules.md#YYT2029-ANN-008), [YYT2029-ANN-011](rules.md#YYT2029-ANN-011), [YYT2029-ANN-012](rules.md#YYT2029-ANN-012), [YYT2029-ANN-013](rules.md#YYT2029-ANN-013), [YYT2029-ANN-014](rules.md#YYT2029-ANN-014), [YYT2029-STO-003](rules.md#YYT2029-STO-003), [YYT2029-STO-004](rules.md#YYT2029-STO-004), [YYT2029-STO-005](rules.md#YYT2029-STO-005), [YYT2029-STO-006](rules.md#YYT2029-STO-006), [YYT2029-STO-007](rules.md#YYT2029-STO-007), [YYT2029-STO-008](rules.md#YYT2029-STO-008), [YYT2029-STO-009](rules.md#YYT2029-STO-009), [YYT2029-STO-010](rules.md#YYT2029-STO-010), [YYT2029-ACC-002](rules.md#YYT2029-ACC-002), [YYT2029-ACC-003](rules.md#YYT2029-ACC-003) |
 
 ## gbt47127.channels {#gbt47127.channels}
 
@@ -591,7 +591,7 @@ Every check a rule pack may name in `check`, generated from the registry of this
 | Parameters | `min_hz` (number, default 500) |
 | Passes when | the rate is at least `min_hz` and the rates are uniform or their mix is documented |
 | Measured on | each recording |
-| Built-in rules | [YYT2029-ACQ-001](rules.md#YYT2029-ACQ-001) (placeholder) |
+| Built-in rules | – |
 
 ## signal.sampling_rate_min {#signal.sampling_rate_min}
 
@@ -682,3 +682,153 @@ Every check a rule pack may name in `check`, generated from the registry of this
 | Passes when | no deviation found |
 | Measured on | each data file |
 | Built-in rules | [CORE-M01-04](rules.md#CORE-M01-04) |
+
+## yyt2029.access_log {#yyt2029.access_log}
+
+| | |
+|---|---|
+| Title | Access log with accessor, time, terminal and operation |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | the dataset: the events of its vault's access log before the day before the reference date |
+| Built-in rules | [YYT2029-ACC-004](rules.md#YYT2029-ACC-004) |
+
+## yyt2029.alignment {#yyt2029.alignment}
+
+| | |
+|---|---|
+| Title | Time alignment between systems |
+| Parameters | `max_abs_mean_s` (number, default -1); `max_variance_s2` (number, default -1) |
+| Passes when | the absolute mean of the error series (second time − onset) is at most `max_abs_mean_s` and its variance at most `max_variance_s2`, each where stated (−1 = not stated) |
+| Measured on | each recording with an events table: the events with a time in `onset` and in `[annotation] alignment_onset_column` |
+| Built-in rules | [YYT2029-PROC-008](rules.md#YYT2029-PROC-008) |
+
+## yyt2029.label_times {#yyt2029.label_times}
+
+| | |
+|---|---|
+| Title | Label times as sample indices |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each signal recording with labels |
+| Built-in rules | [YYT2029-ANN-003](rules.md#YYT2029-ANN-003) |
+
+## yyt2029.label_values {#yyt2029.label_values}
+
+| | |
+|---|---|
+| Title | Label values of digits or letters |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each signal recording with labels |
+| Built-in rules | [YYT2029-ANN-002](rules.md#YYT2029-ANN-002) |
+
+## yyt2029.label_vocabulary {#yyt2029.label_vocabulary}
+
+| | |
+|---|---|
+| Title | Label values in the declared vocabulary |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each signal recording with labels and each label value |
+| Built-in rules | [YYT2029-ANN-006](rules.md#YYT2029-ANN-006) |
+
+## yyt2029.labels_present {#yyt2029.labels_present}
+
+| | |
+|---|---|
+| Title | Labels in every data file of an annotated dataset |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each signal recording, once the dataset carries labels at all |
+| Built-in rules | [YYT2029-ANN-004](rules.md#YYT2029-ANN-004) |
+
+## yyt2029.line_noise {#yyt2029.line_noise}
+
+| | |
+|---|---|
+| Title | Line noise within the stated value |
+| Parameters | `max_uv2_per_hz` (number, default -1); `max_uvpp` (number, default -1) |
+| Passes when | the largest line component over the fundamental and its harmonics is at most `max_uvpp` (µVpp) and `max_uv2_per_hz` (µV²/Hz), each where stated (−1 = not stated) |
+| Measured on | each EEG channel (Welch spectrum of the streaming pass) |
+| Built-in rules | [YYT2029-ACQ-014](rules.md#YYT2029-ACQ-014) |
+
+## yyt2029.metadata_format {#yyt2029.metadata_format}
+
+| | |
+|---|---|
+| Title | Metadata in a structured format |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | the dataset |
+| Built-in rules | [YYT2029-STO-002](rules.md#YYT2029-STO-002) |
+
+## yyt2029.noise_floor {#yyt2029.noise_floor}
+
+| | |
+|---|---|
+| Title | Noise floor within the stated value |
+| Parameters | `max_uvrms` (number, default -1) |
+| Passes when | the RMS after the band-pass is at most `max_uvrms` (µVrms) where stated (−1 = not stated) |
+| Measured on | each EEG channel (band-pass near half the sampling rate, clear of the line harmonics) |
+| Built-in rules | [YYT2029-ACQ-015](rules.md#YYT2029-ACQ-015) |
+
+## yyt2029.resolution {#yyt2029.resolution}
+
+| | |
+|---|---|
+| Title | Resolution of every EEG channel |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each recording |
+| Built-in rules | [YYT2029-ACQ-017](rules.md#YYT2029-ACQ-017) |
+
+## yyt2029.roles {#yyt2029.roles}
+
+| | |
+|---|---|
+| Title | Role register with roles |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | the dataset: the role register roles.yaml of its vault |
+| Built-in rules | [YYT2029-ACC-001](rules.md#YYT2029-ACC-001) |
+
+## yyt2029.sampling_rate {#yyt2029.sampling_rate}
+
+| | |
+|---|---|
+| Title | Sampling rate of every EEG channel |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each recording |
+| Built-in rules | [YYT2029-ACQ-016](rules.md#YYT2029-ACQ-016) |
+
+## yyt2029.segment_deviation {#yyt2029.segment_deviation}
+
+| | |
+|---|---|
+| Title | Deviation of segment labels |
+| Parameters | `max_offset_s` (number, default -1); `max_onset_s` (number, default -1); `max_rate_percent` (number, default -1) |
+| Passes when | the largest onset difference is at most `max_onset_s`, the largest end difference at most `max_offset_s` and the largest deviation rate at most `max_rate_percent`, each where stated (−1 = not stated) |
+| Measured on | each recording with an events table: the labels with duration > 0 and a reference onset and duration |
+| Built-in rules | [YYT2029-ANN-010](rules.md#YYT2029-ANN-010) |
+
+## yyt2029.signal_type {#yyt2029.signal_type}
+
+| | |
+|---|---|
+| Title | Signal type recorded by the layout |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each recording |
+| Built-in rules | [YYT2029-ACQ-009](rules.md#YYT2029-ACQ-009) |
+
+## yyt2029.time_difference {#yyt2029.time_difference}
+
+| | |
+|---|---|
+| Title | Time difference of instant labels |
+| Parameters | `max_s` (number, default -1) |
+| Passes when | the largest difference between label time and reference time is at most `max_s` where stated (−1 = not stated) |
+| Measured on | each recording with an events table: the labels with duration 0 or n/a and a reference time |
+| Built-in rules | [YYT2029-ANN-009](rules.md#YYT2029-ANN-009) |

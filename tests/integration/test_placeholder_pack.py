@@ -1,12 +1,14 @@
-"""The built-in placeholder scaffold of P6 (RP-10, NG-F11, A-41, A-92; DoD P6 a-d, POS-01, NG-N03).
+"""Placeholder rule packs (NG-F11, A-41, A-92, A-122; DoD P6 a-d, POS-01, NG-N03).
 
-The pack loads only with --allow-draft-rulepacks (exit 2 without it, by name, by path and from [check]
-rulepacks), the report shows the placeholder banner, the pack gets no coverage percentage, and its findings
+Since P8 no built-in pack is a placeholder (yyt2029 follows the clause inventory, A-118); the mechanism stays
+for own packs and is tested with the former scaffold as fixture tests/fixtures/rulepacks/draftpack.yaml.
+The pack loads only with --allow-draft-rulepacks (exit 2 without it, by path on the command line and from
+[check] rulepacks), the report shows the placeholder banner, the pack gets no coverage percentage, and its
+findings
 change neither the exit code nor a traffic light, even though its one rule is an error rule that fails on
 edf_lowrate (256 Hz) and edf_mixed (mixed rates). No sentence says that a dataset passes a placeholder pack:
 the console names only the evaluated packs, and with placeholder packs alone the console and the report say
-that nothing was evaluated. The pack is named once below (PACK, RULE), so every mention of the norm in the
-repository stays a reviewed line (tests/unit/test_norm_independence.py)."""
+that nothing was evaluated."""
 
 from __future__ import annotations
 
@@ -18,14 +20,12 @@ import re
 import subprocess
 import sys
 from datetime import date
-from importlib import resources
 from pathlib import Path
 from typing import Any
 
 import pypdf
 import pytest
 
-import gen_docs  # type: ignore[import-not-found]
 from conftest import documented_config  # type: ignore[import-not-found]
 from neurogrid import pipeline
 from neurogrid.cli import main
@@ -41,21 +41,30 @@ from neurogrid.report.texts import translator
 
 FIX = Path(__file__).parent.parent / "fixtures" / "synthetic"
 AS_OF = date(2026, 10, 11)
-PACK = "yyt2029"
-RULE = "YYT2029-ACQ-001"
+PACK_FILE = Path(__file__).parent.parent / "fixtures" / "rulepacks" / "draftpack.yaml"
+PACK_REF = str(PACK_FILE)
+PACK = "draftpack"
+RULE = "DRAFTPACK-ACQ-001"
 FLAG = "--allow-draft-rulepacks"
-ONLY_PACK = f'[check]\nrulepacks = ["{PACK}"]\n'
+ONLY_PACK = '[check]\nrulepacks = ["draftpack.yaml"]\n'  # relative to the toml (A-66)
 
 
 def _pack_bytes() -> bytes:
-    return resources.files("neurogrid.rulepacks").joinpath(f"{PACK}.yaml").read_bytes()
+    return PACK_FILE.read_bytes()
+
+
+def _only_pack(folder: Path) -> Path:
+    """A documented neurogrid.toml in ``folder`` that loads only the placeholder pack, copied next to it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "draftpack.yaml").write_bytes(_pack_bytes())
+    return documented_config(folder, ONLY_PACK)
 
 
 def _run(folder: str, config: Path | None, *, with_pack: bool) -> Results:
     return pipeline.run_check(
         FIX / folder,
         pipeline.CheckOptions(
-            rulepacks=(PACK,) if with_pack else (),
+            rulepacks=(PACK_REF,) if with_pack else (),
             allow_draft_rulepacks=with_pack,
             config_path=config,
             as_of=AS_OF,
@@ -90,7 +99,7 @@ def runs(config: Path) -> dict[tuple[str, bool], Results]:
 @pytest.fixture(scope="module")
 def only_placeholder(tmp_path_factory: pytest.TempPathFactory) -> Results:
     folder = tmp_path_factory.mktemp("only")
-    toml = documented_config(folder, ONLY_PACK)
+    toml = _only_pack(folder)
     return pipeline.run_check(
         FIX / "edf_lowrate",
         pipeline.CheckOptions(config_path=toml, allow_draft_rulepacks=True, as_of=AS_OF),
@@ -100,21 +109,22 @@ def only_placeholder(tmp_path_factory: pytest.TempPathFactory) -> Results:
 # --- loading (NG-F11, RP-10) --------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("source", ["cli_name", "cli_path", "toml_name", "toml_path"])
-def test_builtin_placeholder_pack_loads_with_flag(source: str, tmp_path: Path) -> None:
-    """By built-in name and by path, from the command line and from [check] rulepacks (paths in the toml are
-    relative to its folder, A-66): the pack in results.json is the shipped file."""
+@pytest.mark.parametrize("source", ["cli_path", "cli_copy", "toml_only", "toml_path"])
+def test_placeholder_pack_loads_with_flag(source: str, tmp_path: Path) -> None:
+    """By path, from the command line and from [check] rulepacks (paths in the toml are relative to its
+    folder, A-66): the pack in results.json is the given file."""
     pack_file = tmp_path / "packs" / "draft.yaml"
     pack_file.parent.mkdir()
     pack_file.write_bytes(_pack_bytes())
     refs: tuple[str, ...] = ()
     extra = ""
-    if source == "cli_name":
-        refs = (PACK,)
-    elif source == "cli_path":
+    if source == "cli_path":
+        refs = (PACK_REF,)
+    elif source == "cli_copy":
         refs = (str(pack_file),)
-    elif source == "toml_name":
+    elif source == "toml_only":
         extra = ONLY_PACK
+        (tmp_path / "draftpack.yaml").write_bytes(_pack_bytes())
     else:
         extra = '[check]\nrulepacks = ["core", "packs/draft.yaml"]\n'
     toml = documented_config(tmp_path, extra)
@@ -127,7 +137,7 @@ def test_builtin_placeholder_pack_loads_with_flag(source: str, tmp_path: Path) -
     assert entry.norm is True and entry.sha256 == hashlib.sha256(_pack_bytes()).hexdigest()
     (rule,) = [r for r in results.rules if r.rulepack == PACK]
     assert rule.id == RULE and rule.clause == "TBD" and rule.source_status is SourceStatus.PLACEHOLDER
-    assert [p.name for p in results.rulepacks] == ([PACK] if source == "toml_name" else ["core", PACK])
+    assert [p.name for p in results.rulepacks] == ([PACK] if source == "toml_only" else ["core", PACK])
 
 
 @pytest.mark.parametrize("lang", ["en", "zh"])
@@ -138,21 +148,21 @@ def test_cli_placeholder_without_flag_exits_2(
     """DoD P6 a: without the switch exit 2 with the message naming it, before any data work: no results."""
     extra = ONLY_PACK if source == "toml" else ""
     args = ["--lang", lang, "check", str(FIX / "edf_ok"), "--out", str(tmp_path / "results.json")]
-    args += ["--config", str(documented_config(tmp_path, extra))]
+    args += ["--config", str(_only_pack(tmp_path) if extra else documented_config(tmp_path))]
     if source == "cli":
-        args += ["--rulepack", PACK]
+        args += ["--rulepack", PACK_REF]
     code, out, err = cli(args, capsys)
     expected = translator(lang).t("errors.rulepack.placeholder_needs_flag", rulepack=PACK)
     assert code == 2 and expected in err and FLAG in err, (code, err)
     assert not (tmp_path / "results.json").exists() and "Traceback" not in err
     with pytest.raises(RulepackError) as info:
-        pipeline.run_check(FIX / "edf_ok", pipeline.CheckOptions(rulepacks=(PACK,), as_of=AS_OF))
+        pipeline.run_check(FIX / "edf_ok", pipeline.CheckOptions(rulepacks=(PACK_REF,), as_of=AS_OF))
     assert info.value.message_key == "rulepack.placeholder_needs_flag"
 
 
 def test_placeholder_without_flag_exits_2_in_a_real_process(tmp_path: Path) -> None:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    base = [sys.executable, "-m", "neurogrid", "check", str(FIX / "edf_ok"), "--rulepack", PACK]
+    base = [sys.executable, "-m", "neurogrid", "check", str(FIX / "edf_ok"), "--rulepack", PACK_REF]
     target = tmp_path / "results.json"
     refused = subprocess.run([*base, "--out", str(target)], capture_output=True, env=env, check=False)
     assert refused.returncode == 2 and FLAG in refused.stderr.decode("utf-8") and not target.exists()
@@ -199,7 +209,7 @@ def test_only_placeholder_pack_gives_grey_lights_and_exit_0(
     assert set(results.summary.phases) == set(Phase)
     assert all(p.light is Light.GREY for p in results.summary.phases.values())
     assert results.summary.errors == results.summary.warnings == results.summary.open_evidence == 0
-    toml = documented_config(tmp_path, ONLY_PACK)
+    toml = _only_pack(tmp_path)
     out_file = tmp_path / "results.json"
     args = ["check", str(FIX / "edf_lowrate"), FLAG, "--config", str(toml), "--out", str(out_file)]
     code, _out, _err = cli([*args, "--as-of", "2026-10-11"], capsys)
@@ -224,7 +234,7 @@ def test_coverage_of_placeholder_pack_is_na_without_percent(
 
 
 @pytest.mark.parametrize("lang", ["en", "zh"])
-def test_report_banner_with_builtin_placeholder(lang: str, runs: dict[tuple[str, bool], Results]) -> None:
+def test_report_banner_with_placeholder(lang: str, runs: dict[tuple[str, bool], Results]) -> None:
     tr = translator(lang).t
     html = render_report(runs[("edf_lowrate", True)], lang)
     assert html.count(tr("report.placeholder_banner")) == 1
@@ -247,10 +257,10 @@ def test_report_banner_with_builtin_placeholder(lang: str, runs: dict[tuple[str,
 @pytest.mark.parametrize("lang", ["en", "zh"])
 def test_report_source_has_no_clause_like_line(lang: str, runs: dict[tuple[str, bool], Results]) -> None:
     """The cover names the pack with its source and then its version: on one source line that reads as a
-    clause number after the norm's name (V-06), so a report kept as an example or a golden would fail the
-    norm-independence test. The version cell has a line of its own."""
+    clause number after the pack's name (A-92), so the version cell has a line of its own."""
     html = render_report(runs[("edf_lowrate", True)], lang)
-    hits = [line for line in html.splitlines() if gen_docs.NORM_CLAUSE.search(line)]
+    clause_like = re.compile(rf"{PACK}[^\n]{{0,40}}?\b\d+(?:\.\d+)+")
+    hits = [line for line in html.splitlines() if clause_like.search(line)]
     assert not hits, hits
     entry = next(p for p in runs[("edf_lowrate", True)].rulepacks if p.name == PACK)
     assert re.search(rf"<td>{re.escape(entry.version)}</td>", html)  # the version is still in the cover
@@ -258,7 +268,7 @@ def test_report_source_has_no_clause_like_line(lang: str, runs: dict[tuple[str, 
 
 def test_rule_titles_are_the_published_check_title() -> None:
     """A-92: the example rule carries the title of its check as published (checks.md, zh.yaml), so the
-    scaffold introduces no second term for the same check."""
+    fixture introduces no second term for the same check."""
     pack = load_rulepack(_pack_bytes(), "builtin").pack
     for rule in pack.rules:
         for lang, title in (("zh", rule.title_zh), ("en", rule.title_en)):
@@ -271,7 +281,7 @@ def _after(html: str, label: str) -> str:
 
 
 @pytest.mark.pdf
-def test_pdf_banner_with_builtin_placeholder(runs: dict[tuple[str, bool], Results], tmp_path: Path) -> None:
+def test_pdf_banner_with_placeholder(runs: dict[tuple[str, bool], Results], tmp_path: Path) -> None:
     """The PDF QA gate requires the banner exactly once (A-41, output.pdf_expectation); a written PDF
     passed it."""
     results = runs[("edf_lowrate", True)]
@@ -293,14 +303,22 @@ def test_console_names_only_evaluated_packs(
     config: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     tr = translator("en").t
-    args = ["check", str(FIX / "edf_lowrate"), "--rulepack", PACK, FLAG, "--config", str(config)]
+    args = ["check", str(FIX / "edf_lowrate"), "--rulepack", PACK_REF, FLAG, "--config", str(config)]
     code, out, _err = cli([*args, "--out", str(tmp_path / "r.json"), "--as-of", "2026-10-11"], capsys)
     assert code == 0
     assert tr("cli.check.passes", packs="core") in out and PACK not in out.split(tr("disclaimer"))[0]
     assert tr("cli.check.placeholder") in out
     assert tr("cli.check.none_evaluated", packs=PACK) not in out
     # a failing run names the evaluated packs only as well
-    raw = ["check", str(FIX / "edf_lowrate"), "--rulepack", PACK, FLAG, "--out", str(tmp_path / "raw.json")]
+    raw = [
+        "check",
+        str(FIX / "edf_lowrate"),
+        "--rulepack",
+        PACK_REF,
+        FLAG,
+        "--out",
+        str(tmp_path / "raw.json"),
+    ]
     code, out, _err = cli(raw, capsys)
     assert code == 1 and tr("cli.check.fails", packs="core") in out and tr("cli.check.placeholder") in out
 
@@ -321,7 +339,7 @@ def test_only_placeholder_console_and_overall_sentence(
     lang: str, only_placeholder: Results, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     tr = translator(lang).t
-    toml = documented_config(tmp_path, ONLY_PACK)
+    toml = _only_pack(tmp_path)
     args = ["--lang", lang, "check", str(FIX / "edf_lowrate"), FLAG, "--config", str(toml)]
     code, out, _err = cli([*args, "--out", str(tmp_path / "r.json")], capsys)
     assert (
@@ -360,7 +378,7 @@ def test_two_runs_with_placeholder_pack_are_byte_identical(
     written = []
     for name, jobs in (("a.json", "1"), ("b.json", "4")):
         target = tmp_path / name
-        args = ["check", str(FIX / "edf_mixed"), "--rulepack", PACK, FLAG, "--config", str(config)]
+        args = ["check", str(FIX / "edf_mixed"), "--rulepack", PACK_REF, FLAG, "--config", str(config)]
         code, _out, _err = cli([*args, "--out", str(target), "--as-of", "2026-10-11", "--jobs", jobs], capsys)
         assert code == 0
         written.append(target.read_bytes())

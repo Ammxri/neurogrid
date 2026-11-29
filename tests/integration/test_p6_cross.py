@@ -22,7 +22,9 @@ FIX = Path(__file__).parent.parent / "fixtures" / "synthetic"
 AS_OF = "2026-10-11"
 VAULT = Path(".neurogrid", "vault")
 SUBJECTS = ("01", "02", "03", "04", "05", "06")  # bids_ai_ok: 01-04 in train, 05 in val, 06 in test
-YYT = ("--rulepack", "yyt2029", "--allow-draft-rulepacks")
+# the placeholder pack of the tests (the built-in yyt2029 is the clause inventory since P8, A-122)
+DRAFT = Path(__file__).parent.parent / "fixtures" / "rulepacks" / "draftpack.yaml"
+YYT = ("--rulepack", str(DRAFT), "--allow-draft-rulepacks")
 
 
 def run(args: list[str], capsys: pytest.CaptureFixture[str]) -> tuple[int, str, str]:
@@ -174,7 +176,7 @@ def test_uf03_consent_documented_and_checked(tmp_path: Path, capsys: pytest.Capt
 
 
 @pytest.mark.parametrize("jobs", ["1", "4"])
-def test_dod_two_checks_vault_consents_yyt2029_byte_identical(
+def test_dod_two_checks_vault_consents_placeholder_byte_identical(
     jobs: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """DoD P6: with a vault that holds a log and consents and with the placeholder pack, every run appends
@@ -331,10 +333,10 @@ def test_five_stages_with_suppliers(tmp_path: Path, capsys: pytest.CaptureFixtur
     the vault) -> rule packs (core, bids, the placeholder pack) -> reports zh/en with the access log."""
     folder, results = _five_stages(tmp_path, capsys, "html")
     assert results["recordings"]  # dataset and adapter
-    assert {pack["name"] for pack in results["rulepacks"]} == {"core", "bids", "yyt2029"}  # rule packs
+    assert {pack["name"] for pack in results["rulepacks"]} == {"core", "bids", "draftpack"}  # rule packs
     rules = {f["rule_id"] for f in results["findings"]} | {p["rule_id"] for p in results["passed"]}
     assert {"CORE-M14-01", "CORE-NV03-01", "CORE-NV03-02"} <= rules  # checkers with the vault as supplier
-    assert "YYT2029-ACQ-001" in rules
+    assert "DRAFTPACK-ACQ-001" in rules
     assert set(_statuses(results, "CORE-NV03-01")) == {"passed"}
     assert set(_statuses(results, "CORE-M14-01")) == {"passed"}
 

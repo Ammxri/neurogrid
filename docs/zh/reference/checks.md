@@ -41,7 +41,7 @@
 | 参数 | – |
 | 通过条件 | 未发现偏差 |
 | 测量对象 | 数据集（participants.tsv）：每名受试者的年龄和性别 |
-| 内置规则 | [CORE-M11-02](rules.md#CORE-M11-02) |
+| 内置规则 | [CORE-M11-02](rules.md#CORE-M11-02), [YYT2029-ACQ-037](rules.md#YYT2029-ACQ-037) |
 
 ## ai.duplicate_recordings {#ai.duplicate_recordings}
 
@@ -211,7 +211,7 @@
 | 参数 | – |
 | 通过条件 | evidence.yaml 中的证明材料已提供（状态 provided，或已说明理由的 not_applicable） |
 | 测量对象 | 规则本身（来自 evidence.yaml 的人工或半自动证明材料） |
-| 内置规则 | [GXDSL008-ACC-001](rules.md#GXDSL008-ACC-001) |
+| 内置规则 | [GXDSL008-ACC-001](rules.md#GXDSL008-ACC-001), [YYT2029-STO-001](rules.md#YYT2029-STO-001), [YYT2029-ACQ-001](rules.md#YYT2029-ACQ-001), [YYT2029-ACQ-002](rules.md#YYT2029-ACQ-002), [YYT2029-ACQ-003](rules.md#YYT2029-ACQ-003), [YYT2029-ACQ-004](rules.md#YYT2029-ACQ-004), [YYT2029-ACQ-005](rules.md#YYT2029-ACQ-005), [YYT2029-ACQ-006](rules.md#YYT2029-ACQ-006), [YYT2029-ACQ-007](rules.md#YYT2029-ACQ-007), [YYT2029-ACQ-008](rules.md#YYT2029-ACQ-008), [YYT2029-ACQ-010](rules.md#YYT2029-ACQ-010), [YYT2029-ACQ-011](rules.md#YYT2029-ACQ-011), [YYT2029-ACQ-012](rules.md#YYT2029-ACQ-012), [YYT2029-ACQ-013](rules.md#YYT2029-ACQ-013), [YYT2029-ACQ-018](rules.md#YYT2029-ACQ-018), [YYT2029-ACQ-019](rules.md#YYT2029-ACQ-019), [YYT2029-ACQ-020](rules.md#YYT2029-ACQ-020), [YYT2029-ACQ-021](rules.md#YYT2029-ACQ-021), [YYT2029-ACQ-022](rules.md#YYT2029-ACQ-022), [YYT2029-ACQ-023](rules.md#YYT2029-ACQ-023), [YYT2029-ACQ-024](rules.md#YYT2029-ACQ-024), [YYT2029-ACQ-025](rules.md#YYT2029-ACQ-025), [YYT2029-ACQ-026](rules.md#YYT2029-ACQ-026), [YYT2029-ACQ-027](rules.md#YYT2029-ACQ-027), [YYT2029-ACQ-028](rules.md#YYT2029-ACQ-028), [YYT2029-ACQ-029](rules.md#YYT2029-ACQ-029), [YYT2029-ACQ-030](rules.md#YYT2029-ACQ-030), [YYT2029-ACQ-031](rules.md#YYT2029-ACQ-031), [YYT2029-ACQ-032](rules.md#YYT2029-ACQ-032), [YYT2029-ACQ-033](rules.md#YYT2029-ACQ-033), [YYT2029-ACQ-034](rules.md#YYT2029-ACQ-034), [YYT2029-ACQ-035](rules.md#YYT2029-ACQ-035), [YYT2029-ACQ-036](rules.md#YYT2029-ACQ-036), [YYT2029-ACQ-038](rules.md#YYT2029-ACQ-038), [YYT2029-PROC-001](rules.md#YYT2029-PROC-001), [YYT2029-PROC-002](rules.md#YYT2029-PROC-002), [YYT2029-PROC-003](rules.md#YYT2029-PROC-003), [YYT2029-PROC-004](rules.md#YYT2029-PROC-004), [YYT2029-PROC-005](rules.md#YYT2029-PROC-005), [YYT2029-PROC-006](rules.md#YYT2029-PROC-006), [YYT2029-PROC-007](rules.md#YYT2029-PROC-007), [YYT2029-PROC-009](rules.md#YYT2029-PROC-009), [YYT2029-PROC-010](rules.md#YYT2029-PROC-010), [YYT2029-PROC-011](rules.md#YYT2029-PROC-011), [YYT2029-PROC-012](rules.md#YYT2029-PROC-012), [YYT2029-ANN-001](rules.md#YYT2029-ANN-001), [YYT2029-ANN-005](rules.md#YYT2029-ANN-005), [YYT2029-ANN-007](rules.md#YYT2029-ANN-007), [YYT2029-ANN-008](rules.md#YYT2029-ANN-008), [YYT2029-ANN-011](rules.md#YYT2029-ANN-011), [YYT2029-ANN-012](rules.md#YYT2029-ANN-012), [YYT2029-ANN-013](rules.md#YYT2029-ANN-013), [YYT2029-ANN-014](rules.md#YYT2029-ANN-014), [YYT2029-STO-003](rules.md#YYT2029-STO-003), [YYT2029-STO-004](rules.md#YYT2029-STO-004), [YYT2029-STO-005](rules.md#YYT2029-STO-005), [YYT2029-STO-006](rules.md#YYT2029-STO-006), [YYT2029-STO-007](rules.md#YYT2029-STO-007), [YYT2029-STO-008](rules.md#YYT2029-STO-008), [YYT2029-STO-009](rules.md#YYT2029-STO-009), [YYT2029-STO-010](rules.md#YYT2029-STO-010), [YYT2029-ACC-002](rules.md#YYT2029-ACC-002), [YYT2029-ACC-003](rules.md#YYT2029-ACC-003) |
 
 ## gbt47127.channels {#gbt47127.channels}
 
@@ -307,7 +307,7 @@
 
 | | |
 |---|---|
-| 名称 | 被试者元数据文件中的 ParticipantId 有效且唯一 |
+| 名称 | 被试者元数据文件内 ParticipantId 有效且唯一 |
 | 参数 | – |
 | 通过条件 | 未发现偏差 |
 | 测量对象 | 被试者元数据文件（participants.tsv 或 .csv）：表 2 的每一列以及 ParticipantId 的取值 |
@@ -330,7 +330,7 @@
 | 名称 | 会话目录与会话元数据文件一致 |
 | 参数 | – |
 | 通过条件 | 未发现偏差 |
-| 测量对象 | 每名被试者的会话目录和会话元数据文件（sessions.tsv 或 .csv） |
+| 测量对象 | 每名被试者的会话目录，以及会话元数据文件（sessions.tsv 或 .csv） |
 | 内置规则 | [GBT47127-STO-005](rules.md#GBT47127-STO-005) |
 
 ## gbt47127.sidecar {#gbt47127.sidecar}
@@ -380,7 +380,7 @@
 | 名称 | 文件名中的采集时间采用 YYYYMMDD-HHMMSS 格式 |
 | 参数 | – |
 | 通过条件 | 未发现偏差 |
-| 测量对象 | 每个带采集时间的信号记录数据文件名 |
+| 测量对象 | 每个带采集时间的文件名（信号记录数据文件） |
 | 内置规则 | [GBT47127-STO-011](rules.md#GBT47127-STO-011) |
 
 ## gbt47127.zero_padding {#gbt47127.zero_padding}
@@ -591,7 +591,7 @@
 | 参数 | `min_hz`（number，默认 500） |
 | 通过条件 | 采样率不低于 `min_hz`，且各采样率一致或混合采样率已有记录 |
 | 测量对象 | 每条记录 |
-| 内置规则 | [YYT2029-ACQ-001](rules.md#YYT2029-ACQ-001)（占位） |
+| 内置规则 | – |
 
 ## signal.sampling_rate_min {#signal.sampling_rate_min}
 
@@ -682,3 +682,153 @@
 | 通过条件 | 未发现偏差 |
 | 测量对象 | 每个数据文件 |
 | 内置规则 | [CORE-M01-04](rules.md#CORE-M01-04) |
+
+## yyt2029.access_log {#yyt2029.access_log}
+
+| | |
+|---|---|
+| 名称 | 访问日志含访问者、时间、终端与操作 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 数据集：其数据保管库访问日志中早于参考日期前一天的事件 |
+| 内置规则 | [YYT2029-ACC-004](rules.md#YYT2029-ACC-004) |
+
+## yyt2029.alignment {#yyt2029.alignment}
+
+| | |
+|---|---|
+| 名称 | 不同系统间的时间对齐 |
+| 参数 | `max_abs_mean_s`（number，默认 -1）; `max_variance_s2`（number，默认 -1） |
+| 通过条件 | 误差序列（第二时间 − onset）均值的绝对值不超过 `max_abs_mean_s`，方差不超过 `max_variance_s2`（均以已声称为限，−1 = 未声称） |
+| 测量对象 | 每条有事件表的记录：在 `onset` 和 `[annotation] alignment_onset_column` 中均有时间的事件 |
+| 内置规则 | [YYT2029-PROC-008](rules.md#YYT2029-PROC-008) |
+
+## yyt2029.label_times {#yyt2029.label_times}
+
+| | |
+|---|---|
+| 名称 | 标签时间为采样点索引 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条含标签的信号记录 |
+| 内置规则 | [YYT2029-ANN-003](rules.md#YYT2029-ANN-003) |
+
+## yyt2029.label_values {#yyt2029.label_values}
+
+| | |
+|---|---|
+| 名称 | 标签值由数字或字母组成 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条含标签的信号记录 |
+| 内置规则 | [YYT2029-ANN-002](rules.md#YYT2029-ANN-002) |
+
+## yyt2029.label_vocabulary {#yyt2029.label_vocabulary}
+
+| | |
+|---|---|
+| 名称 | 标签值属于声明的词表 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条含标签的信号记录及每个标签值 |
+| 内置规则 | [YYT2029-ANN-006](rules.md#YYT2029-ANN-006) |
+
+## yyt2029.labels_present {#yyt2029.labels_present}
+
+| | |
+|---|---|
+| 名称 | 标注的数据集中每个数据文件均含标签 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 数据集一旦含有标签时的每条信号记录 |
+| 内置规则 | [YYT2029-ANN-004](rules.md#YYT2029-ANN-004) |
+
+## yyt2029.line_noise {#yyt2029.line_noise}
+
+| | |
+|---|---|
+| 名称 | 工频噪声不超过声称值 |
+| 参数 | `max_uv2_per_hz`（number，默认 -1）; `max_uvpp`（number，默认 -1） |
+| 通过条件 | 基波及其谐波中最大的工频分量不超过 `max_uvpp`（µVpp）和 `max_uv2_per_hz`（µV²/Hz）（均以已声称为限，−1 = 未声称） |
+| 测量对象 | 每个脑电通道（流式处理中的 Welch 频谱） |
+| 内置规则 | [YYT2029-ACQ-014](rules.md#YYT2029-ACQ-014) |
+
+## yyt2029.metadata_format {#yyt2029.metadata_format}
+
+| | |
+|---|---|
+| 名称 | 元数据采用结构化格式 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 数据集 |
+| 内置规则 | [YYT2029-STO-002](rules.md#YYT2029-STO-002) |
+
+## yyt2029.noise_floor {#yyt2029.noise_floor}
+
+| | |
+|---|---|
+| 名称 | 基底噪声不超过声称值 |
+| 参数 | `max_uvrms`（number，默认 -1） |
+| 通过条件 | 带通后的均方根值不超过 `max_uvrms`（µVrms）（以已声称为限，−1 = 未声称） |
+| 测量对象 | 每个脑电通道（在半采样频率附近、避开工频谐波的带通） |
+| 内置规则 | [YYT2029-ACQ-015](rules.md#YYT2029-ACQ-015) |
+
+## yyt2029.resolution {#yyt2029.resolution}
+
+| | |
+|---|---|
+| 名称 | 每个脑电通道的分辨率 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条记录 |
+| 内置规则 | [YYT2029-ACQ-017](rules.md#YYT2029-ACQ-017) |
+
+## yyt2029.roles {#yyt2029.roles}
+
+| | |
+|---|---|
+| 名称 | 含角色的角色登记表 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 数据集：其数据保管库的角色登记表 roles.yaml |
+| 内置规则 | [YYT2029-ACC-001](rules.md#YYT2029-ACC-001) |
+
+## yyt2029.sampling_rate {#yyt2029.sampling_rate}
+
+| | |
+|---|---|
+| 名称 | 每个脑电通道的采样率 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条记录 |
+| 内置规则 | [YYT2029-ACQ-016](rules.md#YYT2029-ACQ-016) |
+
+## yyt2029.segment_deviation {#yyt2029.segment_deviation}
+
+| | |
+|---|---|
+| 名称 | 时间段级标注的偏差 |
+| 参数 | `max_offset_s`（number，默认 -1）; `max_onset_s`（number，默认 -1）; `max_rate_percent`（number，默认 -1） |
+| 通过条件 | 最大起始时刻差值不超过 `max_onset_s`，最大结束时刻差值不超过 `max_offset_s`，最大偏差率不超过 `max_rate_percent`（均以已声称为限，−1 = 未声称） |
+| 测量对象 | 每条有事件表的记录：时长大于 0 且有参考起始时间和参考时长的标签 |
+| 内置规则 | [YYT2029-ANN-010](rules.md#YYT2029-ANN-010) |
+
+## yyt2029.signal_type {#yyt2029.signal_type}
+
+| | |
+|---|---|
+| 名称 | 信号类型由数据结构记录 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 每条记录 |
+| 内置规则 | [YYT2029-ACQ-009](rules.md#YYT2029-ACQ-009) |
+
+## yyt2029.time_difference {#yyt2029.time_difference}
+
+| | |
+|---|---|
+| 名称 | 时刻级标注的时间差 |
+| 参数 | `max_s`（number，默认 -1） |
+| 通过条件 | 标签时间与参考时间的最大差值不超过 `max_s`（以已声称为限，−1 = 未声称） |
+| 测量对象 | 每条有事件表的记录：时长为 0 或 n/a 且有参考时间的标签 |
+| 内置规则 | [YYT2029-ANN-009](rules.md#YYT2029-ANN-009) |

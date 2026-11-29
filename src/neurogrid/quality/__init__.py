@@ -56,6 +56,7 @@ class QualitySettings:
     segments: int = 10
     segment_s: float = 60.0
     seed: int = 20261011
+    system_noise: bool = False  # the system noise of yyt2029 in the stream (A-120), only when a rule needs it
 
 
 @dataclass(frozen=True)
@@ -129,6 +130,7 @@ def stream_part(job: QualityJob) -> Part:
             line_hz,
             flat_tolerance_uv=settings.flat_tolerance_uv,
             plateau_samples=settings.plateau_samples,
+            system_noise=settings.system_noise,
         ),
     )
 

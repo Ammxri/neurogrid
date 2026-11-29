@@ -945,20 +945,1021 @@ The rules of the built-in rule packs of this NeuroGrid version, generated from t
 | | |
 |---|---|
 | Version | 0.2.0-draft |
-| Source | YY/T 2029-2026, norm text not read |
-| Source status | placeholder |
+| Source | YY/T 2029-2026, clause inventory of the norm text (P8) |
+| Source status | inventory |
 | Maps a norm (coverage measure) | yes |
-| SHA-256 | `31bcab4eee2b3d81d2402a589ffd86a879093825a2718d33bf62a8859f6209f1` |
+| SHA-256 | `b78d7391d4b99f5a435bbd36ca3027bb0a672621aa10d5aab4292e0bf2ad72f2` |
+
+### YYT2029-STO-001 {#YYT2029-STO-001}
+
+| | |
+|---|---|
+| Title | Dataset description written per YY/T 1833.2 chapter 4 (evidence) |
+| Clause | 4 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-STO-002 {#YYT2029-STO-002}
+
+| | |
+|---|---|
+| Title | Metadata in a structured format (BIDS or GB/T 47127) |
+| Clause | 4 |
+| Phase | Storage |
+| Check | [yyt2029.metadata_format](checks.md#yyt2029.metadata_format) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | automatic |
 
 ### YYT2029-ACQ-001 {#YYT2029-ACQ-001}
 
 | | |
 |---|---|
-| Title | Sampling rate documented and consistent |
-| Clause | placeholder – not from the norm text |
+| Title | Electrode type described (document) |
+| Clause | 5.1.1 |
 | Phase | Acquisition |
-| Check | [signal.sampling_rate_consistency](checks.md#signal.sampling_rate_consistency) |
-| Parameters | `min_hz` = 500 (rule pack) |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-002 {#YYT2029-ACQ-002}
+
+| | |
+|---|---|
+| Title | Electrode geometry and contacts (document) |
+| Clause | 5.1.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-003 {#YYT2029-ACQ-003}
+
+| | |
+|---|---|
+| Title | Electrode impedance test method and initial result (document) |
+| Clause | 5.1.3 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-004 {#YYT2029-ACQ-004}
+
+| | |
+|---|---|
+| Title | Electrode safety: registration or safety test results (document) |
+| Clause | 5.1.4 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-005 {#YYT2029-ACQ-005}
+
+| | |
+|---|---|
+| Title | Electrode layout for the electrode type (document) |
+| Clause | 5.2.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-006 {#YYT2029-ACQ-006}
+
+| | |
+|---|---|
+| Title | Layout details: count, positions, reference and ground or implant sites (document) |
+| Clause | 5.2.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-007 {#YYT2029-ACQ-007}
+
+| | |
+|---|---|
+| Title | Non-invasive: contact impedance before, during and after use, with test conditions (document) |
+| Clause | 5.2.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-008 {#YYT2029-ACQ-008}
+
+| | |
+|---|---|
+| Title | Invasive: implantation information (document) |
+| Clause | 5.2.3 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-009 {#YYT2029-ACQ-009}
+
+| | |
+|---|---|
+| Title | Signal type of the recordings recorded |
+| Clause | 5.2.4 |
+| Phase | Acquisition |
+| Check | [yyt2029.signal_type](checks.md#yyt2029.signal_type) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-010 {#YYT2029-ACQ-010}
+
+| | |
+|---|---|
+| Title | Non-invasive: background EEG eyes open, closed and blinking before and after the test (document) |
+| Clause | 5.2.5 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-011 {#YYT2029-ACQ-011}
+
+| | |
+|---|---|
+| Title | Invasive: background EEG after implantation, during use and before removal, annotated (document) |
+| Clause | 5.2.5 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-012 {#YYT2029-ACQ-012}
+
+| | |
+|---|---|
+| Title | Invasive: background EEG of at least 30 min each, with rest (document) |
+| Clause | 5.2.5 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-013 {#YYT2029-ACQ-013}
+
+| | |
+|---|---|
+| Title | Stated system noise: line noise and noise floor (document) |
+| Clause | 5.2.6 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-014 {#YYT2029-ACQ-014}
+
+| | |
+|---|---|
+| Title | Line noise within the stated value |
+| Clause | 5.2.6 |
+| Phase | Acquisition |
+| Check | [yyt2029.line_noise](checks.md#yyt2029.line_noise) |
+| Parameters | `max_uv2_per_hz` = -1 (check default); `max_uvpp` = -1 (check default) |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-015 {#YYT2029-ACQ-015}
+
+| | |
+|---|---|
+| Title | Noise floor within the stated value |
+| Clause | 5.2.6 |
+| Phase | Acquisition |
+| Check | [yyt2029.noise_floor](checks.md#yyt2029.noise_floor) |
+| Parameters | `max_uvrms` = -1 (check default) |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-016 {#YYT2029-ACQ-016}
+
+| | |
+|---|---|
+| Title | Sampling rate recorded |
+| Clause | 5.2.7 |
+| Phase | Acquisition |
+| Check | [yyt2029.sampling_rate](checks.md#yyt2029.sampling_rate) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-017 {#YYT2029-ACQ-017}
+
+| | |
+|---|---|
+| Title | Resolution recorded |
+| Clause | 5.2.8 |
+| Phase | Acquisition |
+| Check | [yyt2029.resolution](checks.md#yyt2029.resolution) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-018 {#YYT2029-ACQ-018}
+
+| | |
+|---|---|
+| Title | Filter settings and implementation (document) |
+| Clause | 5.2.9 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-019 {#YYT2029-ACQ-019}
+
+| | |
+|---|---|
+| Title | Spike detection settings, where used (document) |
+| Clause | 5.2.10 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-020 {#YYT2029-ACQ-020}
+
+| | |
+|---|---|
+| Title | Spike sorting methods and parameters, where used (document) |
+| Clause | 5.2.11 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-021 {#YYT2029-ACQ-021}
+
+| | |
+|---|---|
+| Title | Transmission stability (document) |
+| Clause | 5.3.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-022 {#YYT2029-ACQ-022}
+
+| | |
+|---|---|
+| Title | Transmission scheme and latency (document) |
+| Clause | 5.3.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-023 {#YYT2029-ACQ-023}
+
+| | |
+|---|---|
+| Title | Clock synchronisation between devices (document) |
+| Clause | 5.3.3 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-024 {#YYT2029-ACQ-024}
+
+| | |
+|---|---|
+| Title | Data transfer rate (document) |
+| Clause | 5.3.4 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-025 {#YYT2029-ACQ-025}
+
+| | |
+|---|---|
+| Title | Multichannel transfer rate fits the intended use of the device (evidence) |
+| Clause | 5.3.4 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-ACQ-026 {#YYT2029-ACQ-026}
+
+| | |
+|---|---|
+| Title | Paradigm type (document) |
+| Clause | 5.4.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-027 {#YYT2029-ACQ-027}
+
+| | |
+|---|---|
+| Title | Task requirements (document) |
+| Clause | 5.4.2.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-028 {#YYT2029-ACQ-028}
+
+| | |
+|---|---|
+| Title | Set of conditions (document) |
+| Clause | 5.4.2.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-029 {#YYT2029-ACQ-029}
+
+| | |
+|---|---|
+| Title | Order of conditions, randomisation and blinding (document) |
+| Clause | 5.4.2.3 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-030 {#YYT2029-ACQ-030}
+
+| | |
+|---|---|
+| Title | Trial numbers and their rationale (document) |
+| Clause | 5.4.2.4 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-031 {#YYT2029-ACQ-031}
+
+| | |
+|---|---|
+| Title | Stimuli: type, format, parameters and timing (document) |
+| Clause | 5.4.3.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-032 {#YYT2029-ACQ-032}
+
+| | |
+|---|---|
+| Title | Cues before and during the experiment (document) |
+| Clause | 5.4.3.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-033 {#YYT2029-ACQ-033}
+
+| | |
+|---|---|
+| Title | Tasks, timing of the procedure and incidents (document) |
+| Clause | 5.4.4.1 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-034 {#YYT2029-ACQ-034}
+
+| | |
+|---|---|
+| Title | Interaction method (document) |
+| Clause | 5.4.4.2 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-035 {#YYT2029-ACQ-035}
+
+| | |
+|---|---|
+| Title | Behaviour evaluation: classes and criteria (document) |
+| Clause | 5.4.4.3 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-036 {#YYT2029-ACQ-036}
+
+| | |
+|---|---|
+| Title | Behaviour feedback: per trial and summary (document) |
+| Clause | 5.4.4.4 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACQ-037 {#YYT2029-ACQ-037}
+
+| | |
+|---|---|
+| Title | Sex and age of every subject recorded |
+| Clause | 5.4.5 |
+| Phase | Acquisition |
+| Check | [ai.demographics_complete](checks.md#ai.demographics_complete) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ACQ-038 {#YYT2029-ACQ-038}
+
+| | |
+|---|---|
+| Title | Individual characteristics and BCI experience (document) |
+| Clause | 5.4.5 |
+| Phase | Acquisition |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-001 {#YYT2029-PROC-001}
+
+| | |
+|---|---|
+| Title | Privacy protection and de-identification rules (document) |
+| Clause | 6.1 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-002 {#YYT2029-PROC-002}
+
+| | |
+|---|---|
+| Title | Data de-identified as described (evidence) |
+| Clause | 6.1 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-PROC-003 {#YYT2029-PROC-003}
+
+| | |
+|---|---|
+| Title | Screening criteria and method (document) |
+| Clause | 6.2 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-004 {#YYT2029-PROC-004}
+
+| | |
+|---|---|
+| Title | Data screened as described (evidence) |
+| Clause | 6.2 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-PROC-005 {#YYT2029-PROC-005}
+
+| | |
+|---|---|
+| Title | Cleaning method and requirements (document) |
+| Clause | 6.3 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-006 {#YYT2029-PROC-006}
+
+| | |
+|---|---|
+| Title | Data cleaned as described (evidence) |
+| Clause | 6.3 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-PROC-007 {#YYT2029-PROC-007}
+
+| | |
+|---|---|
+| Title | Records of the cleaning (document) |
+| Clause | 6.3 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-008 {#YYT2029-PROC-008}
+
+| | |
+|---|---|
+| Title | Time alignment between systems within the stated values |
+| Clause | 6.6 |
+| Phase | Processing |
+| Check | [yyt2029.alignment](checks.md#yyt2029.alignment) |
+| Parameters | `max_abs_mean_s` = -1 (check default); `max_variance_s2` = -1 (check default) |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-PROC-009 {#YYT2029-PROC-009}
+
+| | |
+|---|---|
+| Title | Limits of the time error series, mean and variance (document) |
+| Clause | 6.6 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-010 {#YYT2029-PROC-010}
+
+| | |
+|---|---|
+| Title | Segmentation, its meaning, method and parameters, where used (document) |
+| Clause | 6.7 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-PROC-011 {#YYT2029-PROC-011}
+
+| | |
+|---|---|
+| Title | Segmented data stored in a standardised format (evidence) |
+| Clause | 6.7 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-PROC-012 {#YYT2029-PROC-012}
+
+| | |
+|---|---|
+| Title | Decision on re-referencing (document) |
+| Clause | 6.8 |
+| Phase | Processing |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-001 {#YYT2029-ANN-001}
+
+| | |
+|---|---|
+| Title | Label content: value, description and time (document) |
+| Clause | 6.4 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-002 {#YYT2029-ANN-002}
+
+| | |
+|---|---|
+| Title | Label values of digits or letters |
+| Clause | 6.4 |
+| Phase | Annotation |
+| Check | [yyt2029.label_values](checks.md#yyt2029.label_values) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | automatic |
+
+### YYT2029-ANN-003 {#YYT2029-ANN-003}
+
+| | |
+|---|---|
+| Title | Label times as sample indices |
+| Clause | 6.4 |
+| Phase | Annotation |
+| Check | [yyt2029.label_times](checks.md#yyt2029.label_times) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | automatic |
+
+### YYT2029-ANN-004 {#YYT2029-ANN-004}
+
+| | |
+|---|---|
+| Title | Labels in every data file of an annotated dataset |
+| Clause | 6.5.1 |
+| Phase | Annotation |
+| Check | [yyt2029.labels_present](checks.md#yyt2029.labels_present) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ANN-005 {#YYT2029-ANN-005}
+
+| | |
+|---|---|
+| Title | Annotation: objects, granularity, basis, method, tools, staff and review (document) |
+| Clause | 6.5.1 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-006 {#YYT2029-ANN-006}
+
+| | |
+|---|---|
+| Title | No labels outside the declared vocabulary |
+| Clause | 6.5.2 |
+| Phase | Annotation |
+| Check | [yyt2029.label_vocabulary](checks.md#yyt2029.label_vocabulary) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ANN-007 {#YYT2029-ANN-007}
+
+| | |
+|---|---|
+| Title | Annotation granularity fits the annotated objects (evidence) |
+| Clause | 6.5.3 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-ANN-008 {#YYT2029-ANN-008}
+
+| | |
+|---|---|
+| Title | Granularity type and accuracy measures (document) |
+| Clause | 6.5.3 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-009 {#YYT2029-ANN-009}
+
+| | |
+|---|---|
+| Title | Time difference of instant labels within the stated value |
+| Clause | 6.5.3 |
+| Phase | Annotation |
+| Check | [yyt2029.time_difference](checks.md#yyt2029.time_difference) |
+| Parameters | `max_s` = -1 (check default) |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ANN-010 {#YYT2029-ANN-010}
+
+| | |
+|---|---|
+| Title | Deviation of segment labels within the stated values |
+| Clause | 6.5.3 |
+| Phase | Annotation |
+| Check | [yyt2029.segment_deviation](checks.md#yyt2029.segment_deviation) |
+| Parameters | `max_offset_s` = -1 (check default); `max_onset_s` = -1 (check default); `max_rate_percent` = -1 (check default) |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | automatic |
+
+### YYT2029-ANN-011 {#YYT2029-ANN-011}
+
+| | |
+|---|---|
+| Title | Annotation basis, method and quality verification records (document) |
+| Clause | 6.5.4 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-012 {#YYT2029-ANN-012}
+
+| | |
+|---|---|
+| Title | Annotator IDs and review mechanism (document) |
+| Clause | 6.5.5 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ANN-013 {#YYT2029-ANN-013}
+
+| | |
+|---|---|
+| Title | Cross-check by at least two persons (evidence) |
+| Clause | 6.5.5 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | manual |
+
+### YYT2029-ANN-014 {#YYT2029-ANN-014}
+
+| | |
+|---|---|
+| Title | Disputes and their resolution recorded (document) |
+| Clause | 6.5.5 |
+| Phase | Annotation |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-003 {#YYT2029-STO-003}
+
+| | |
+|---|---|
+| Title | Storage management and maintenance (document) |
+| Clause | 7.1 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-004 {#YYT2029-STO-004}
+
+| | |
+|---|---|
+| Title | Security measures for storage and transfer (document) |
+| Clause | 7.2 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-005 {#YYT2029-STO-005}
+
+| | |
+|---|---|
+| Title | Lossless compression (evidence) |
+| Clause | 7.3 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
+| Verification | manual |
+
+### YYT2029-STO-006 {#YYT2029-STO-006}
+
+| | |
+|---|---|
+| Title | Compression and decompression method and tools, if compressed (document) |
+| Clause | 7.3 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-007 {#YYT2029-STO-007}
+
+| | |
+|---|---|
+| Title | Storage content, way and paths; raw data kept; processing explained (document) |
+| Clause | 7.4 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-008 {#YYT2029-STO-008}
+
+| | |
+|---|---|
+| Title | Naming rules and field meanings (document) |
+| Clause | 7.5 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-009 {#YYT2029-STO-009}
+
+| | |
+|---|---|
+| Title | Backup plan, regular backups and recovery procedure (document) |
+| Clause | 7.6 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-STO-010 {#YYT2029-STO-010}
+
+| | |
+|---|---|
+| Title | Update history and version control (document) |
+| Clause | 7.7 |
+| Phase | Storage |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACC-001 {#YYT2029-ACC-001}
+
+| | |
+|---|---|
+| Title | Access permissions set per role (role register) |
+| Clause | 7.8 |
+| Phase | Access |
+| Check | [yyt2029.roles](checks.md#yyt2029.roles) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACC-002 {#YYT2029-ACC-002}
+
+| | |
+|---|---|
+| Title | Unauthorised access refused (evidence) |
+| Clause | 7.8 |
+| Phase | Access |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | manual |
+
+### YYT2029-ACC-003 {#YYT2029-ACC-003}
+
+| | |
+|---|---|
+| Title | Access records: accessor, time, terminal and operation (document) |
+| Clause | 7.9 |
+| Phase | Access |
+| Check | [evidence.document](checks.md#evidence.document) |
+| Parameters | – |
+| Severity | Error |
+| Severity with --strict | Error |
+| Verification | semi-automatic |
+
+### YYT2029-ACC-004 {#YYT2029-ACC-004}
+
+| | |
+|---|---|
+| Title | NeuroVault access log with accessor, time, terminal and operation |
+| Clause | 7.9 |
+| Phase | Access |
+| Check | [yyt2029.access_log](checks.md#yyt2029.access_log) |
+| Parameters | – |
 | Severity | Error |
 | Severity with --strict | Error |
 | Verification | automatic |

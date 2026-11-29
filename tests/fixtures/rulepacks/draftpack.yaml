@@ -1,0 +1,20 @@
+# A placeholder rule pack for the tests of the placeholder mechanism (A-41, A-92, A-122): the former
+# built-in scaffold of P6 under another name, kept as a test fixture when the built-in pack became the clause
+# inventory (P8). It loads only with --allow-draft-rulepacks; its findings are "not evaluated" and never
+# count for the exit code, the traffic light or the coverage measure. norm: true and severity error are the
+# worst case on purpose. The titles are the published title of the check signal.sampling_rate_consistency.
+rulepack: draftpack
+version: "0.2.0-draft"
+source: "an example norm, text not read"
+source_status: placeholder
+norm: true
+rules:
+  - id: DRAFTPACK-ACQ-001
+    clause: TBD
+    title_zh: 采样率已记录且一致
+    title_en: Sampling rate documented and consistent
+    phase: acquisition
+    check: signal.sampling_rate_consistency
+    params: {min_hz: 500}
+    severity: error
+    verification: automatic

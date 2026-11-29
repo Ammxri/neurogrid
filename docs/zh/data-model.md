@@ -144,8 +144,8 @@ weitergabe → `sharing`，kommerziell → `commercial`。
 | vorheriger_hash | previous_hash |
 | hash | hash |
 
-补充字段：`format_version`、`seq`（在哈希链中的位置）和 `tool_version`。事件中不含用户名、计算机名、进程 ID 和
-绝对路径（[字段和对象命名空间](vault.md#fields)）。
+补充字段：`format_version`、`seq`（在哈希链中的位置）、`tool_version`，以及自格式版本 2 起的 `terminal`
+（`NEUROGRID_TERMINAL` 中的标识）。事件中不含用户名、计算机名、进程 ID 和绝对路径（[字段和对象命名空间](vault.md#fields)）。
 
 ## Role 与 RetentionItem
 

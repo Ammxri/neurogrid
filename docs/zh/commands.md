@@ -69,7 +69,7 @@
 | 参数 / 选项 | 含义 |
 |---|---|
 | `PATH` | 数据集文件夹或单个数据文件。 |
-| `--rulepack NAME_OR_PATH` | 内置规则包（`core`、`bids`、`gxdsl008`、`yyt2029`）或 YAML 文件；可重复指定。`yyt2029` 是占位规则包，在基于条款的版本提供之前只有使用 `--allow-draft-rulepacks` 时才会加载（[占位规则包](rulepacks.md#placeholder)）。 |
+| `--rulepack NAME_OR_PATH` | 内置规则包（`core`、`bids`、`gbt47127`、`gxdsl008`、`yyt2029`）或 YAML 文件；可重复指定。自有的占位规则包只有使用 `--allow-draft-rulepacks` 时才会加载（[占位规则包](rulepacks.md#placeholder)）。 |
 | `--config FILE` | `neurogrid.toml`（默认：数据集中的 `.neurogrid/neurogrid.toml`）。 |
 | `--out FILE` | 结果文件（默认 `results.json`）。 |
 | `--strict` | 严格模式：缺少清单即为错误（CORE-M13-01）。 |

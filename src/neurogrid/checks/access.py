@@ -85,6 +85,16 @@ def _file(ctx: CheckContext, location: VaultLocation, name: str = DEFAULT_LOG) -
     return name if location.path == default else None
 
 
+def log_file(ctx: CheckContext, location: VaultLocation) -> str | None:
+    """The access log as a finding names it (only at the default vault)."""
+    return _file(ctx, location)
+
+
+def register_file(ctx: CheckContext, location: VaultLocation) -> str | None:
+    """The role register as a finding names it (only at the default vault)."""
+    return _file(ctx, location, DEFAULT_ROLES)
+
+
 def present_vault(ctx: CheckContext, check_id: str) -> VaultLocation | list[Measurement]:
     """The vault of the run as it is now, or the measurement when there is none (every check of the vault:
     also checks.retention). A link or a path that is no folder found only now (changed while the run read the

@@ -359,7 +359,14 @@ class AnnotationSection(_Section):
     matched exactly (outer whitespace ignored); unset, the events.json Levels of the code column apply.
     ``annotators`` is a list of patterns (``*``, ``?``, case-sensitive) over annotator IDs (the events.tsv
     column ``annotator``, ``files[].annotator`` or the stem rest after '<recording stem>_'), not over file
-    names; only matching annotators take part. A path may appear in ``files`` only once."""
+    names; only matching annotators take part. A path may appear in ``files`` only once.
+
+    The three column names belong to the test methods of the rule pack yyt2029 (A-120): columns of the
+    events table (BIDS events.tsv, GB/T 47127 event table) in seconds, like ``onset``.
+    ``reference_onset_column`` holds the reference time of each label (the instant labels of
+    yyt2029.time_difference, the segment labels of yyt2029.segment_deviation), ``reference_duration_column``
+    the reference duration of each segment label, ``alignment_onset_column`` the time of the same event in
+    the second acquisition system (yyt2029.alignment). Unset: the check is not checkable."""
 
     mode: Literal["continuous", "events"] = "events"
     epoch_s: float | None = Field(default=None, gt=0, le=86_400)
@@ -370,6 +377,9 @@ class AnnotationSection(_Section):
         default=None, min_length=1, max_length=1000
     )
     files: list[AnnotationFile] = Field(default_factory=list, max_length=100_000)
+    reference_onset_column: str | None = Field(default=None, min_length=1, max_length=128)
+    reference_duration_column: str | None = Field(default=None, min_length=1, max_length=128)
+    alignment_onset_column: str | None = Field(default=None, min_length=1, max_length=128)
 
 
 # [ai] labels names where the M11 class labels come from (A-81): a column of the BIDS events.tsv files (unit:

@@ -74,10 +74,11 @@ Not recorded: runs that end with exit code 2, `report` without `--config`, `vaul
 
 | Field | Content |
 |---|---|
-| `format_version` | 1 |
+| `format_version` | 2; 1 for events written before the field `terminal` existed (both are read and verified) |
 | `seq` | Position in the chain, 1, 2, 3, … |
 | `time` | UTC, whole seconds, `YYYY-MM-DDTHH:MM:SSZ`, from the local clock |
 | `role` | Role name or initials (a letter, then letters, digits, `_`, `.` or `-`, at most 80 characters), or `null` |
+| `terminal` | Since format version 2: the label set in the environment variable `NEUROGRID_TERMINAL` (same form as a role), or `null` when it is not set |
 | `action` | `read`, `check`, `convert`, `report`, `export` or `consent_manage` |
 | `objects` | 1 to 1000 relative POSIX paths or patterns (at most 1024 characters each) |
 | `purpose` | At most 200 characters, or `null` |
@@ -86,7 +87,8 @@ Not recorded: runs that end with exit code 2, `report` without `--config`, `vaul
 | `previous_hash` | The `hash` of the entry before; 64 zeros for the first entry |
 | `hash` | SHA-256 of the entry without `hash` (below) |
 
-An event holds no user name, no computer name, no process ID and no absolute path. Objects come in two
+An event holds no user name, no computer name, no process ID and no absolute path; the terminal is the label
+you choose for the workstation (clause 7.9 of YY/T 2029 asks for it), NeuroGrid never reads a host name. Objects come in two
 namespaces: data events name the dataset – `**` for the whole dataset, or the paths and patterns given to
 `vault log`, relative to the dataset; events about a vault file name it relative to the project root, for
 example `.neurogrid/vault/consents.yaml`. In a raw folder an object of `vault log` that names an existing file

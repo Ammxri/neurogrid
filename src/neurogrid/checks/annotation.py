@@ -692,11 +692,14 @@ def measure_codes(ctx: CheckContext) -> list[Measurement]:
         elif not vocabulary:
             out.append(_base(obj, CODES, state="not_applicable", reason="annotation.no_vocabulary"))
         else:
-            out.extend(_code_measurements(obj, vocabulary))
+            out.extend(code_measurements(obj, vocabulary))
     return out + labels
 
 
-def _code_measurements(obj: AnnotatedRecording, vocabulary: Sequence[str]) -> list[Measurement]:
+def code_measurements(
+    obj: AnnotatedRecording, vocabulary: Sequence[str], check_id: str = CODES
+) -> list[Measurement]:
+    """One measurement per distinct code of ``obj``: in ``vocabulary`` (M10, yyt2029.label_vocabulary)."""
     known = set(vocabulary)
     occurrences: dict[str, list[Annotation]] = {}
     for annotation in obj.annotations:
@@ -710,7 +713,9 @@ def _code_measurements(obj: AnnotatedRecording, vocabulary: Sequence[str]) -> li
             details["chars"] = len(code)
         intervals = [(a.onset_s, a.onset_s + a.duration_s) for a in found]
         out.append(
-            _base(obj, CODES, subkey=shown.subkey, value=code in known, details=details, **_ranges(intervals))
+            _base(
+                obj, check_id, subkey=shown.subkey, value=code in known, details=details, **_ranges(intervals)
+            )
         )
     return out
 

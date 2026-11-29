@@ -16,6 +16,9 @@ blocks are taken in order, so the values do not depend on the number of threads.
   at least two samples (rate ≥ 1.5 Hz); below that M08 cannot be judged.
 - **Unusable samples:** windows and Welch segments with a non-finite value or a value beyond ±1e100 µV (a
   damaged file) are not judged; a channel with nothing else gets ``quality.unusable_samples``.
+- **System noise (quality.noise, A-120), only with ``system_noise``:** the Welch power of the M07 segments
+  is summed over the whole recording for the line noise; the noise floor runs its band-pass over every
+  block. Neither changes M07 or M08; without the setting both stay not computed.
 - **Signal hash ``NG-SIGHASH-v1`` (A-21):** over the EEG channels in file order; per channel the rate as a
   fixed decimal string and int64 of rint(µV · 10), limited to ±2^62, non-finite values as the int64 minimum.
   Kept for duplicate detection (M12), never written out.
@@ -29,9 +32,11 @@ import os
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from typing import Any
 
 import numpy as np
 
+from neurogrid.quality.noise import FloorFilter, FloorState, LineNoise, floor_filter, line_noise
 from neurogrid.quality.source import SignalChannel, SignalSource
 
 BLOCK_WINDOWS = 60  # one block = 60 windows of 1 s
@@ -73,6 +78,14 @@ class ChannelStream:
     clipped: Ranges
     windows_reason: str | None = None  # why M08 has no windows although there are samples
     unusable_windows: int = 0  # complete 1-s windows with unusable samples, not judged
+    # system noise (quality.noise): measured | not_applicable | not_checkable, value None unless measured
+    noise_line: LineNoise | None = None
+    noise_line_state: str = "not_checkable"
+    noise_line_reason: str | None = "quality.not_computed"
+    noise_floor_uvrms: float | None = None
+    noise_floor_band_hz: tuple[float, float] | None = None
+    noise_floor_state: str = "not_checkable"
+    noise_floor_reason: str | None = "quality.not_computed"
 
 
 @dataclass(frozen=True)
@@ -99,6 +112,9 @@ class _Collector:
     welch_segments: int = 0
     usable_segments: int = 0
     digest: hashlib._Hash = field(default_factory=hashlib.sha256)
+    power_sum: np.ndarray | None = None  # summed Welch power |X|² of the usable segments (system noise)
+    welch_n: int = 0
+    floor: FloorState = field(default_factory=FloorState)
 
 
 def _hash_values(values: np.ndarray) -> bytes:
@@ -109,14 +125,18 @@ def _hash_values(values: np.ndarray) -> bytes:
     return out.tobytes()
 
 
-def _band_ratios(
-    segments: np.ndarray, rate: float, line_hz: float, other_hz: float
-) -> tuple[float | None, float | None]:
-    """Welch ratios of one block: segments (n_segments, n) without mean, periodic Hann window. The ratio at
-    the other line frequency is None when that band lies above the Nyquist frequency."""
+def _spectrum(segments: np.ndarray) -> np.ndarray:
+    """|X|² per segment: segments (n_segments, n) without mean, periodic Hann window."""
     n = segments.shape[1]
     window = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(n) / n)  # periodic Hann
-    spectrum = np.abs(np.fft.rfft(segments * window, axis=1)) ** 2
+    return np.asarray(np.abs(np.fft.rfft(segments * window, axis=1)) ** 2)
+
+
+def _band_ratios(
+    spectrum: np.ndarray, n: int, rate: float, line_hz: float, other_hz: float
+) -> tuple[float | None, float | None]:
+    """Welch ratios of one block from the spectrum of its segments (``_spectrum``). The ratio at the other
+    line frequency is None when that band lies above the Nyquist frequency."""
     power = spectrum.mean(axis=0)
     freqs = np.fft.rfftfreq(n, 1.0 / rate)
     low, high = REFERENCE_BAND_HZ
@@ -206,6 +226,7 @@ def measure_stream(
     *,
     flat_tolerance_uv: float = 0.1,
     plateau_samples: int = 10,
+    system_noise: bool = False,
 ) -> StreamResult:
     other_hz = other_line_frequency(line_hz)
     collectors = [_Collector(channel=ch) for ch in source.channels]
@@ -214,19 +235,34 @@ def measure_stream(
         by_rate.setdefault(channel.rate_hz, []).append(index)
     settings = _Settings(line_hz, other_hz, flat_tolerance_uv, plateau_samples, source.clipping_method)
     threads = min(THREADS, len(source.channels))
+    floors: dict[float, FloorFilter | None] = {}
     with ThreadPoolExecutor(max_workers=max(1, threads)) as pool:
         for rate, indices in sorted(by_rate.items()):
             total = min(source.channels[i].n_samples for i in indices)
             block = max(1, round(rate)) * BLOCK_WINDOWS
+            floors[rate] = flt = floor_filter(rate, line_hz) if system_noise else None
             groups = [list(range(n, len(indices), threads)) for n in range(threads)] if threads > 1 else []
             for start in range(0, total, block):
                 stop = min(start + block, total)
                 data = source.read_many(indices, start, stop)
                 if not groups:
-                    _rows(source, collectors, indices, range(len(indices)), data, start, stop, rate, settings)
+                    _rows(
+                        source,
+                        collectors,
+                        indices,
+                        range(len(indices)),
+                        data,
+                        start,
+                        stop,
+                        rate,
+                        settings,
+                        flt,
+                    )
                     continue
                 futures = [
-                    pool.submit(_rows, source, collectors, indices, rows, data, start, stop, rate, settings)
+                    pool.submit(
+                        _rows, source, collectors, indices, rows, data, start, stop, rate, settings, flt
+                    )
                     for rows in groups
                     if rows
                 ]
@@ -265,6 +301,7 @@ def measure_stream(
                     else None
                 ),
                 unusable_windows=collector.unusable_windows,
+                **(_system_noise(collector, rate, line_hz, floors.get(rate)) if system_noise else {}),
             )
         )
     return StreamResult(
@@ -275,6 +312,36 @@ def measure_stream(
         signal_hash=_combined_hash(collectors) if collectors else None,
         data_seconds=max((c.n_samples / c.rate_hz for c in source.channels), default=0.0),
     )
+
+
+def _system_noise(
+    collector: _Collector, rate: float, line_hz: float, flt: FloorFilter | None
+) -> dict[str, Any]:
+    """The ChannelStream fields of the system noise (quality.noise)."""
+    out: dict[str, Any] = {}
+    if rate < 2 * (line_hz + LINE_HALF_WIDTH_HZ):
+        out.update(noise_line_state="not_applicable", noise_line_reason="quality.rate_below_line_band")
+    elif not collector.welch_segments:
+        out.update(noise_line_reason="quality.too_short")
+    elif collector.power_sum is None:
+        out.update(noise_line_reason="quality.unusable_samples")
+    else:
+        found = line_noise(collector.power_sum, collector.usable_segments, collector.welch_n, rate, line_hz)
+        if found is None:
+            out.update(noise_line_state="not_applicable", noise_line_reason="quality.rate_below_line_band")
+        else:
+            out.update(noise_line=found, noise_line_state="measured")
+    if flt is None:
+        out.update(noise_floor_reason="noise.no_floor_band")
+        return out
+    out.update(noise_floor_band_hz=(round(flt.band[0], 6), round(flt.band[1], 6)))
+    rms = collector.floor.rms()
+    if rms is None:
+        reason = "quality.unusable_samples" if collector.floor.skipped else "quality.too_short"
+        out.update(noise_floor_reason=reason)
+    else:
+        out.update(noise_floor_uvrms=rms, noise_floor_state="measured")
+    return out
 
 
 @dataclass(frozen=True)
@@ -296,13 +363,14 @@ def _rows(
     stop: int,
     rate: float,
     settings: _Settings,
+    flt: FloorFilter | None = None,
 ) -> None:
     """One block of the channels ``rows`` (positions in ``indices``); a channel is only ever handled by one
     thread, and its blocks in order, so the result does not depend on the number of threads."""
     with np.errstate(
         invalid="ignore", over="ignore", divide="ignore"
     ):  # NaN/inf in float data (A-75); per thread
-        _rows_unchecked(source, collectors, indices, rows, data, start, stop, rate, settings)
+        _rows_unchecked(source, collectors, indices, rows, data, start, stop, rate, settings, flt)
 
 
 def _rows_unchecked(
@@ -315,6 +383,7 @@ def _rows_unchecked(
     stop: int,
     rate: float,
     settings: _Settings,
+    flt: FloorFilter | None = None,
 ) -> None:
     window = max(1, round(rate))
     welch = window * WELCH_WINDOWS
@@ -324,6 +393,8 @@ def _rows_unchecked(
         values = data[row]
         collector = collectors[index]
         collector.digest.update(_hash_values(values))
+        if flt is not None:
+            collector.floor.feed(flt, values, bool(_usable(values[np.newaxis, :])[0]))
         full = (stop - start) // window if window >= MIN_WINDOW_SAMPLES else 0
         if full:
             shaped = values[: full * window].reshape(full, window)
@@ -359,7 +430,11 @@ def _rows_unchecked(
         constant = (parts.max(axis=1) - parts.min(axis=1)) == 0
         parts = parts - parts.mean(axis=1, keepdims=True)
         parts[constant] = 0.0  # the mean of a constant is not always exact in floating point
-        line, other = _band_ratios(parts, rate, settings.line_hz, settings.other_hz)
+        spectrum = _spectrum(parts)
+        summed = spectrum.sum(axis=0)
+        collector.power_sum = summed if collector.power_sum is None else collector.power_sum + summed
+        collector.welch_n = welch
+        line, other = _band_ratios(spectrum, welch, rate, settings.line_hz, settings.other_hz)
         if line is not None:
             collector.line.append(line)
             if other is not None:

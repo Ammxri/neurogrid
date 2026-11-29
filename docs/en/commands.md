@@ -71,7 +71,7 @@ Checks a dataset against the loaded rule packs and writes `results.json`. The pa
 | Argument / option | Meaning |
 |---|---|
 | `PATH` | Dataset folder or single data file. |
-| `--rulepack NAME_OR_PATH` | Built-in pack (`core`, `bids`, `gxdsl008`, `yyt2029`) or a YAML file; repeatable. `yyt2029` is a placeholder pack and loads only with `--allow-draft-rulepacks` until its clause-based version follows ([Placeholder packs](rulepacks.md#placeholder)). |
+| `--rulepack NAME_OR_PATH` | Built-in pack (`core`, `bids`, `gbt47127`, `gxdsl008`, `yyt2029`) or a YAML file; repeatable. A placeholder pack of your own loads only with `--allow-draft-rulepacks` ([Placeholder packs](rulepacks.md#placeholder)). |
 | `--config FILE` | `neurogrid.toml` (default: `.neurogrid/neurogrid.toml` in the dataset). |
 | `--out FILE` | Results file (default `results.json`). |
 | `--strict` | Strict mode: a missing manifest is an error (CORE-M13-01). |

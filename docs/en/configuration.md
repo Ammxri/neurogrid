@@ -96,6 +96,9 @@ Mapping of raw files to subject, session, task and run for `convert` (and subjec
 | `vocabulary` | Allowed codes (exact match); without it the `Levels` of `events.json` apply. |
 | `annotators` | Patterns (`*`, `?`) over annotator IDs that take part. |
 | `files` | `[[annotation.files]]` with `path`, `recording` and optional `annotator`: annotation-only files (for example hypnograms) and the recording they belong to. |
+| `reference_onset_column` | Column of the events table with the reference time of each label, in seconds (yyt2029: time difference and deviation of the labels, [Rule packs](rulepacks.md#yyt2029)). |
+| `reference_duration_column` | Column with the reference duration of each segment label, in seconds. |
+| `alignment_onset_column` | Column with the time of the same event in the second acquisition system, in seconds; compared with `onset`. |
 
 ## [ai] {#ai}
 
@@ -127,6 +130,8 @@ the vault's access log out of the manifest), `role`, `purpose`, `approval_ref`.
 | `role` | Role of the access events of `check`, `convert` and `report --config`, and the default of `vault log`: a role name or initials matching `^[A-Za-z][A-Za-z0-9_.-]{0,79}$` (no spaces, no personal name); otherwise exit code 2. `check --role` overrides it for one run. |
 | `purpose` | Purpose of these events, 1 to 200 characters without control characters; the default of `vault log --purpose`. |
 | `approval_ref` | Approval reference of these events (for example of the ethics committee), 1 to 120 characters without control characters; the default of `vault log --approval-ref`. |
+
+The terminal of the events comes from the environment variable `NEUROGRID_TERMINAL` (a label of the same form as a role, never a host name); there is no `[vault]` key for it, because a project file is shared by several computers.
 
 Without `role` an automatic event records no role and the command says so. An empty `purpose` or
 `approval_ref`, or one with a control character (a tab, a line break), is an invalid value like a `role` off

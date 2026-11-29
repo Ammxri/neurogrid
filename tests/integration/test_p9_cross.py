@@ -30,7 +30,9 @@ LATE = (dt.date.today() + dt.timedelta(days=2)).isoformat()  # after the NV04-01
 VAULT = Path(".neurogrid", "vault")
 SUBJECTS = ("01", "02", "03", "04", "05", "06")  # bids_ai_ok: 01-04 in train, 05 in val, 06 in test
 STEWARD = "data_steward"
-YYT = ("--rulepack", "yyt2029", "--allow-draft-rulepacks")
+# the placeholder pack of the tests (the built-in yyt2029 is the clause inventory since P8, A-122)
+DRAFT = Path(__file__).parent.parent / "fixtures" / "rulepacks" / "draftpack.yaml"
+YYT = ("--rulepack", str(DRAFT), "--allow-draft-rulepacks")
 # Planted identifiers (A-51): the risk description and the consent's ethics reference never leave the vault;
 # the role description and the impact assessment text leave it only inside the export package, as written.
 RISK_TEXT = "ZhangSanRiskText"
@@ -389,7 +391,7 @@ def test_five_stages_v1(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     target = tmp_path / "r.json"
     _, results, _ = _check(folder, target, capsys, "--rulepack", "bids", *YYT, as_of=LATE)
     assert results["recordings"]
-    assert {pack["name"] for pack in results["rulepacks"]} == {"core", "bids", "yyt2029"}
+    assert {pack["name"] for pack in results["rulepacks"]} == {"core", "bids", "draftpack"}
     for rule in ("CORE-NV04-01", "CORE-NV05-01", "CORE-NV05-02", "CORE-M14-01"):
         assert _statuses(results, rule) == {"passed"}, rule
     assert _statuses(results, "CORE-M14-02") == {"failed"}  # consent version 1, the risk asks for 2

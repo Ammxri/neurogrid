@@ -23,6 +23,7 @@ path = [
     "tests/*.py",
     "tests/**/*.py",
     "tests/fixtures/*.toml",
+    "tests/fixtures/rulepacks/**",
     "tools/**",
     ".github/**",
     "pyproject.toml",

@@ -1,6 +1,29 @@
 {
   "additionalProperties": false,
-  "description": "One entry of access.jsonl (DM-09). Every field is required (null where the value is unknown), so the\nhash input is exactly the stored object without ``hash`` (neurogrid.vault.ledger).",
+  "allOf": [
+    {
+      "else": {
+        "required": [
+          "terminal"
+        ]
+      },
+      "if": {
+        "properties": {
+          "format_version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "terminal"
+          ]
+        }
+      }
+    }
+  ],
+  "description": "One entry of access.jsonl (DM-09). Every field is required (null where the value is unknown; terminal\nfrom format version 2 on, absent in version 1), so the hash input is exactly the stored object without\n``hash`` (neurogrid.vault.ledger).",
   "properties": {
     "action": {
       "enum": [
@@ -28,7 +51,7 @@
       "title": "Approval Ref"
     },
     "format_version": {
-      "maximum": 1,
+      "maximum": 2,
       "minimum": 1,
       "title": "Format Version",
       "type": "integer"
@@ -83,6 +106,19 @@
       "minimum": 1,
       "title": "Seq",
       "type": "integer"
+    },
+    "terminal": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Terminal"
     },
     "time": {
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",

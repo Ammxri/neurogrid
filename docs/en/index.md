@@ -23,7 +23,7 @@ NeuroGrid evaluates datasets only, never people, and it is not a medical device.
   [Output files](reference/outputs.md)).
 - Local operation without any network connection ([Privacy and offline operation](privacy.md)).
 
-This version contains no content from YY/T 2029-2026. The placeholder pack yyt2029 (one example rule without clause, loaded only with `--allow-draft-rulepacks`, never counted) is not based on the norm text either; the clause-based pack follows once the norm text has been read.
+Version 0.1 contains no content from YY/T 2029-2026; the rule pack yyt2029 of the later versions follows the clause inventory of the norm, with clause numbers and own short texts, never the wording of the norm.
 `diff`, the evidence dossier and the NeuroVault export package are available since version 1.0; NeuroVault is
 partly available ([Limitations](limitations.md#neurovault)).
 

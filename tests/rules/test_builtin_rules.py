@@ -21,6 +21,7 @@ from provenance_setups import PROVENANCE_SETUPS  # type: ignore[import-not-found
 from reconsent_setups import RECONSENT_SETUPS  # type: ignore[import-not-found]
 from register_setups import REGISTER_SETUPS  # type: ignore[import-not-found]
 from vault_setups import VAULT_SETUPS  # type: ignore[import-not-found]
+from yyt2029_setups import COLUMNS, YYT2029_SETUPS, evidence_rules  # type: ignore[import-not-found]
 
 from neurogrid import pipeline
 from neurogrid.kernel.findings import Status
@@ -48,6 +49,7 @@ SETUPS.update(VAULT_SETUPS)  # P6 NV03: a vault with an intact, broken, missing,
 SETUPS.update(REGISTER_SETUPS)  # P9 NV04, NV05: role register, retention periods, impact assessment
 SETUPS.update(RECONSENT_SETUPS)  # P9 M14-02: consent records and a risk register (A-95)
 SETUPS.update(GBT47127_SETUPS)  # P7 gbt47127: a GB/T 47127 data set built from bids_ok
+SETUPS.update(YYT2029_SETUPS)  # P8 yyt2029: evidence, events with reference times, a vault with terminals
 
 
 def _ai_duplicate_copy(fixture: Path, tmp: Path) -> tuple[Path, dict[str, object]]:
@@ -99,8 +101,10 @@ BIDS = ("bids",)
 LINE_60_HZ = "[metadata.defaults]\nline_frequency_hz = 60\n"
 GX = ("gxdsl008",)
 GX_ONLY = '[check]\nrulepacks = ["gxdsl008"]\n'  # gxdsl008 without core (A-02): evaluated on its own (A-40)
-YYT = ("yyt2029",)  # the placeholder scaffold, with the flag (A-92)
-YYT_RULE = "YYT2029-ACQ-001"
+# the placeholder pack of the tests, with the flag (A-92, A-122; no built-in pack is a placeholder since P8)
+DRAFT_PACK = (str(Path(__file__).parent.parent / "fixtures" / "rulepacks" / "draftpack.yaml"),)
+DRAFT_RULE = "DRAFTPACK-ACQ-001"
+YYT = ("yyt2029",)
 DRAFT = (("allow_draft_rulepacks", True),)  # placeholder packs load only with --allow-draft-rulepacks (A-41)
 STRICT = (("strict", True),)
 
@@ -402,10 +406,10 @@ CASES = [
     Case("GXDSL008-STO-002", "edf_ok", Status.FAILED, rulepacks=GX),  # no manifest: the warning
     Case("GXDSL008-STO-002", "edf_ok", Status.FAILED, rulepacks=GX, setup="manifest_changed"),
     Case("GXDSL008-STO-002", "edf_ok", Status.FAILED, rulepacks=GX, setup="manifest_invalid"),
-    # P6 placeholder scaffold (RP-10, A-41, A-92): the evaluated status is recorded although it never counts
-    Case(YYT_RULE, "edf_ok", Status.PASSED, rulepacks=YYT, options=DRAFT),  # 512 Hz, uniform
-    Case(YYT_RULE, "edf_lowrate", Status.FAILED, rulepacks=YYT, options=DRAFT),  # 256 Hz < 500
-    Case(YYT_RULE, "edf_mixed", Status.FAILED, rulepacks=YYT, options=DRAFT),  # mixed rates, undocumented
+    # a placeholder pack (A-41, A-92): the evaluated status is recorded although it never counts
+    Case(DRAFT_RULE, "edf_ok", Status.PASSED, rulepacks=DRAFT_PACK, options=DRAFT),  # 512 Hz, uniform
+    Case(DRAFT_RULE, "edf_lowrate", Status.FAILED, rulepacks=DRAFT_PACK, options=DRAFT),  # 256 Hz < 500
+    Case(DRAFT_RULE, "edf_mixed", Status.FAILED, rulepacks=DRAFT_PACK, options=DRAFT),  # mixed, undocumented
     # P4 ai: M11/M12 (tools/gen_fixtures.py). bids_ai_ok passes every rule: classes A/B/C at 0.4/0.3/0.3 in
     # every scope, age and sex for all six subjects, subject-disjoint splits, seven different signals.
     # bids_ai_issues has one problem per rule.
@@ -631,6 +635,120 @@ CASES += [Case("GBT47127-STO-011", "bids_ok", Status.PASSED, rulepacks=GBT, setu
 CASES += [
     Case(rule, "bids_ok", Status.FAILED, rulepacks=GBT, setup=f"gbt_{rule.split('-', 1)[1].lower()}")
     for rule in sorted(FAILING)
+]
+
+# P8 yyt2029 (A-118 to A-121): every evidence rule passes with a filed document and is evidence_open without
+# one, a semi-automatic one fails when the document is missing; the automatic rules on fixtures and setups
+# (yyt2029_setups). Stated values are rule parameters in the toml (-1 = not stated: not checkable).
+EVIDENCE = evidence_rules()
+SEMI_EVIDENCE = [
+    rule.id
+    for rule in load_rulepack(
+        resources.files("neurogrid.rulepacks").joinpath("yyt2029.yaml").read_bytes(), "b"
+    ).pack.rules
+    if rule.check == "evidence.document" and rule.verification.value == "semi_automatic"
+]
+CASES += [Case(rule, "edf_ok", Status.PASSED, rulepacks=YYT, setup="yyt_evidence") for rule in EVIDENCE]
+CASES += [Case(rule, "edf_ok", Status.EVIDENCE_OPEN, rulepacks=YYT) for rule in EVIDENCE]
+CASES += [
+    Case(rule, "edf_ok", Status.FAILED, rulepacks=YYT, setup="yyt_evidence_missing") for rule in SEMI_EVIDENCE
+]
+
+
+def _params(rule: str, **values: float) -> str:
+    return f'[rules."{rule}".params]\n' + "".join(f"{name} = {value}\n" for name, value in values.items())
+
+
+CASES += [
+    Case("YYT2029-STO-002", "bids_ok", Status.PASSED, rulepacks=YYT),  # BIDS
+    Case("YYT2029-STO-002", "edf_ok", Status.FAILED, rulepacks=YYT),  # raw folder
+    Case("YYT2029-ACQ-009", "bids_ok", Status.PASSED, rulepacks=YYT),  # the BIDS datatype eeg
+    Case("YYT2029-ACQ-009", "edf_ok", Status.FAILED, rulepacks=YYT),  # types only from header labels
+    Case("YYT2029-ACQ-014", "edf_ok", Status.PASSED, _params("YYT2029-ACQ-014", max_uvpp=1e9), rulepacks=YYT),
+    Case(
+        "YYT2029-ACQ-014",
+        "edf_ok",
+        Status.FAILED,
+        _params("YYT2029-ACQ-014", max_uv2_per_hz=1e-12),
+        rulepacks=YYT,
+    ),
+    Case("YYT2029-ACQ-014", "edf_ok", Status.NOT_CHECKABLE, rulepacks=YYT),  # no stated value
+    Case(
+        "YYT2029-ACQ-015", "edf_ok", Status.PASSED, _params("YYT2029-ACQ-015", max_uvrms=1e9), rulepacks=YYT
+    ),
+    Case(
+        "YYT2029-ACQ-015", "edf_ok", Status.FAILED, _params("YYT2029-ACQ-015", max_uvrms=1e-12), rulepacks=YYT
+    ),
+    Case("YYT2029-ACQ-016", "edf_ok", Status.PASSED, rulepacks=YYT),
+    Case("YYT2029-ACQ-016", "edf_ok", Status.NOT_CHECKABLE, rulepacks=YYT, setup="yyt_unreadable"),
+    Case("YYT2029-ACQ-017", "edf_ok", Status.PASSED, rulepacks=YYT),  # EDF: digital and physical range
+    Case("YYT2029-ACQ-017", "eeglab_ok", Status.FAILED, rulepacks=YYT),  # floating-point data
+    Case("YYT2029-ACQ-037", "bids_ai_ok", Status.PASSED, rulepacks=YYT),  # age and sex of every subject
+    Case("YYT2029-ACQ-037", "bids_ok", Status.FAILED, rulepacks=YYT),  # participants.tsv without them
+    Case("YYT2029-ANN-002", "bids_ok", Status.PASSED, rulepacks=YYT),  # stim
+    Case("YYT2029-ANN-002", "annotation_continuous_ok", Status.FAILED, rulepacks=YYT),  # sleep stage texts
+    Case("YYT2029-ANN-003", "bids_ok", Status.PASSED, rulepacks=YYT, setup="yyt_events"),  # sample column
+    Case("YYT2029-ANN-003", "bids_ok", Status.FAILED, rulepacks=YYT),  # onsets in seconds only
+    Case("YYT2029-ANN-004", "bids_ok", Status.PASSED, rulepacks=YYT),
+    Case("YYT2029-ANN-004", "bids_ok", Status.FAILED, rulepacks=YYT, setup="yyt_events_one"),  # sub-02 bare
+    Case("YYT2029-ANN-004", "edf_ok", Status.NOT_CHECKABLE, rulepacks=YYT),  # no labels anywhere
+    Case("YYT2029-ANN-006", "bids_ok", Status.PASSED, '[annotation]\nvocabulary = ["stim"]\n', rulepacks=YYT),
+    Case("YYT2029-ANN-006", "bids_events_issues", Status.FAILED, rulepacks=YYT),  # codes outside the Levels
+    Case("YYT2029-ANN-006", "bids_ok", Status.NOT_CHECKABLE, rulepacks=YYT),  # no vocabulary
+    Case(
+        "YYT2029-ANN-009",
+        "bids_ok",
+        Status.PASSED,
+        COLUMNS + _params("YYT2029-ANN-009", max_s=0.05),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),  # ΔT 0.01 s
+    Case(
+        "YYT2029-ANN-009",
+        "bids_ok",
+        Status.FAILED,
+        COLUMNS + _params("YYT2029-ANN-009", max_s=0.001),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),
+    Case("YYT2029-ANN-009", "bids_ok", Status.NOT_CHECKABLE, rulepacks=YYT, setup="yyt_events"),  # no column
+    Case(
+        "YYT2029-ANN-010",
+        "bids_ok",
+        Status.PASSED,
+        COLUMNS + _params("YYT2029-ANN-010", max_rate_percent=10),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),  # η 9.09 %
+    Case(
+        "YYT2029-ANN-010",
+        "bids_ok",
+        Status.FAILED,
+        COLUMNS + _params("YYT2029-ANN-010", max_offset_s=0.2),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),  # end difference 0.3 s
+    Case(
+        "YYT2029-PROC-008",
+        "bids_ok",
+        Status.PASSED,
+        COLUMNS + _params("YYT2029-PROC-008", max_abs_mean_s=0.01),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),  # mean 5 ms
+    Case(
+        "YYT2029-PROC-008",
+        "bids_ok",
+        Status.FAILED,
+        COLUMNS + _params("YYT2029-PROC-008", max_abs_mean_s=0.001),
+        rulepacks=YYT,
+        setup="yyt_events",
+    ),
+    Case("YYT2029-ACC-001", "edf_ok", Status.PASSED, rulepacks=YYT, setup="reg_roles_permitted"),
+    Case("YYT2029-ACC-001", "edf_ok", Status.FAILED, rulepacks=YYT, setup="reg_roles_empty"),  # roles: []
+    Case("YYT2029-ACC-001", "edf_ok", Status.NOT_CHECKABLE, rulepacks=YYT),  # no vault
+    Case("YYT2029-ACC-004", "edf_ok", Status.PASSED, rulepacks=YYT, setup="yyt_vault_terminal"),
+    Case("YYT2029-ACC-004", "edf_ok", Status.FAILED, rulepacks=YYT, setup="yyt_vault_plain"),  # no terminal
 ]
 
 

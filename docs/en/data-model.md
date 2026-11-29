@@ -146,8 +146,9 @@ One line of the access log `access.jsonl`; the JSON schema is
 | vorheriger_hash | previous_hash |
 | hash | hash |
 
-Supplements: `format_version`, `seq` (the position in the chain) and `tool_version`. An event holds no user
-name, computer name, process ID or absolute path ([fields and object namespaces](vault.md#fields)).
+Supplements: `format_version`, `seq` (the position in the chain), `tool_version` and, since format version 2,
+`terminal` (the label of `NEUROGRID_TERMINAL`). An event holds no user name, computer name, process ID or
+absolute path ([fields and object namespaces](vault.md#fields)).
 
 ## Role and RetentionItem
 

@@ -71,8 +71,22 @@
     },
     "AnnotationSection": {
       "additionalProperties": false,
-      "description": "M10 (A-17, A-80). ``epoch_s`` unset: 30 s in continuous, 1 s in events mode. ``vocabulary`` is\nmatched exactly (outer whitespace ignored); unset, the events.json Levels of the code column apply.\n``annotators`` is a list of patterns (``*``, ``?``, case-sensitive) over annotator IDs (the events.tsv\ncolumn ``annotator``, ``files[].annotator`` or the stem rest after '<recording stem>_'), not over file\nnames; only matching annotators take part. A path may appear in ``files`` only once.",
+      "description": "M10 (A-17, A-80). ``epoch_s`` unset: 30 s in continuous, 1 s in events mode. ``vocabulary`` is\nmatched exactly (outer whitespace ignored); unset, the events.json Levels of the code column apply.\n``annotators`` is a list of patterns (``*``, ``?``, case-sensitive) over annotator IDs (the events.tsv\ncolumn ``annotator``, ``files[].annotator`` or the stem rest after '<recording stem>_'), not over file\nnames; only matching annotators take part. A path may appear in ``files`` only once.\n\nThe three column names belong to the test methods of the rule pack yyt2029 (A-120): columns of the\nevents table (BIDS events.tsv, GB/T 47127 event table) in seconds, like ``onset``.\n``reference_onset_column`` holds the reference time of each label (the instant labels of\nyyt2029.time_difference, the segment labels of yyt2029.segment_deviation), ``reference_duration_column``\nthe reference duration of each segment label, ``alignment_onset_column`` the time of the same event in\nthe second acquisition system (yyt2029.alignment). Unset: the check is not checkable.",
       "properties": {
+        "alignment_onset_column": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment Onset Column"
+        },
         "annotators": {
           "anyOf": [
             {
@@ -122,6 +136,34 @@
           ],
           "title": "Mode",
           "type": "string"
+        },
+        "reference_duration_column": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Duration Column"
+        },
+        "reference_onset_column": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Onset Column"
         },
         "vocabulary": {
           "anyOf": [

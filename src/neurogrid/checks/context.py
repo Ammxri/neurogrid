@@ -158,6 +158,7 @@ class CheckContext:
         stream: bool,
         sample: bool,
         jobs: int = 1,
+        system_noise: bool = False,
         on_recompute: Callable[[int], None] | None = None,
     ) -> None:
         """Run the signal quality job of every recording with signals (one process per job with --jobs);
@@ -172,6 +173,7 @@ class CheckContext:
             segments=cfg.sampling.segments,
             segment_s=cfg.sampling.segment_s,
             seed=cfg.check.seed,
+            system_noise=system_noise,
         )
         pending = [rec for rec in self.recordings if rec.recording is not None and not rec.annotations_only]
         work = []

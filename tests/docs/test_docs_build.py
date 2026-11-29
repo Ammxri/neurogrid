@@ -20,6 +20,7 @@ import build_docs  # type: ignore[import-not-found]
 import gen_docs  # type: ignore[import-not-found]
 import notices  # type: ignore[import-not-found]
 from neurogrid.kernel.findings import SourceStatus
+from neurogrid.kernel.rules import load_rulepack
 from neurogrid.report.texts import tables
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -98,18 +99,26 @@ def test_generated_pages_say_so_and_render_the_registry() -> None:
         )
 
 
-def test_generator_documents_every_builtin_pack_and_marks_placeholders() -> None:
-    """NG-F11, A-41, A-92: the generated pages cover every built-in pack; a placeholder pack's clause is the
-    report's placeholder text and its rule IDs carry the placeholder marker on the check registry page."""
+def test_generator_documents_every_builtin_pack_and_marks_placeholders(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """NG-F11, A-41, A-92, A-122: the generated pages cover every built-in pack; a placeholder pack's clause
+    is the report's placeholder text and its rule IDs carry the placeholder marker on the check registry
+    page. No built-in pack is a placeholder since P8, so the pages are generated here with the placeholder
+    pack of the tests added to the built-in ones."""
     folder = ROOT / "src" / "neurogrid" / "rulepacks"
     shipped = {p.name.removesuffix(".yaml") for p in folder.glob("*.yaml")}
     assert shipped == set(gen_docs.PACKS)
+    assert not [p for p in gen_docs.builtin_packs() if p.pack.source_status.value == "placeholder"]
+    builtin = gen_docs.builtin_packs()
+    monkeypatch.setattr(gen_docs, "builtin_packs", lambda: [*builtin, _placeholder_loaded()])
     placeholders = [p.pack for p in gen_docs.builtin_packs() if p.pack.source_status.value == "placeholder"]
-    assert placeholders, "the scaffold is a built-in placeholder pack"
+    env = gen_docs.environment()
     for lang in LANGUAGES:
-        labels = gen_docs.context(lang).labels["rules"]
-        rules = (DOCS / lang / "reference" / "rules.md").read_text(encoding="utf-8")
-        checks = (DOCS / lang / "reference" / "checks.md").read_text(encoding="utf-8")
+        ctx = gen_docs.context(lang)
+        labels = ctx.labels["rules"]
+        rules = gen_docs.render_rules(ctx, env)
+        checks = gen_docs.render_checks(ctx, env)
         clause_row = f"| {labels['clause']} | {tables()[lang]['report.value.placeholder_clause']} |"
         for pack in placeholders:
             start = rules.index(f"{{#pack-{pack.rulepack}}}")
@@ -143,13 +152,22 @@ def test_placeholder_flag_is_documented_where_packs_are_chosen() -> None:
 # --- interpretation questions (RP-08 template, A-92) -------------------------------------------------------
 
 
+# the placeholder pack of the tests (A-122): no built-in pack is a placeholder since P8
+PLACEHOLDER_FILE = ROOT / "tests" / "fixtures" / "rulepacks" / "draftpack.yaml"
+
+
+def _placeholder_loaded() -> Any:
+    return load_rulepack(PLACEHOLDER_FILE.read_bytes(), "tests")
+
+
 def _placeholder_pack() -> Any:
-    (pack,) = [p.pack for p in gen_docs.builtin_packs() if p.pack.source_status.value == "placeholder"]
-    return pack
+    return _placeholder_loaded().pack
 
 
 def _builtin() -> dict[str, Any]:
-    return {loaded.pack.rulepack: loaded.pack for loaded in gen_docs.builtin_packs()}
+    """The built-in packs and the placeholder pack of the tests."""
+    packs = {loaded.pack.rulepack: loaded.pack for loaded in gen_docs.builtin_packs()}
+    return {**packs, _placeholder_pack().rulepack: _placeholder_pack()}
 
 
 def _entry(**changes: Any) -> dict[str, Any]:
@@ -180,14 +198,17 @@ def _entry(**changes: Any) -> dict[str, Any]:
 
 
 def test_interpretation_questions_template() -> None:
-    """The shipped file is valid and holds the open questions of GB/T 47127 (P7, A-116); its block in
-    rulepacks.md shows each of them and not the empty text (en/zh). A valid entry renders its clause,
-    readings and role, never a person."""
+    """The shipped file is valid and holds the open questions of GB/T 47127 (P7, A-116) and YY/T 2029 (P8,
+    A-123); its block in rulepacks.md shows each of them and not the empty text (en/zh). A valid entry
+    renders its clause, readings and role, never a person."""
     shipped = gen_docs.load_questions(gen_docs.QUESTIONS)
     assert shipped.format_version == 1 and [q.id for q in shipped.questions] == [
-        f"IQ-00{n}" for n in range(1, 6)
+        f"IQ-{n:03d}" for n in range(1, 19)
     ]
-    assert {(q.rulepack, q.status, q.effect) for q in shipped.questions} == {("gbt47127", "open", "none")}
+    assert {(q.rulepack, q.status, q.effect) for q in shipped.questions} == {
+        ("gbt47127", "open", "none"),
+        ("yyt2029", "open", "none"),
+    }
     raw = yaml.safe_load(gen_docs.QUESTIONS.read_text(encoding="utf-8"))
     assert raw["format_version"] == 1 and len(raw["questions"]) == len(shipped.questions)
     for lang in LANGUAGES:
@@ -214,11 +235,17 @@ def test_interpretation_questions_template() -> None:
     assert valid.questions[0].asked[0].role == "test_institute"
 
 
+def _inventory_entry(**changes: Any) -> dict[str, Any]:
+    """A valid entry for the built-in inventory pack yyt2029 (the generator reads built-in packs only)."""
+    return _entry(rulepack="yyt2029", clause="5.2.7", rules=["YYT2029-ACQ-016"], **changes)
+
+
 def test_interpretation_question_block_renders_an_entry(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     path = tmp_path / "interpretation_questions.yaml"
-    path.write_text(yaml.safe_dump({"format_version": 1, "questions": [_entry()]}), encoding="utf-8")
+    entries = [_inventory_entry()]
+    path.write_text(yaml.safe_dump({"format_version": 1, "questions": entries}), encoding="utf-8")
     monkeypatch.setattr(gen_docs, "QUESTIONS", path)
     env = gen_docs.environment()
     for lang in LANGUAGES:
@@ -226,7 +253,7 @@ def test_interpretation_question_block_renders_an_entry(
         labels = ctx.labels["questions"]
         block = gen_docs.questions_block(ctx, env)
         assert "#### IQ-001 {#IQ-001}" in block and str(labels["empty"]) not in block
-        assert f"| {labels['clause']} | TBD |" in block
+        assert f"| {labels['clause']} | 5.2.7 |" in block
         assert f"| {labels['asked']} | {labels['role_test_institute']} (2026-11-02) |" in block
         assert f"| {labels['status']} | {labels['status_asked']} |" in block
         reading = "每个 EEG 通道" if lang == "zh" else "every EEG channel"
@@ -315,13 +342,13 @@ def test_interpretation_questions_rejects(
     elif case == "norm_in_topic_en":
         entries = [_entry(topic_en="What " + "YY/T " + "2029 means by the minimum rate")]
     elif case == "pack_and_clause_in_topic_en":
-        entries = [_entry(topic_en=pack.rulepack + " " + "4.2" + " minimum rate")]
+        entries = [_entry(topic_en="yyt" + "2029 4.2 minimum rate")]
     elif case == "norm_in_question_zh":
         entries = [_entry(question_zh="YY/T" + "2029 中的最低采样率是否适用于每个通道？")]
     elif case == "pack_in_reading_zh":
         readings = [
             {"id": "a", "en": "every EEG channel", "zh": "每个 EEG 通道"},
-            {"id": "b", "en": "the recording as a whole", "zh": pack.rulepack.upper() + " 的整条记录"},
+            {"id": "b", "en": "the recording as a whole", "zh": "YYT" + "2029 的整条记录"},
         ]
         entries = [_entry(readings=readings)]
     elif case == "duplicate_id":
@@ -349,7 +376,7 @@ def test_interpretation_questions_accept_latin_typography_in_en() -> None:
     Chinese; the rule IDs and the pack name may name the pack (only the texts may not)."""
     text = "Does “minimum” mean ≥ 500 Hz – for every channel (µV scale)?"
     parsed = gen_docs.validate_questions(
-        {"format_version": 1, "questions": [_entry(question_en=text)]}, _builtin()
+        {"format_version": 1, "questions": [_inventory_entry(question_en=text)]}, _builtin()
     )
     entry = parsed.questions[0]
     assert entry.question_en == text and gen_docs.NORM_MENTION.search(entry.rules[0] + entry.rulepack)
@@ -361,7 +388,7 @@ def test_interpretation_question_block_refuses_a_clause_line(
     """No generated line names the pack with a dotted number after it (V-06), whatever the template puts on
     one line: here the pack and the version of the change."""
     path = tmp_path / "interpretation_questions.yaml"
-    entry = _entry(effect="params", changed_in="0.3.0")
+    entry = _inventory_entry(effect="params", changed_in="0.3.0")
     path.write_text(yaml.safe_dump({"format_version": 1, "questions": [entry]}), encoding="utf-8")
     monkeypatch.setattr(gen_docs, "QUESTIONS", path)
     one_line = "{% for q in questions %}{{ q.rulepack }}: {{ q.effect }}\n{% endfor %}"

@@ -33,7 +33,7 @@ PRD_FIELDS = {
     "vorheriger_hash": "previous_hash",
     "hash": "hash",
 }
-SUPPLEMENTS = {"format_version", "seq", "tool_version"}
+SUPPLEMENTS = {"format_version", "seq", "tool_version", "terminal"}  # terminal since format version 2 (A-121)
 
 
 def _page(lang: str, name: str) -> str:
