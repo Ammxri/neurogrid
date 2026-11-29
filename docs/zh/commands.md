@@ -209,7 +209,7 @@ NeuroVault 命令作用于 vault 文件夹：`neurogrid.toml` 中的 `[vault] pa
 创建 vault 中缺少的部分：vault 路径中的文件夹、`consents.yaml`（尚无知情同意记录）、空的访问日志 `access.jsonl`
 及其锁文件 `access.jsonl.lock`、角色登记册 `roles.yaml`、风险登记册 `risks.yaml` 和保存期限 `retention.yaml`（均为空，
 附带注释示例），以及个人信息保护影响评估的草稿 `pia/pia.zh.md` 和 `pia/pia.en.md`（[NeuroVault](vault.md#folder)）。
-已有部分逐字节保留，因此该命令可随时重复运行，也可用于 0.2 版的 vault（只补充新增部分）；它不记录访问事件（哈希链从
+已有部分逐字节保留，因此该命令可随时重复运行，也可用于登记册出现之前创建的 vault（只补充新增部分）；它不记录访问事件（哈希链从
 创世哈希值开始）。之后请重新运行 `neurogrid manifest`：`consents.yaml`、各登记册和 PIA 文件属于清单，访问日志及其
 锁文件不属于清单。
 

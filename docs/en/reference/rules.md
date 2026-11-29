@@ -948,7 +948,7 @@ The rules of the built-in rule packs of this NeuroGrid version, generated from t
 | Source | YY/T 2029-2026, clause inventory of the norm text (P8) |
 | Source status | inventory |
 | Maps a norm (coverage measure) | yes |
-| SHA-256 | `b78d7391d4b99f5a435bbd36ca3027bb0a672621aa10d5aab4292e0bf2ad72f2` |
+| SHA-256 | `f98a2631376b7bff70ec95a7465c69e66d12f5c2c141c64c08939b9a8aafc4dd` |
 
 ### YYT2029-STO-001 {#YYT2029-STO-001}
 
@@ -1292,7 +1292,7 @@ The rules of the built-in rule packs of this NeuroGrid version, generated from t
 
 | | |
 |---|---|
-| Title | Multichannel transfer rate fits the intended use of the device (evidence) |
+| Title | Multichannel data transfer rate fits the function of the device (evidence) |
 | Clause | 5.3.4 |
 | Phase | Acquisition |
 | Check | [evidence.document](checks.md#evidence.document) |

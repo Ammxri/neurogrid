@@ -39,7 +39,7 @@ jobs:
 ```
 
 !!! warning "占位符"
-    `<owner>/neurogrid` 是位于 `<REPO_URL>` 的公开仓库，将在仓库发布时填写。`v<version>` 是 1.0 版起的 NeuroGrid
+    `<owner>/neurogrid` 是位于 `<REPO_URL>` 的公开仓库，将在仓库发布时填写。`v<version>` 是 0.2 版起的 NeuroGrid
     发布版本。
 
 每个输入项都通过环境变量传给 Action 的脚本，从不作为表达式写进脚本。

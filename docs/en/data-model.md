@@ -152,7 +152,7 @@ absolute path ([fields and object namespaces](vault.md#fields)).
 
 ## Role and RetentionItem
 
-Both objects belong to NeuroVault and are added in version 1.0 ([NeuroVault](vault.md)). The specification asks
+Both objects belong to NeuroVault and are added in version 0.2 ([NeuroVault](vault.md)). The specification asks
 for a role register with a reference to the ethics approval and for retention periods of at least three years;
 the fields are NeuroGrid's.
 

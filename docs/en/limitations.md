@@ -20,7 +20,7 @@ and it is not a medical device. It gives no legal advice.
 - A semi-automatic rule of yyt2029 checks only that the filed document exists, is no link and matches its
   recorded hash, never what it says. The pack measures the system noise on the recordings by the method
   of the norm, not on a short-circuited input; the reference and second-system times of the annotation
-  methods come from columns of the events table that you fill in ([Rule packs](rulepacks.md#yyt2029)).
+  and alignment methods come from columns of the events table that you fill in ([Rule packs](rulepacks.md#yyt2029)).
 
 ## Methods {#methods}
 
@@ -96,8 +96,8 @@ access event records the terminal set in `NEUROGRID_TERMINAL`; NeuroGrid never r
 ## Not part of version 0.1 {#not-in-v01}
 
 - `diff` (comparison of two results), NeuroVault (consent, roles, access log, M14) and the evidence dossier
-  are not part of version 0.1. Version 0.2 adds the consent records, the access log and M14; version 1.0
-  the registers, the export package, `diff` and the evidence dossier ([above](#neurovault)).
+  are not part of version 0.1. Version 0.2 adds them: the consent records, M14, the roles, the access log, the
+  registers, the export package, `diff` and the evidence dossier ([above](#neurovault)).
 - GB/T 47127: the pack `gbt47127` checks the metadata of all six modalities of the format; it compares
   sidecars with the signal only for EEG and iEEG files in a format NeuroGrid reads, and `convert --to gbt47127`
   writes EEG only. The readings of open questions of the norm are listed on the rule pack page.

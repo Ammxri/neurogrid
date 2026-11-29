@@ -149,7 +149,7 @@ weitergabe → `sharing`，kommerziell → `commercial`。
 
 ## Role 与 RetentionItem
 
-这两个对象属于 NeuroVault，在 1.0 版中加入（[NeuroVault](vault.md)）。规格要求提供附有伦理审批编号的角色登记册，
+这两个对象属于 NeuroVault，在 0.2 版中加入（[NeuroVault](vault.md)）。规格要求提供附有伦理审批编号的角色登记册，
 以及至少三年的保存期限；字段由 NeuroGrid 规定。
 
 ### Role {#role}

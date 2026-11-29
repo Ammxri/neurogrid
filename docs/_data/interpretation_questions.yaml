@@ -46,7 +46,7 @@ questions:
     topic_en: "Special characters in the data set name"
     topic_zh: "数据集名称中的特殊字符"
     question_en: "Table 1 asks the data set name to avoid special characters and spaces but does not define special characters. Which characters may a name contain?"
-    question_zh: "表 1 要求数据集名称避免使用特殊字符和空格，但未定义何为特殊字符。名称可以包含哪些字符？"
+    question_zh: "表 1 要求数据集名称不使用特殊字符和空格，但未定义何为特殊字符。名称可以包含哪些字符？"
     readings:
       - {id: a, en: "Letters, digits, '.', '_' and '-'.", zh: "字母、数字、'.'、'_' 和 '-'。"}
       - {id: b, en: "Letters and digits only.", zh: "只能是字母和数字。"}
@@ -61,15 +61,15 @@ questions:
     clause: "7.6"
     rules: [GBT47127-ANN-002, GBT47127-STO-008]
     topic_en: "<matches> of the event table"
-    topic_zh: "事件元数据文件中的 <matches>"
+    topic_zh: "事件元数据文件名中的 <matches>"
     question_en: "Clause 7.6 names an event table <matches>_events.<extension>, where <matches> is the file name of the signal file. Does <matches> include the extension of the signal file?"
-    question_zh: "7.6 规定事件元数据文件命名为 <matches>_events.<extension>，<matches> 取自与之配套的那个信号记录数据文件之名。<matches> 是否包含该信号记录数据文件的扩展名？"
+    question_zh: "7.6 规定事件元数据文件命名为 <matches>_events.<extension>，<matches> 为配套信号记录数据文件的名称。<matches> 是否包含该信号记录数据文件的扩展名？"
     readings:
       - {id: a, en: "Without the extension (sub-01_task-rest_EEG_events.tsv).", zh: "不含扩展名（sub-01_task-rest_EEG_events.tsv）。"}
       - {id: b, en: "With the extension (sub-01_task-rest_EEG.edf_events.tsv).", zh: "含扩展名（sub-01_task-rest_EEG.edf_events.tsv）。"}
     chosen: a
     rationale_en: "The sidecar shares the name without its extension (7.5.7.2), and so do the channel and electrode tables; NeuroGrid reads both forms and reports the second as an info."
-    rationale_zh: "附属元数据文件与信号记录数据文件仅扩展名不同（7.5.7.2），通道元数据文件和电极元数据文件的名称也不含扩展名；NeuroGrid 两种形式都能读取，对第二种给出提示。"
+    rationale_zh: "附属元数据文件与信号记录数据文件仅扩展名不同（7.5.7.2），通道元数据文件和电极元数据文件的名称中也不含信号记录数据文件的扩展名；NeuroGrid 两种形式都能读取，对第二种给出提示。"
     status: open
     effect: none
   - id: IQ-004
@@ -111,14 +111,14 @@ questions:
     topic_en: "Wording other than shall, should and may"
     topic_zh: "“应”“宜”“可”以外的措辞"
     question_en: "Two clauses use the words 'recommended' (5.2.5, 6.5.5) and 'needs to' (6.5.5), which are not among the verbal forms of GB/T 1.1. How binding are they?"
-    question_zh: "有两个条款使用了“建议”（5.2.5、6.5.5）和“需”（6.5.5），它们不属于 GB/T 1.1 规定的助动词。其约束力如何？"
+    question_zh: "有两个条款使用了“建议”（5.2.5、6.5.5）和“需”（6.5.5），它们不属于 GB/T 1.1 规定的能愿动词。其约束力如何？"
     readings:
       - {id: a, en: "'Recommended' as should (warning), 'needs to' as shall (error).", zh: "“建议”按“宜”处理（警告），“需”按“应”处理（错误）。"}
       - {id: b, en: "Both as may (info).", zh: "两者均按“可”处理（提示）。"}
       - {id: c, en: "'Needs to' as should (warning).", zh: "“需”按“宜”处理（警告）。"}
     chosen: a
     rationale_en: "The verbal form closest in meaning; the severity of the rules shows the reading."
-    rationale_zh: "按含义取最接近的助动词；规则的严重程度体现了这一解读。"
+    rationale_zh: "按含义取最接近的能愿动词；规则的严重程度体现了这一解读。"
     status: open
     effect: none
   - id: IQ-007
@@ -142,15 +142,15 @@ questions:
     clause: "8.1, 8.3.2"
     rules: [YYT2029-ACQ-014, YYT2029-ACQ-015, YYT2029-ANN-009, YYT2029-ANN-010]
     topic_en: "Sample of at least 10 percent"
-    topic_zh: "不低于 10 % 的抽样"
+    topic_zh: "不低于 10% 的抽样"
     question_en: "The test methods examine a uniform random sample of at least 10 % of the data files and of the labels. May a tool examine all of them instead?"
-    question_zh: "测试方法对数据文件和标签做均匀随机的抽样，抽取比例至少 10 %。工具能否改为检验全部数据文件和标签？"
+    question_zh: "测试方法对数据文件和标签做均匀随机的抽样，抽取比例至少 10%。工具能否改为检验全部数据文件和标签？"
     readings:
-      - {id: a, en: "All data files and labels; the result never depends on chance.", zh: "全部数据文件和标签；结果从不取决于偶然。"}
+      - {id: a, en: "All data files and labels; the result never depends on chance.", zh: "全部数据文件和标签；结果不受随机抽样影响。"}
       - {id: b, en: "A random sample with a recorded seed.", zh: "按记录的随机种子随机抽样。"}
     chosen: a
     rationale_en: "Examining all of them covers at least 10 % and keeps two runs identical."
-    rationale_zh: "检验全部即覆盖了不低于 10 % 的比例，并使两次运行结果相同。"
+    rationale_zh: "检验全部即覆盖了不低于 10% 的比例，并使两次运行结果相同。"
     status: open
     effect: none
   - id: IQ-009
@@ -162,12 +162,12 @@ questions:
     question_en: "The method takes the peak amplitude or the power spectral density at the fundamental and its harmonics, but names no window, no band around each harmonic and no rule for combining the harmonics. Which ones apply?"
     question_zh: "该方法取基波及各次谐波处的峰值幅值或功率谱密度，但没有规定窗口、各谐波周围的频带以及如何合并各谐波。应采用哪些？"
     readings:
-      - {id: a, en: "Welch spectrum of the whole recording (2-s periodic Hann windows), the largest bin within 1 Hz of each harmonic below half the sampling rate, the largest value over the harmonics.", zh: "整段记录的 Welch 频谱（2 秒周期 Hann 窗），在低于半采样频率的每个谐波 1 Hz 范围内取最大频点，再取各谐波中的最大值。"}
+      - {id: a, en: "Welch spectrum of the whole recording (2-s periodic Hann windows), the largest bin within 1 Hz of each harmonic below half the sampling rate, the largest value over the harmonics.", zh: "整段记录的 Welch 频谱（周期型 Hann 窗，窗长 2 秒）；对低于半采样频率的每个谐波，取其 ±1 Hz 范围内数值最大的频点；再取各谐波中的最大值。"}
       - {id: b, en: "The fundamental only.", zh: "仅取基波。"}
       - {id: c, en: "The sum over the harmonics.", zh: "取各谐波之和。"}
     chosen: a
     rationale_en: "The spectrum of NeuroGrid's line noise metric; the largest component is the strictest comparison with the stated value."
-    rationale_zh: "沿用 NeuroGrid 工频噪声指标的频谱；取最大分量与声称值比较最为严格。"
+    rationale_zh: "沿用 NeuroGrid 工频干扰指标的频谱；取最大分量与声称值比较最为严格。"
     status: open
     effect: none
   - id: IQ-010
@@ -245,7 +245,7 @@ questions:
     question_en: "The method reports the largest, the smallest and the mean time difference and then compares the granularity with its recorded accuracy. Which statistic is compared?"
     question_zh: "该方法统计时间差的最大、最小和平均值，然后与记录的准确性指标比较。比较哪一个？"
     readings:
-      - {id: a, en: "The largest: every label lies within the stated accuracy.", zh: "最大值：每个标签都在声称的准确度以内。"}
+      - {id: a, en: "The largest: every label lies within the stated accuracy.", zh: "最大值：每个标签都在声称的准确性指标范围内。"}
       - {id: b, en: "The mean.", zh: "平均值。"}
     chosen: a
     rationale_en: "The strictest reading; the report shows all three values."
@@ -259,7 +259,7 @@ questions:
     topic_en: "Source of the reference times"
     topic_zh: "参考时间的来源"
     question_en: "The reference times come from the acquisition system where it records them, and for segment labels from features of the EEG or from an expert reading. Where does a tool read them?"
-    question_zh: "参考时间在采集系统有记录时取自该系统；对于时间段级标签，取自脑电特征或专家判读。工具从哪里读取？"
+    question_zh: "参考时间在采集系统有记录时取自该系统；对于时间段级标注，取自脑电特征或专家判读。工具从哪里读取？"
     readings:
       - {id: a, en: "From columns of the events table that the maker fills in and names in the configuration.", zh: "从制造方填写并在配置中指定的事件表列读取。"}
       - {id: b, en: "From the trigger channel of the recording.", zh: "从记录的触发通道读取。"}
@@ -275,7 +275,7 @@ questions:
     topic_en: "Error series of the alignment"
     topic_zh: "对齐的误差序列"
     question_en: "The alignment of two systems uses the differences of their common event markers; their mean and variance shall stay within the stated values. Is the mean compared as an absolute value, and which variance is meant?"
-    question_zh: "两个系统的对齐使用其共同事件标记的时间差；其均值和方差应在规定值以内。均值是否按绝对值比较？方差指哪一种？"
+    question_zh: "两个系统的对齐使用其共同事件标记的时间差；其均值和方差应在声称值以内。均值是否按绝对值比较？方差指哪一种？"
     readings:
       - {id: a, en: "The absolute mean and the population variance of the series.", zh: "均值的绝对值和序列的总体方差。"}
       - {id: b, en: "The signed mean and the sample variance.", zh: "带符号的均值和样本方差。"}
@@ -291,9 +291,9 @@ questions:
     topic_en: "Data files as records of the acquisition"
     topic_zh: "以数据文件作为采集记录"
     question_en: "The acquisition clauses are checked by reviewing the documents of the maker. Do the data files and their sidecars count as such documents for the signal type, the sampling rate and the resolution?"
-    question_zh: "采集相关条款通过审查制造方提供的文件来检验。对于信号类型、采样率和分辨率，数据文件及其附属文件是否可视为此类文件？"
+    question_zh: "采集相关条款通过审查制造方提供的文件来检验。对于信号类型、采样率和分辨率，数据文件及其附属元数据文件是否可视为此类文件？"
     readings:
-      - {id: a, en: "Yes: NeuroGrid reads them from the layout, the sidecars and the header.", zh: "是：NeuroGrid 从数据结构、附属文件和文件头读取。"}
+      - {id: a, en: "Yes: NeuroGrid reads them from the layout, the sidecars and the header.", zh: "是：NeuroGrid 从目录结构、附属元数据文件和文件头读取。"}
       - {id: b, en: "No: a separate document is needed.", zh: "否：需要单独的文件。"}
     chosen: a
     rationale_en: "The data files are provided by the maker and record these values in a fixed place."
@@ -307,9 +307,9 @@ questions:
     topic_en: "A suitable metadata format"
     topic_zh: "合适的元数据格式"
     question_en: "The maker should use a metadata format fit for chapters 5 to 7; the annex gives an example. Does BIDS or GB/T 47127 count as such a format?"
-    question_zh: "制造方宜采用合适的元数据格式（附录有举例）。BIDS 或 GB/T 47127 是否可视为合适的格式？"
+    question_zh: "制造方宜采用适合第 5 章至第 7 章要求的元数据格式（附录有举例）。BIDS 或 GB/T 47127 是否可视为此类格式？"
     readings:
-      - {id: a, en: "Yes, both; a raw folder without sidecars does not.", zh: "是，两者均可；没有附属文件的原始目录不可。"}
+      - {id: a, en: "Yes, both; a raw folder without sidecars does not.", zh: "是，两者均可；没有附属元数据文件的原始目录不可。"}
       - {id: b, en: "Only the format of the annex.", zh: "只有附录中的格式。"}
     chosen: a
     rationale_en: "The annex is informative; BIDS and GB/T 47127 describe the data, the channels and the events in fixed fields."

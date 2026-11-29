@@ -12,15 +12,23 @@ M01–M14，用规则包对其进行评价，并写出 `results.json` 以及中�
 
 ## 0.1 版包含的内容 {#v01}
 
-- 命令 `scan`、`convert --to bids|gbt47127`、`check`、`report`、`manifest` 和 `verify`（[命令](commands.md)）。
-- 规则包 `core`（指标 M01–M14，[指标](metrics.md)）、`bids`（BIDS 验证器 3.0.2）和 `gxdsl008`（产品规格书转引的
+- 命令 `scan`、`convert --to bids`、`check`、`report`、`manifest` 和 `verify`（[命令](commands.md)）。
+- 规则包 `core`（指标 M01–M13，[指标](metrics.md)）、`bids`（BIDS 验证器 3.0.2）和 `gxdsl008`（产品规格书转引的
   T/GXDSL 008-2025 初始值，二手来源）（[内置规则](reference/rules.md)）。
 - 使用已注册检查项编写的自定义 YAML 规则包（[规则包](rulepacks.md)）。
 - 作为规范结果的 `results.json` 以及中英文报告（[阅读报告](report.md)、[输出文件](reference/outputs.md)）。
 - 完全在本地运行，不建立任何网络连接（[隐私与离线运行](privacy.md)）。
 
-0.1 版不包含 YY/T 2029-2026 的任何内容；之后版本中的规则包 yyt2029 依据该标准的条款清单编制，仅含条款号和自编的简短说明，从不引用标准原文。
-`diff`、证明材料汇编和 NeuroVault 检查包自 1.0 版起可用；NeuroVault 部分可用（[局限](limitations.md#neurovault)）。
+0.1 版不包含 YY/T 2029-2026 的任何内容；之后版本中的规则包 yyt2029 依据该标准的条款清单编制，仅含条款号和自拟的简短说明，从不引用标准原文。
+
+## 0.2 版新增的内容 {#v02}
+
+- GB/T 47127-2026：`convert --to gbt47127` 和规则包 `gbt47127`（[内置规则](reference/rules.md#pack-gbt47127)）。
+- 依据 YY/T 2029-2026 条款清单编制的规则包 `yyt2029` 及其解读问题（[规则包](rulepacks.md#yyt2029)）。
+- NeuroVault：知情同意记录和 M14、角色、访问日志、登记册、保存期限和检查包（[NeuroVault](vault.md)）；NeuroVault
+  部分可用（[局限](limitations.md#neurovault)）。
+- `diff` 和证明材料汇编（[命令](commands.md)）。
+- GitHub Action 和 GitLab CI 模板（[CI 集成](ci.md)）。
 
 ## 从哪里开始 {#start}
 

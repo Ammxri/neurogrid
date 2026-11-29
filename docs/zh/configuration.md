@@ -90,7 +90,7 @@ M06 和 M09 基于抽样片段运行：`mode = "sample"` 将记录等分为 `seg
 | `annotators` | 参与计算的标注者 ID 的匹配模式（`*`、`?`）。 |
 | `files` | `[[annotation.files]]`，含 `path`、`recording` 和可选的 `annotator`：仅含标注的文件（例如睡眠分期图）及其所属的记录。 |
 | `reference_onset_column` | 事件表中记录每个标签参考时间的列，单位为秒（yyt2029：标签的时间差和偏差，[规则包](rulepacks.md#yyt2029)）。 |
-| `reference_duration_column` | 记录每个时间段级标签参考时长的列，单位为秒。 |
+| `reference_duration_column` | 记录每个时间段级标注的参考时长的列，单位为秒。 |
 | `alignment_onset_column` | 记录同一事件在第二个采集系统中时间的列，单位为秒；与 `onset` 比较。 |
 
 ## [ai] {#ai}

@@ -42,7 +42,7 @@ jobs:
 
 !!! warning "Placeholder"
     `<owner>/neurogrid` is the public repository at `<REPO_URL>`; it is filled in when the repository is
-    published. `v<version>` is a NeuroGrid release from version 1.0 on.
+    published. `v<version>` is a NeuroGrid release from version 0.2 on.
 
 Every input reaches the scripts of the action through environment variables, never as an expression inside a
 script.

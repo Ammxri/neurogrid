@@ -218,8 +218,8 @@ Creates the missing parts of the vault: the folders of the vault path, `consents
 an empty access log `access.jsonl` and its lock file `access.jsonl.lock`, the role register `roles.yaml`, the
 risk register `risks.yaml` and the retention periods `retention.yaml` (each empty, with a commented example) and
 the drafts of the impact assessment `pia/pia.zh.md` and `pia/pia.en.md` ([NeuroVault](vault.md#folder)).
-Existing parts are kept byte for byte, so the command can run again at any time, also on a vault of version 0.2,
-which gets only the new parts; it records no access event (the chain starts at the genesis hash). Run
+Existing parts are kept byte for byte, so the command can run again at any time, also on a vault created before the
+registers existed, which gets only the new parts; it records no access event (the chain starts at the genesis hash). Run
 `neurogrid manifest` again afterwards: `consents.yaml`, the registers and the PIA files are part of the manifest,
 the access log and its lock file are not.
 

@@ -84,7 +84,7 @@ rules:
 
   - id: YYT2029-ACQ-006
     clause: "5.2.1"
-    title_zh: 电极布局细节：数量、位置、参考与接地或植入位点（文件）
+    title_zh: 电极布局细节：数量、放置或植入位置、参考与接地（文件）
     title_en: "Layout details: count, positions, reference and ground or implant sites (document)"
     phase: acquisition
     check: evidence.document
@@ -111,7 +111,7 @@ rules:
 
   - id: YYT2029-ACQ-009
     clause: "5.2.4"
-    title_zh: 记录的信号类型可知
+    title_zh: 信号类型已记录
     title_en: Signal type of the recordings recorded
     phase: acquisition
     check: yyt2029.signal_type
@@ -129,7 +129,7 @@ rules:
 
   - id: YYT2029-ACQ-011
     clause: "5.2.5"
-    title_zh: 侵入式：植入后、使用期间与取出前的背景脑电及其标注（文件）
+    title_zh: 侵入式：植入后、使用期间与移除前的背景脑电及其标注（文件）
     title_en: "Invasive: background EEG after implantation, during use and before removal, annotated (document)"
     phase: acquisition
     check: evidence.document
@@ -255,8 +255,8 @@ rules:
 
   - id: YYT2029-ACQ-025
     clause: "5.3.4"
-    title_zh: 多通道传输速率与器械预期用途相匹配（证明材料）
-    title_en: Multichannel transfer rate fits the intended use of the device (evidence)
+    title_zh: 多通道数据传输速率与器械功能相匹配（证明材料）
+    title_en: Multichannel data transfer rate fits the function of the device (evidence)
     phase: acquisition
     check: evidence.document
     severity: error
@@ -445,7 +445,7 @@ rules:
 
   - id: YYT2029-PROC-008
     clause: "6.6"
-    title_zh: 不同系统间时间对齐误差不超过规定值
+    title_zh: 不同系统间时间对齐误差不超过声称值
     title_en: Time alignment between systems within the stated values
     phase: processing
     check: yyt2029.alignment
@@ -517,7 +517,7 @@ rules:
 
   - id: YYT2029-ANN-004
     clause: "6.5.1"
-    title_zh: 标注的数据集中每个数据文件均含标签
+    title_zh: 已标注数据集中的每个数据文件均含标签
     title_en: Labels in every data file of an annotated dataset
     phase: annotation
     check: yyt2029.labels_present
@@ -535,7 +535,7 @@ rules:
 
   - id: YYT2029-ANN-006
     clause: "6.5.2"
-    title_zh: 无声明词表以外的标签
+    title_zh: 不含声明词表以外的标签
     title_en: No labels outside the declared vocabulary
     phase: annotation
     check: yyt2029.label_vocabulary
@@ -689,7 +689,7 @@ rules:
 
   - id: YYT2029-ACC-001
     clause: "7.8"
-    title_zh: 按角色设置访问权限（角色登记表）
+    title_zh: 按角色设置访问权限（角色登记册）
     title_en: Access permissions set per role (role register)
     phase: access
     check: yyt2029.roles

@@ -14,8 +14,8 @@ NeuroGrid evaluates datasets only, never people, and it is not a medical device.
 
 ## What version 0.1 contains {#v01}
 
-- Commands `scan`, `convert --to bids|gbt47127`, `check`, `report`, `manifest` and `verify` ([Commands](commands.md)).
-- The rule packs `core` (metrics M01–M14, [Metrics](metrics.md)), `bids` (BIDS validator 3.0.2) and `gxdsl008`
+- Commands `scan`, `convert --to bids`, `check`, `report`, `manifest` and `verify` ([Commands](commands.md)).
+- The rule packs `core` (metrics M01–M13, [Metrics](metrics.md)), `bids` (BIDS validator 3.0.2) and `gxdsl008`
   (start values that the product specification quotes from T/GXDSL 008-2025, second-hand)
   ([Built-in rules](reference/rules.md)).
 - Own rule packs in YAML that use the registered checks ([Rule packs](rulepacks.md)).
@@ -24,8 +24,17 @@ NeuroGrid evaluates datasets only, never people, and it is not a medical device.
 - Local operation without any network connection ([Privacy and offline operation](privacy.md)).
 
 Version 0.1 contains no content from YY/T 2029-2026; the rule pack yyt2029 of the later versions follows the clause inventory of the norm, with clause numbers and own short texts, never the wording of the norm.
-`diff`, the evidence dossier and the NeuroVault export package are available since version 1.0; NeuroVault is
-partly available ([Limitations](limitations.md#neurovault)).
+
+## What version 0.2 adds {#v02}
+
+- GB/T 47127-2026: `convert --to gbt47127` and the rule pack `gbt47127`
+  ([Built-in rules](reference/rules.md#pack-gbt47127)).
+- The rule pack `yyt2029` after the clause inventory of YY/T 2029-2026, with its interpretation questions
+  ([Rule packs](rulepacks.md#yyt2029)).
+- NeuroVault: consent records and M14, roles, access log, registers, retention periods and the export package
+  ([NeuroVault](vault.md)); NeuroVault is partly available ([Limitations](limitations.md#neurovault)).
+- `diff` and the evidence dossier ([Commands](commands.md)).
+- The GitHub Action and the GitLab CI template ([CI integration](ci.md)).
 
 ## Where to start {#start}
 
