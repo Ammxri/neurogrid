@@ -12,7 +12,7 @@ Stand P11: abgeschlossen (Ergebnisse 00f63a5, Phasencommit f103c85, CI auf f103c
 Stand P9: `dev` 5596a8d (Bereiche Register, Neueinwilligung, Paket und Vergleich; vor P7 und P8 vorgezogen nach D-13
 und D-19), CI grün (`ci` 41447040471, `offline` 41447040492, `ci-integration` 41447040527).
 Freigabemodus A. Git: `main` (Doku-Commit), Arbeitszweig `dev`, gepusht nach `https://github.com/Ammxri/neurogrid`
-(D-15; nur `dev`, D-09; zuletzt gepusht: der Doku-Commit von P8 nach eccd800). Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 wird
+(D-15; nur `dev`, D-09; zuletzt gepusht: der Doku-Commit nach fff6318). Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 wird
 später aus dem P5-Stand c4f240a plus den Korrekturen der Prüfungen auf einem Release-Zweig geschnitten, ein v0.2.0
 ebenso aus dem Endstand von P6 (0ffdd90), jeweils mit Freigabe.
 Stand P6: `dev` 0ffdd90, CI ganz grün (`ci` 41422859481, `offline` 41422859830); davor auf d50158b `ci` 41402168683
@@ -202,7 +202,8 @@ den Projektverantwortlichen.
 - **Test:** Die Probe liest den rohen Strom in beiden Modi und meldet den Modus. Der Test läuft als `[buffered]` und `[unbuffered]` und setzt `PYTHONUNBUFFERED` für die Probe selbst, unabhängig von der Shell, die pytest startet. Gegenprobe: mit einem leeren Kontext statt `on_null_device` scheitern beide Fälle (`inside` wahr). NACHBAU 1.6 Punkt 33.
 - **Beigetragen zu:** NG-N05 (Konsolenausgabe der Prozesse nach A-51; Status unverändert `erfüllt`) und TECH-05 (die lokalen Läufe zeigen jetzt dasselbe wie die CI).
 - **Lokal (Windows 11, Python 3.12):** `tests/unit/test_processes.py` 13 bestanden, 3 übersprungen, aus einer Shell ohne und einer mit `PYTHONUNBUFFERED=1`; ruff sauber.
-- **Nächster Schritt:** Push nach Freigabe, dann die CI; auf den Release-Zweig `release/v0.2.0` übernehmen (D-26), dessen Läufe die Variable ebenfalls trugen.
+- **Code und CI:** fff6318 (Test und dieser Eintrag), gepusht nach Freigabe. CI auf fff6318 ganz grün: `ci` 46272409942 mit allen sechs Testjobs (windows-latest Python 3.11 5146 bestanden / 22 übersprungen, Python 3.12 und 3.13 je 5147 / 21; ubuntu-24.04 Python 3.11 bis 3.13 je 5045 / 128; 0 Fehler, darunter auch `test_pdf_tests_pass_with_a_long_basetemp`, auf 811d91c rot), `offline` 46272409999, `ci-integration` 46272410021.
+- **Nächster Schritt:** auf den Release-Zweig `release/v0.2.0` übernehmen (D-26), dessen Läufe die Variable ebenfalls trugen; bis dahin dort lokal ohne `PYTHONUNBUFFERED` testen.
 
 ### 2026-11-29 – STOPP G2, zh-Prüfung der Texte von P7 und P8, Versionsangaben für v0.2.0 (NG-F13, NG-N06, RP-02, RP-08, V-02; D-26)
 
