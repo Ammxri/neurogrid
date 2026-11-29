@@ -6,8 +6,8 @@
 - ``yyt_events``: a copy of bids_ok whose events.tsv files hold instant labels (duration 0), segment labels
   (duration 2 s), a filled ``sample`` column and three time columns of a reference and a second system:
   ``ref_onset`` (instant labels 10 ms late, segment labels 100 ms late), ``ref_duration`` (2.2 s for the
-  segments) and ``second_onset`` (5 ms late). Expected values: ΔT 0.01 s; onset 0.1 s, end 0.3 s, deviation
-  rate |2.2 − 2| / 2.2 = 9.09 %; error series mean 0.005 s, variance 0.
+  segments) and ``second_onset`` (4 ms and 6 ms late in turn). Expected values: ΔT 0.01 s; onset 0.1 s, end
+  0.3 s, deviation rate |2.2 − 2| / 2.2 = 9.09 %; error series mean 0.005 s, variance 1e-6 s².
 - ``yyt_events_one``: the same, but sub-02 has no events table: its recording carries no labels.
 - ``yyt_unreadable``: a copy whose first EDF file holds no EDF header (not checkable).
 - ``yyt_vault_terminal``: a copy with a vault whose two check events were written with NEUROGRID_TERMINAL set
@@ -30,12 +30,12 @@ from neurogrid.kernel.rules import load_rulepack
 
 Setup = Callable[[Path, Path], tuple[Path, dict[str, object]]]
 EVENTS = "onset\tduration\ttrial_type\tsample\tref_onset\tref_duration\tsecond_onset\n" + "".join(
-    f"{onset:.3f}\t{duration}\t{code}\t{round(onset * 256)}\t{ref:.3f}\t{ref_duration}\t{onset + 0.005:.3f}\n"
-    for onset, duration, code, ref, ref_duration in (
-        (1.0, "0", "stim", 1.01, "n/a"),
-        (3.0, "0", "stim", 3.01, "n/a"),
-        (5.0, "2.0", "rest", 5.1, "2.2"),
-        (8.0, "2.0", "rest", 8.1, "2.2"),
+    f"{onset:.3f}\t{duration}\t{code}\t{round(onset * 256)}\t{ref:.3f}\t{ref_duration}\t{onset + lag:.3f}\n"
+    for onset, duration, code, ref, ref_duration, lag in (
+        (1.0, "0", "stim", 1.01, "n/a", 0.004),
+        (3.0, "0", "stim", 3.01, "n/a", 0.006),
+        (5.0, "2.0", "rest", 5.1, "2.2", 0.004),
+        (8.0, "2.0", "rest", 8.1, "2.2", 0.006),
     )
 )
 COLUMNS = (

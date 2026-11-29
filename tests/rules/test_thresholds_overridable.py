@@ -3,7 +3,9 @@
 Two levels:
 - every parameter of every built-in rule takes the toml value (origin "config");
 - every parameter of the registry changes the outcome on a fixture when overridden. A registry parameter
-  without an entry in EFFECT_CASES fails the meta-test, so new thresholds cannot go untested.
+  without an entry in EFFECT_CASES fails the meta-test, so new thresholds cannot go untested. A parameter
+  whose default means "not stated" (the test methods of yyt2029) states a value the fixture keeps in the
+  first run (STATED_BASES) and a stricter one in the second.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from pathlib import Path
 
 import pytest
 from register_setups import REGISTER_SETUPS  # type: ignore[import-not-found]
+from yyt2029_setups import COLUMNS, YYT2029_SETUPS  # type: ignore[import-not-found]
 
 from neurogrid import pipeline
 from neurogrid.checks.registry import REGISTRY
@@ -51,16 +54,50 @@ EFFECT_CASES: dict[tuple[str, str], tuple[str, ParamValue]] = {
     ("annotation.kappa", "min_kappa"): ("annotation_continuous_ok", 0.95),
     # P9 NV05-03: the entries end in 2029, about 1000 days after AS_OF; a reminder of 5000 days fails them
     ("retention.ending", "days"): ("edf_ok", 5000),
+    # P8 yyt2029, the stated values of the test methods of chapter 8 (A-120); edf_ok measures 0.94–1.31 µVpp
+    # and 0.15–0.29 µV²/Hz line noise and 1.98–2.13 µVrms noise floor over its 16 channels
+    ("yyt2029.line_noise", "max_uvpp"): ("edf_ok", 0.5),
+    ("yyt2029.line_noise", "max_uv2_per_hz"): ("edf_ok", 0.1),
+    ("yyt2029.noise_floor", "max_uvrms"): ("edf_ok", 1),
+    # yyt_events (tests/rules/yyt2029_setups.py): ΔT 0.01 s; onset 0.1 s, end 0.3 s, deviation rate 9.09 %;
+    # error series of the second system mean 0.005 s, variance 1e-6 s²
+    ("yyt2029.time_difference", "max_s"): ("bids_ok", 0.001),
+    ("yyt2029.segment_deviation", "max_onset_s"): ("bids_ok", 0.05),
+    ("yyt2029.segment_deviation", "max_offset_s"): ("bids_ok", 0.2),
+    ("yyt2029.segment_deviation", "max_rate_percent"): ("bids_ok", 5),
+    ("yyt2029.alignment", "max_abs_mean_s"): ("bids_ok", 0.001),
+    ("yyt2029.alignment", "max_variance_s2"): ("bids_ok", 1e-7),
 }
-# check -> a setup (tests/rules) that makes the fixture a dataset the check can judge: a copy with a vault
+# (check, parameter) -> the value of the first run for a parameter whose default means "not stated" (the
+# check is then not checkable, A-120): the first run states a value the fixture keeps, the second a stricter
+STATED_BASES: dict[tuple[str, str], ParamValue] = {
+    ("yyt2029.line_noise", "max_uvpp"): 2,
+    ("yyt2029.line_noise", "max_uv2_per_hz"): 1,
+    ("yyt2029.noise_floor", "max_uvrms"): 5,
+    ("yyt2029.time_difference", "max_s"): 0.05,
+    ("yyt2029.segment_deviation", "max_onset_s"): 0.2,
+    ("yyt2029.segment_deviation", "max_offset_s"): 0.5,
+    ("yyt2029.segment_deviation", "max_rate_percent"): 10,
+    ("yyt2029.alignment", "max_abs_mean_s"): 0.01,
+    ("yyt2029.alignment", "max_variance_s2"): 1e-5,
+}
+# check -> a setup (tests/rules) that makes the fixture a dataset the check can judge: a copy with a vault,
+# a copy with events tables that hold the times of a reference and of a second system
 EFFECT_SETUPS: dict[str, Callable[[Path, Path], tuple[Path, dict[str, object]]]] = {
     "retention.ending": REGISTER_SETUPS["reg_complete"],
+    "yyt2029.time_difference": YYT2029_SETUPS["yyt_events"],
+    "yyt2029.segment_deviation": YYT2029_SETUPS["yyt_events"],
+    "yyt2029.alignment": YYT2029_SETUPS["yyt_events"],
 }
+VAULT_SETUPS = {"retention.ending"}  # the setups whose copy has a vault
 # check -> toml lines both runs need so that the check can be evaluated at all
 BASE_CONFIG = {
     "impedance.max": '[metadata.defaults]\nelectrode_type = "wet"\n',
     "ai.class_balance": '[ai]\nlabels = "events:trial_type"\n',
     "annotation.kappa": '[annotation]\nmode = "continuous"\nepoch_s = 30\n',
+    "yyt2029.time_difference": COLUMNS,
+    "yyt2029.segment_deviation": COLUMNS,
+    "yyt2029.alignment": COLUMNS,
 }
 
 
@@ -111,6 +148,7 @@ def test_every_builtin_rule_with_a_threshold_is_covered() -> None:
 def test_every_registry_parameter_has_an_effect_case() -> None:
     declared = {(check_id, name) for check_id, spec in REGISTRY.items() for name in spec.params}
     assert declared == set(EFFECT_CASES)
+    assert set(STATED_BASES) <= set(EFFECT_CASES)
 
 
 def _meta_pack(tmp_path: Path, check_id: str) -> Path:
@@ -132,10 +170,14 @@ def test_parameter_override_changes_the_outcome(tmp_path: Path, check_id: str, p
     if check_id in EFFECT_SETUPS:
         target, _extra = EFFECT_SETUPS[check_id](target, tmp_path / "setup")  # checked at AS_OF as the others
     # a toml in the dataset's .neurogrid folder: its project root is the dataset, where the vault lies (A-66)
-    config_dir = target / ".neurogrid" if check_id in EFFECT_SETUPS else tmp_path
+    config_dir = target / ".neurogrid" if check_id in VAULT_SETUPS else tmp_path
     base = BASE_CONFIG.get(check_id, "")
+    stated = STATED_BASES.get((check_id, param))
     base_config = config_dir / "base.toml"
-    base_config.write_text(base, encoding="utf-8")
+    base_config.write_text(
+        base if stated is None else f'{base}[rules."META-ACQ-001".params]\n{param} = {_toml_value(stated)}\n',
+        encoding="utf-8",
+    )
     default = pipeline.run_check(
         target,
         pipeline.CheckOptions(config_path=base_config, **options),
