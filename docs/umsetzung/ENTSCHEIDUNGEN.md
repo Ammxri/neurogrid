@@ -381,8 +381,8 @@ Befund:
   den Normwortlaut läuft nur lokal, vor jedem Release).
 - **Nicht Teil dieser Entscheidung:** jeder Schritt von Merge und Veröffentlichung; die geschäftlichen Gates von
   BIZ-05 (G2 am 15.1.2027) bewertet der Projektverantwortliche selbst.
-- **Umsetzung (29.11.2026), je Schritt freigegeben:** Merge nach `main` (ef51772) und Tag `v0.2.0`; offen sind
-  Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release.
+- **Umsetzung, je Schritt freigegeben:** Merge nach `main` (ef51772) und Tag `v0.2.0` am 29.11.2026;
+  GitHub-Release, TestPyPI, PyPI, Gitee-Spiegel und Gitee-Release am 30.11.2026.
 
 ## Annahmen (Nicht-Blocker)
 

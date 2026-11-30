@@ -66,7 +66,7 @@ nachstellen (1.6 Punkt 20–22).
 | Repository `https://github.com/Ammxri/neurogrid` (D-15, 26.10.2026) | CI, Linux (D-07, D-09, D-15) | angelegt und öffentlich; `dev` wird gepusht, CI läuft (4.7.9, 4.7.12, 4.7.16, 4.7.19) [G]; Merge auf `main`, Tag und Release erst nach G1 |
 | die PRD selbst (PDF, privat) | nur für die Planung; liegt in `.local/prd/`, nie versioniert (A-01) | beim Projektverantwortlichen |
 | Normtexte GB/T 47127, YY/T 2029, ISO/IEC TS 27571 | P7, P8, P10 (D-02, A-55) | GB/T 47127 seit 09.11.2026 und YY/T 2029 seit 29.11.2026 lokal in `.local/normen/` (nie versioniert); ISO/IEC TS 27571 nicht vorhanden, der Kauf ist beschlossen (D-26, beim Projektverantwortlichen) |
-| Konten: Gitee, PyPI/TestPyPI (Trusted Publishing) | Spiegel, Veröffentlichung (D-07, D-15) | nicht bekannt; weder Projektdokumente noch Faktenbasis belegen ein angelegtes Konto [NV] |
+| Konten: Gitee, PyPI/TestPyPI (Trusted Publishing) | Spiegel, Veröffentlichung (D-07, D-15) | angelegt und benutzt: PyPI und TestPyPI mit Trusted Publishing seit v0.1.0 (15.11.2026, D-25), Gitee https://gitee.com/Ammxri/neurogrid seit dem 16.11.2026 (TECH-08); v0.2.0 am 30.11.2026 auf allen dreien |
 | Freigabe von Downloads außerhalb D-06 | CC-BY-4.0-Rechtstext, npm/jsr-Lizenzdateien des Validators (D-15); LGPL-3.0/GPL-3.0-Texte für isomorphic-git (D-16); URL-Liste der acht übrigen Lücken (D-17) | freigegeben und abgelegt (`LICENSES/`, `license-gate/third_party/`, `license-gate/licence_texts.toml`; D-15/D-16 in 4.7.7) [G] |
 | Entscheidung zu den übrigen fehlenden Lizenztexten | Pakete im dist von hed-validator, hash-wasm (Brumme, argon2), `@jspm/core`, libaec/libsz im Linux-h5py-Wheel, Bibliotheken von python-build-standalone, focus-visible und material-design-color der Doku | entschieden (D-17, 27.10.2026); `license-gate/known_missing.toml` ist leer |
 | Versand der Anfrage an die Validator-Entwickler (D-16) | Ersatz des LGPL-Abschnitts in isomorphic-git | Entwurf liegt privat in `.local/p5/upstream_issue_bids_validator.md`; am 16.11.2026 vom Projektverantwortlichen gesendet: https://github.com/bids-standard/bids-validator/issues/470 |
@@ -79,7 +79,7 @@ nachstellen (1.6 Punkt 20–22).
 | Kernbegriffe von P9 in der zh-Prüfung, vollständige P9-Texte vor v1.0 | D-19 wie D-17 Option C (Liste in FORTSCHRITT „Für STOPP G2 vorgemerkt“) | erledigt in der zh-Prüfung des Leads über alle Texte am 09.11.2026 (A-112) |
 | Bestätigung der Annahmen A-118..A-123 (darunter die Lesart zu 可 gegen den Wortlaut von RP-03), Basis von v0.2.0, Kauf von ISO/IEC TS 27571 | STOPP G2 (4.12) | entschieden (D-26, 29.11.2026) |
 | zh-Prüfung der neuen und geänderten Texte von P7 und P8 | vor dem Release von v0.2.0 (D-26, wie A-112) | erledigt am 29.11.2026 (811d91c, A-124) |
-| Merge und Veröffentlichung von v0.2.0, je Schritt | V-02 (D-26) | `main` ef51772 und Tag `v0.2.0` am 29.11.2026; offen: Entwurf des GitHub-Release, `testpypi`, `pypi`, Gitee-Spiegel und Gitee-Release |
+| Merge und Veröffentlichung von v0.2.0, je Schritt | V-02 (D-26) | erledigt: `main` ef51772 und Tag `v0.2.0` am 29.11.2026, veröffentlicht am 30.11.2026 (GitHub-Release, TestPyPI, PyPI, Gitee-Spiegel und Gitee-Release) |
 | Sichtprüfung einer Nachweismappe (`dossier.pdf`) | REP-08 (Muster D-18) | erledigt am 14.11.2026 an der Beispielmappe, ohne Befund (D-24) |
 | juristische Prüfung der PIA-Vorlage durch eine in der VR China zugelassene Rechtsberatung | NV-F05, vor der ersten echten Verwendung, kein Release-Gate (D-19) | offen |
 | ein echter Lauf der GitLab-Vorlage | V-03 (A-98) | offen, nie auf GitLab gelaufen |
@@ -410,9 +410,9 @@ Logs und Messungen (`.local/perf/`), Review-Material. Nach einem Klon fehlt sie 
 
 ### 2.2 Zweige und Ablauf in git
 
-- `main`: vom 15.11.2026 bis 29.11.2026 1ee4299 (Fast-Forward von `75e05a6`, Tag `v0.1.0`, D-25; gespiegelt auf https://gitee.com/Ammxri/neurogrid seit dem 16.11.2026); Releases kommen von `main` (Release-Gate). Seit dem 29.11.2026 steht `main` auf ef51772 (Fast-Forward von 1ee4299, Tag `v0.2.0`, D-26). Nach D-19 wird
+- `main`: vom 15.11.2026 bis 29.11.2026 1ee4299 (Fast-Forward von `75e05a6`, Tag `v0.1.0`, D-25; gespiegelt auf https://gitee.com/Ammxri/neurogrid seit dem 16.11.2026); Releases kommen von `main` (Release-Gate). Seit dem 29.11.2026 steht `main` auf ef51772 (Fast-Forward von 1ee4299, Tag `v0.2.0`, D-26; auf Gitee seit dem 30.11.2026). Nach D-19 wird
   v0.1.0 aus dem P5-Stand `c4f240a` plus den Korrekturen der Prüfungen auf einem Release-Zweig geschnitten, nicht aus
-  `dev`; v0.2.0 nach D-26 aus dem Endstand von P8 (fff6318) auf `release/v0.2.0`: 07ac092 (Version, Adressen), ef51772 (Merge von `main` mit `-s ours`); der Zweig liegt nur lokal in einem eigenen Worktree. Den Zweig `release/v0.1.0` gibt es seit dem 15.11.2026 (D-25), vorerst lokal: b54a077 (Korrekturen der
+  `dev`; v0.2.0 nach D-26 aus dem Endstand von P8 (fff6318) auf `release/v0.2.0`: 07ac092 (Version, Adressen), ef51772 (Merge von `main` mit `-s ours`); Zweig und Worktree sind nach dem Release am 30.11.2026 entfernt, sein Stand ist `main` mit dem Tag `v0.2.0`. Den Zweig `release/v0.1.0` gibt es seit dem 15.11.2026 (D-25), vorerst lokal: b54a077 (Korrekturen der
   zh-Prüfung für die Texte von 0.1), 1ee4299 (Adresse, PyPI-Adresse, Version 0.1.0). Der Zweig liegt nur lokal; sein Stand ist `main` mit dem Tag
   `v0.1.0`.
 - `dev`: Arbeitszweig (D-07, D-09). Remote `origin` = `https://github.com/Ammxri/neurogrid.git` [G]; seit dem
@@ -3212,6 +3212,16 @@ Fallen:
    `v0.2.0`, `tools/release_check.py --tag v0.2.0`, Push des Tags (startet `release.yml`); dann wie bei v0.1.0
    (D-25) Entwurf veröffentlichen, `publish-pypi` mit `testpypi`, Prüfung der Installation, `pypi`,
    `mirror-gitee` mit dem Tag und das Gitee-Release.
+7. Fallen bei der Veröffentlichung (30.11.2026):
+   - Der Upload von `publish-pypi` wartet auf die Freigabe der Umgebung im Lauf („Review deployments“);
+     „Run workflow“ startet nur den Lauf.
+   - `mirror-gitee` startet mit der Veröffentlichung des GitHub-Release von selbst (`release: published`); ein
+     Start von Hand ist dann nicht mehr nötig.
+   - Das Artefakt `gitee-release` in einen leeren Ordner entpacken: beim ersten Gitee-Release von v0.2.0 hingen
+     die Dateien von v0.1.0 an. Danach die Anhänge über die Gitee-API mit den Prüfsummen des GitHub-Release
+     vergleichen.
+   - Die GitHub-API erlaubt ohne Anmeldung 60 Abfragen je Stunde; Abfrage-Schleifen alle paar Minuten, und die
+     signierten `SHA256SUMS` über die Download-Adresse des Release laden statt über die API.
 
 ---
 
