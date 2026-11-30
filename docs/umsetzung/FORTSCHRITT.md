@@ -195,6 +195,14 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-11-30 – Matrix nachgezogen: NG-F16 und TECH-01 erfüllt, Modul `io/bdf.py` (NG-F16, TECH-01, NG-F01)
+
+- **NG-F16** von `teilweise` auf `erfüllt`: Die Zeile wartete auf die Details von NV-F03 aus dem Normtext; P8 hat sie geliefert (A-121), NV-F01 bis NV-F07 sind alle `erfüllt`.
+- **TECH-01** von `in Arbeit` auf `erfüllt`. Beim Abgleich mit §13 fehlte nur `io/bdf.py`: `BdfAdapter` stand in `io/edf.py`, ohne Entscheidung dazu. 295226c legt ihn in `io/bdf.py` ab, wie §13 und KONZEPT 2 es vorsehen; der gemeinsame Kopfparser bleibt in `io/edf.py`, das Verhalten ist unverändert.
+- **Lokal (Windows 11, Python 3.12, ohne `PYTHONUNBUFFERED`):** alle Testdateien, die BDF oder REUSE berühren (19 Dateien, darunter `tests/unit/test_formats.py`, `tests/rules/test_builtin_rules.py`, `tests/integration/test_convert.py`, `tests/acceptance/test_g1_checks.py` und `tests/docs/test_licensing.py`): 1801 bestanden, 6 übersprungen, 0 Fehler; ruff sauber.
+- **CI auf 295226c:** ganz grün: `ci` 46382184072 mit allen sechs Testjobs (Windows und Ubuntu, Python 3.11 bis 3.13), Lizenz-Gate und beiden Kommandozeilen, `offline` 46382184209, `ci-integration` 46382184077.
+- **CI der Doku-Commits:** c1629e4 ganz grün (`ci` 46330119036, `offline` 46330119070, `ci-integration` 46330119022); 3ba1109 `offline` 46373292279 und `ci-integration` 46373292189 grün, `ci` 46373292364 durch den Push von 295226c abgebrochen (dessen `ci` enthält diese Doku).
+
 ### 2026-11-30 – Release v0.2.0 veröffentlicht (V-02; D-26)
 
 - **Erfüllt:** V-02 ist ausgeliefert; der Inhalt war seit P8 `erfüllt`.
