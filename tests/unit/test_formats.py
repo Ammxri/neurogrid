@@ -17,9 +17,10 @@ import pytest
 import gen_fixtures
 from neurogrid.io import ADAPTERS, brainvision, eeglab
 from neurogrid.io.base import HeaderInspection, HeaderUnreadable, mne_read_check
+from neurogrid.io.bdf import BdfAdapter
 from neurogrid.io.brainvision import BrainVisionAdapter, _decode, _segment_date, parse_vhdr
 from neurogrid.io.channels import classify, standard_name
-from neurogrid.io.edf import SIGNAL_FIELDS, BdfAdapter, EdfAdapter, parse_header
+from neurogrid.io.edf import SIGNAL_FIELDS, EdfAdapter, parse_header
 from neurogrid.io.eeglab import EeglabAdapter, _chanlocs, _EpochsAsRaw, _load, _text
 from neurogrid.io.fif import FifAdapter, _position
 from neurogrid.io.identifying import dates_or_times, looks_identifying, placeholder, real_dates

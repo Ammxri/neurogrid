@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from neurogrid.io.base import FormatAdapter
+from neurogrid.io.bdf import BdfAdapter
 from neurogrid.io.brainvision import BrainVisionAdapter
-from neurogrid.io.edf import BdfAdapter, EdfAdapter
+from neurogrid.io.edf import EdfAdapter
 from neurogrid.io.eeglab import EeglabAdapter
 from neurogrid.io.fif import FifAdapter
 

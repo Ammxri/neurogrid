@@ -1,4 +1,4 @@
-"""EDF/EDF+ and BDF/BDF+ adapters (NG-F01, M01, A-24).
+"""EDF/EDF+ adapter and the header parser shared with BDF/BDF+ (NG-F01, M01, A-24; BDF: neurogrid.io.bdf).
 
 The header is parsed by NeuroGrid itself (layout per EDF/EDF+ specification; BDF differs only in the version
 field and 24-bit samples). EDF headers are cross-checked with edfio as the PRD requires for M01; edfio does
@@ -343,20 +343,6 @@ class EdfAdapter:
         import mne  # heavy import, only when data is actually read
 
         return mne_read_check(mne.io.read_raw_edf, path)
-
-
-class BdfAdapter(EdfAdapter):
-    format: str = "BDF"
-    extensions: tuple[str, ...] = (".bdf",)
-    variant: str = "BDF"
-
-    def _cross_check(self, path: Path) -> tuple[str, ...]:
-        return ()  # edfio reads EDF only; the own parser is the BDF check (A-24)
-
-    def read_check(self, path: Path) -> str | None:
-        import mne
-
-        return mne_read_check(mne.io.read_raw_bdf, path)
 
 
 def _edfio_issues(path: Path) -> tuple[str, ...]:
