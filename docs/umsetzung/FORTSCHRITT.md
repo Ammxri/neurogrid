@@ -195,6 +195,11 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-21 – README: Stand der Veröffentlichung nachgezogen (V-02, TECH-08; D-26)
+
+- **README.md:** Die Statuszeile nannte noch v0.1.0 auf PyPI; jetzt v0.2.0 auf PyPI (`neurogrid`), GitHub und Gitee. Die Projektbeschreibung von 0.2.0 auf PyPI enthält die alte Zeile weiter; sie ändert sich erst mit der nächsten Veröffentlichung.
+- **CI des Doku-Commits d25e445:** ganz grün (`ci` 46392798605, `offline` 46392798678, `ci-integration` 46392798434).
+
 ### 2026-11-30 – Matrix nachgezogen: NG-F16 und TECH-01 erfüllt, Modul `io/bdf.py` (NG-F16, TECH-01, NG-F01)
 
 - **NG-F16** von `teilweise` auf `erfüllt`: Die Zeile wartete auf die Details von NV-F03 aus dem Normtext; P8 hat sie geliefert (A-121), NV-F01 bis NV-F07 sind alle `erfüllt`.
