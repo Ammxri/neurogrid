@@ -36,6 +36,7 @@ NAMES = (
     "mirror-gitee",
     "ci-integration",
     "research",
+    "perf",
 )
 PINS = {
     "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",  # v7.0.1
@@ -862,6 +863,63 @@ def test_ci_integration_runs_the_action_on_github_runners() -> None:
     assert "allow-hosted-runner" not in actions[-1][1]["with"]
     text = _text("ci-integration")
     assert "upload-artifact" not in text and "pull_request" not in text
+
+
+def test_perf_workflow_measures_ng_n02_on_runners_with_4_vcpu_and_16_gb() -> None:
+    """NG-N02 (D-12, D-14, A-50): perf.yml runs by hand only. On the GitHub-hosted runners ubuntu-24.04 and
+    windows-latest (4 vCPU/16 GB for a public repository) it runs tools/benchmark.py --runner with the default
+    channel counts 64, 128 and 256 and --jobs 4; the tool generates the EDF files on the runner (no dataset
+    download), checks the machine and the limit of 300 s, and only the measurement is uploaded, also after a
+    failure."""
+    import benchmark
+
+    perf = _load("perf")
+    assert set(perf["on"]) == {"workflow_dispatch"}
+    (job,) = perf["jobs"].values()
+    assert job["strategy"]["matrix"]["os"] == ["ubuntu-24.04", "windows-latest"]
+    run = _runs(job)
+    assert "uv sync --locked --no-build" in run
+    (call,) = [line for line in run.splitlines() if "tools/benchmark.py" in line]
+    assert call.startswith("uv run --no-sync python tools/benchmark.py --runner --out perf-summary/"), call
+    assert not {"--channels", "--jobs", "--size-gb"} & set(call.split())  # the defaults of A-50
+    defaults = vars(_parser_of(TOOLS / "benchmark.py").parse_args(["--runner"]))
+    assert defaults["channels"] == [64, 128, 256] and defaults["jobs"] == 4 and defaults["size_gb"] == 1.0
+    assert benchmark.JOBS == 4
+    (upload,) = [s for s in _steps(job) if "upload-artifact" in str(s.get("uses"))]
+    assert upload["if"] == "always()" and upload["with"]["path"] == "perf-summary/"
+    assert "pull_request" not in _text("perf") and "push" not in perf["on"]
+
+
+def test_benchmark_runner_mode_counts_only_a_complete_run_on_the_runner_class() -> None:
+    """NG-N02 (D-12, D-14): on the runner every channel count has the PRD bound of 300 s; here the bound is
+    150 s up to 128 channels. A run counts only with exit 0 or 1, every sample metric computed, a peak below
+    16 GB and a wall time below the limit; the runner must have 4 logical cores and 12-16 GiB of memory."""
+    import benchmark
+
+    assert [benchmark.limit_s(c) for c in (64, 128, 256)] == [150.0, 150.0, 300.0]
+    assert [benchmark.limit_s(c, runner=True) for c in (64, 128, 256)] == [300.0, 300.0, 300.0]
+    good = {
+        "exit_code": 1,
+        "sample_states": dict.fromkeys(benchmark.SAMPLE_KEYS, "measured"),
+        "peak_rss_mb": 3_700,
+        "wall_s": 299.9,
+        "limit_s": 300.0,
+    }
+    assert benchmark.row_passes(good)
+    for change in (
+        {"exit_code": 2},
+        {"sample_states": {**good["sample_states"], "M09b": "not_computed"}},
+        {"peak_rss_mb": 16_000},
+        {"wall_s": 300.0},
+    ):
+        assert not benchmark.row_passes({**good, **change}), change
+    runner = {"logical_cores": 4, "ram_bytes": 16 * 2**30 - 400 * 2**20}
+    assert benchmark.runner_problems(runner) == []
+    assert len(benchmark.runner_problems({**runner, "logical_cores": 2})) == 1
+    assert len(benchmark.runner_problems({**runner, "ram_bytes": 32 * 2**30})) == 1
+    assert len(benchmark.runner_problems({**runner, "ram_bytes": 7 * 2**30})) == 1
+    found = benchmark.machine()
+    assert set(found) == {"platform", "physical_cores", "logical_cores", "ram_gb", "ram_bytes"}
 
 
 # A step that runs pytest (not the name of its report file).
