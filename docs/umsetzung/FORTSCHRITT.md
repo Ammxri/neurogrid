@@ -195,6 +195,15 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-21 – NG-N02 auf Runnern mit 4 vCPU und 16 GB gemessen (NG-N02, TECH-05; D-12, D-14)
+
+- **NG-N02** von `teilweise` auf `erfüllt` (D-12, D-14, A-50): Offen war nur die Messung auf einem Runner mit 4 vCPU und 16 GB. Die Standard-Runner von GitHub haben in einem öffentlichen Repository genau diese Ausstattung und kosten nichts.
+- **Gebaut (25abfb9, NG-N02, TECH-05):** `tools/benchmark.py --runner` setzt die Grenze für 64, 128 und 256 Kanäle auf 300 s, prüft die Maschine (4 logische Kerne, 12–16 GiB) und gibt jede Messung als Annotation aus. Ein Lauf zählt jetzt nur, wenn alle Stichprobenmetriken berechnet sind und die Spitze unter 16 GB bleibt, wie `tests/perf/test_ng_n02.py` es schon verlangte. Neuer Workflow `perf.yml`: nur von Hand, auf ubuntu-24.04 und windows-latest; die EDF-Dateien entstehen auf dem Runner (fester Seed), hochgeladen wird nur die Messung. `tests/packaging/test_workflows.py` sichert Workflow und Runner-Modus.
+- **Lokal (Windows 11, Python 3.12):** die Testdateien zu Workflows, Doku-Abgleich, Lizenzen und `tests/perf` ohne Marker `perf` (8 Dateien): 245 bestanden, 5 übersprungen; ruff, ruff format und mypy sauber. Probelauf `--runner --channels 64`: Die Maschinenprüfung lehnt diesen Rechner ab (16 logische Kerne, 33,6 GB), Exit 1; die Messung selbst 65,2 s / 1,8 GB, alle Stichproben berechnet.
+- **Messung (NG-N02; `perf` 50728351181, `--jobs 4`, Python 3.12):** ubuntu-24.04 (4 vCPU, 16,8 GB): 64 Kanäle 21,9 s / 1,9 GB, 128 Kanäle 40,8 s / 2,8 GB, 256 Kanäle 87,6 s / 4,1 GB; windows-latest (Windows Server 2025, 4 vCPU, 17,2 GB): 41,1 s / 1,8 GB, 66,9 s / 2,5 GB, 143,2 s / 3,5 GB. Alle unter 300 s, Maschinenprüfung bestanden; die Dateien sind dieselben wie lokal (999 962 320, 999 914 780 und 999 849 900 Byte).
+- **Beobachtung (NG-N03):** M09a bei 128 Kanälen ist unter Linux 0,0366667, unter Windows 0,04, auf derselben Datei; die übrigen Stichprobenwerte sind gleich. NG-N03 verlangt Gleichheit auf derselben Plattform, der Plattformvergleich in `ci.yml` wird nur berichtet; die Nutzerdoku verspricht keine Gleichheit über Plattformen.
+- **CI (TECH-05, TECH-12):** 6561e44: `ci` 50705503214 rot an `test_commit_message_cleanup` in allen sechs Testjobs und am Job der Anforderungs-IDs, weil der Eintrag vom 21.12.2026 seine IDs nur in der Überschrift hatte; `offline` 50705503219 und `ci-integration` 50705503187 grün. Behoben in d118e4c: ganz grün (`ci` 50714470633, `offline` 50714470667, `ci-integration` 50714470726). 25abfb9: ganz grün (`ci` 50728308312, `offline` 50728308384, `ci-integration` 50728308304).
+
 ### 2026-12-21 – README: Stand der Veröffentlichung nachgezogen (V-02, TECH-08; D-26)
 
 - **README.md (V-02, TECH-08):** Die Statuszeile nannte noch v0.1.0 auf PyPI; jetzt v0.2.0 auf PyPI (`neurogrid`), GitHub und Gitee. Die Projektbeschreibung von 0.2.0 auf PyPI enthält die alte Zeile weiter; sie ändert sich erst mit der nächsten Veröffentlichung.

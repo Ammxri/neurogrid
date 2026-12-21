@@ -49,6 +49,7 @@ neurogrid/
   mkdocs.yml (+)  .gitattributes (+, eol=lf; Fixtures binär)
   .github/workflows/      ci.yml, offline.yml (+), corpus.yml (+), docs.yml (+), release.yml (+), publish-pypi.yml (+), mirror-gitee.yml (+)
                           ci-integration.yml (+, P9: die Action auf GitHub-Runnern, A-98)
+                          perf.yml (+, NG-N02 auf Runnern mit 4 vCPU/16 GB, D-12)
   license-gate/ (+)       allowlist.txt exceptions.txt components.toml known_missing.toml licence_texts.toml network_baseline.json
                           third_party/ (geprüfte Teile des Validator-Bündels und der Doku-Website; A-86)
   packaging/ (+)          install.ps1 install.cmd install.sh README.bundle.txt release-notes.md gitee-release.md bundle_lock.json
@@ -175,7 +176,7 @@ Ablauf- und Hilfsmodule seit P1–P4 (u. a. `pipeline.py`, `metadata.py`, `valid
 - **Ausweis:** Parameter, Startzeiten und Seed stehen in results.json und im Bericht.
 - **Umschalten:** `[sampling] mode = "full"`. Die MNE-Standardwerte für die ICA sind ausgeschlossen (gemessen 115 s allein für die ICA).
 
-**Gemessen (8.2).** 1-GB-EDF mit 64 Kanälen: 89 s mit 4 Kernen, höchstens 850 MB. Die Abnahme folgt A-50: < 150 s hier mit 4 Kernen; < 300 s auf einem Runner mit 4 vCPU/16 GB (sobald CI verfügbar); gemessen mit 64/128/256 Kanälen.
+**Gemessen (8.2).** 1-GB-EDF mit 64 Kanälen: 89 s mit 4 Kernen, höchstens 850 MB. Die Abnahme folgt A-50: < 150 s hier mit 4 Kernen; < 300 s auf einem Runner mit 4 vCPU/16 GB (`perf.yml`, gemessen am 21.12.2026: höchstens 87,6 s unter Linux, 143,2 s unter Windows); gemessen mit 64/128/256 Kanälen.
 
 **Sonderfälle:**
 - **EEGLAB** mit eingebetteten Daten: im Bericht als „nicht blockweise lesbar“ ausgewiesen.
@@ -258,6 +259,7 @@ eigenem Runner ist am 13.11.2026 grün gelaufen (`ci-integration` 43405451313, W
 | `publish-pypi.yml` | von Hand | Trusted Publishing, TestPyPI dann PyPI |
 | `mirror-gitee.yml` | von Hand, veröffentlichtes Release | Spiegel per SSH, Gitee-Release vorbereiten |
 | `ci-integration.yml` (P9) | Push auf `dev`/`main`, von Hand (Eingabe `self_hosted`) | die Action dieses Repositorys mit synthetischen Daten auf GitHub-gehosteten Runnern ubuntu-24.04 und windows-latest: Ablehnung ohne `allow-hosted-runner`; check, report und diff mit dem Schalter; Job auf eigenem Runner `[self-hosted, neurogrid]` nur von Hand (A-98, D-19). Läufe auf 851031c (41442891483) und 5596a8d (41447040527): abgelehnt und mit dem Schalter gelaufen, eigener Runner übersprungen |
+| `perf.yml` | von Hand | NG-N02 (D-12, D-14): `tools/benchmark.py --runner` auf ubuntu-24.04 und windows-latest (4 vCPU/16 GB), 1-GB-EDF mit 64, 128 und 256 Kanälen auf dem Runner erzeugt, Grenze 300 s; nur die Messung wird hochgeladen. Lauf 50728351181 (21.12.2026) grün |
 
 ---
 

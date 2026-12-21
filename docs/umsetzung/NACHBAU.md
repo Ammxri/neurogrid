@@ -453,7 +453,7 @@ Logs und Messungen (`.local/perf/`), Review-Material. Nach einem Klon fehlt sie 
 | `docs/umsetzung/` | Matrix, Konzept, Entscheidungen, Fortschritt, diese Anleitung (Deutsch, nicht Teil der Website) |
 | `license-gate/` | `allowlist.txt`, `exceptions.txt`, `components.toml`, `known_missing.toml`, `network_baseline.json`, `licence_texts.toml` (Herkunft geladener Texte), `third_party/` (Lizenztexte gebündelter Teile mit `manifest.toml`): `bids-validator-3.0.2/` (gebündelte npm/jsr-Pakete, D-15/D-16/D-17), `h5py-3.16.0/` (libaec/libsz, D-17), `mkdocs-material-9.7.7/` (Prüfung der Doku-Seite, R19; Texte von focus-visible und material-design-color D-17), `python-build-standalone-3.12.15+20261009/` (D-17) |
 | `packaging/` | Installer (`install.cmd`, `install.ps1`, `install.sh`), `README.bundle.txt`, `release-notes.md`, `gitee-release.md` (R15), `bundle_lock.json`, `ci/*` (Reinraum, strace) |
-| `.github/workflows/` | `ci.yml`, `offline.yml`, `corpus.yml`, `docs.yml`, `release.yml`, `publish-pypi.yml`, `mirror-gitee.yml`, seit P9 `ci-integration.yml` (4.9.6) |
+| `.github/workflows/` | `ci.yml`, `offline.yml`, `corpus.yml`, `docs.yml`, `release.yml`, `publish-pypi.yml`, `mirror-gitee.yml`, seit P9 `ci-integration.yml` (4.9.6), seit 21.12.2026 `perf.yml` (4.13) |
 | `action.yml`, `ci-templates/gitlab-ci.yml` | seit P9: GitHub Action (zusammengesetzt) und GitLab-Vorlage der CI-Integration beim Kunden (A-98, 4.9.6) |
 | `src/neurogrid/` | Paket (2.4) |
 | `tests/` | Tests und Fixtures |
@@ -3223,6 +3223,35 @@ Fallen:
    - Die GitHub-API erlaubt ohne Anmeldung 60 Abfragen je Stunde; Abfrage-Schleifen alle paar Minuten, und die
      signierten `SHA256SUMS` über die Download-Adresse des Release laden statt über die API.
 
+### 4.13 NG-N02 auf Runnern mit 4 vCPU und 16 GB (Commit `25abfb9`, 2026-12-21)
+
+D-12 und D-14 verlangen neben der Messung hier (4.4, 4.5) eine Messung auf einem Runner mit 4 vCPU und 16 GB,
+Grenze 300 s für jede Kanalzahl. Die Standard-Runner von GitHub haben in einem öffentlichen Repository diese
+Ausstattung (ubuntu-24.04: 2 physische, 4 logische Kerne, 16,8 GB; windows-latest: Windows Server 2025, ebenso,
+17,2 GB laut psutil).
+
+**Gebaut:**
+- `tools/benchmark.py --runner`: Grenze 300 s auch bis 128 Kanäle (`limit_s(channels, runner=True)`),
+  Maschinenprüfung `runner_problems` (genau 4 logische Kerne, Speicher über 12 GiB und höchstens 16 GiB), jede
+  Messung als `::notice`, jeder Fehler als `::error`. Für beide Modi zählt ein Lauf nur mit Exit 0 oder 1, allen
+  Stichprobenmetriken `measured` und Spitze unter 16 000 MB (`row_passes`).
+- `.github/workflows/perf.yml`: nur `workflow_dispatch`; Matrix ubuntu-24.04 und windows-latest, `uv sync --locked
+  --no-build --python 3.12`, dann `tools/benchmark.py --runner --out perf-summary/benchmark-<os>.json`; das Artefakt
+  `ng-n02-<os>` (30 Tage) enthält nur die Messung.
+- Tests: `tests/packaging/test_workflows.py::test_perf_workflow_measures_ng_n02_on_runners_with_4_vcpu_and_16_gb`
+  und `::test_benchmark_runner_mode_counts_only_a_complete_run_on_the_runner_class`.
+
+**Start und Ergebnis:**
+```powershell
+gh workflow run perf.yml --repo Ammxri/neurogrid --ref dev   # Dispatch: GitHub kennt ihn erst nach einem Push der Datei
+gh run download 50728351181 --repo Ammxri/neurogrid -D .local/perf/runner   # benchmark-<os>.json je Runner
+```
+Ergebnis [D] (`perf` 50728351181, 21.12.2026, `--jobs 4`): ubuntu-24.04 (4 vCPU, 16,8 GB): 64 Kanäle 21,9 s / 1,9 GB, 128 Kanäle 40,8 s / 2,8 GB, 256 Kanäle 87,6 s / 4,1 GB; windows-latest (Windows Server 2025, 4 vCPU, 17,2 GB): 41,1 s / 1,8 GB, 66,9 s / 2,5 GB, 143,2 s / 3,5 GB. Alle unter 300 s, Maschinenprüfung bestanden;
+die erzeugten Dateien haben dieselbe Größe wie hier (fester Seed). M09a bei 128 Kanälen: Linux 0,0366667,
+Windows 0,04 (NG-N03 verlangt Gleichheit je Plattform). Laufzeit des Workflows rund 3,5 min (Linux) und 6 min
+(Windows). Lokal lehnt die Maschinenprüfung diesen Rechner ab (16 logische Kerne, 33,6 GB), die Messung mit 64
+Kanälen dauerte 65,2 s.
+
 ---
 
 ## 5 Prüfwerkzeuge (`tools/`)
@@ -3242,7 +3271,7 @@ Alle Werkzeuge laufen im `<Projektordner>` mit `& $PY tools\<name>.py` (PowerShe
 | `corpus.py` | Korpus laden und offline prüfen (nur Standardbibliothek) | `verify\|fetch\|lock [--root .local/corpus] [--lock F] [--spec F] [--dataset X]… [--workers 4] [--prefer-mirror]` | 0 / 1 / 2 |
 | `calibrate.py` | Schwellen M06/M07/M09 (95. Perzentil) | `[--root .local/corpus] [--jobs 4]`, `--check` | 0 / 1 |
 | `gen_large_edf.py` | 1-GB-EDF+C für NG-N02 (fester Seed) | `OUT.edf [--channels 64] [--size-gb 1.0]` | 0 |
-| `benchmark.py` | Wandzeit und Spitzen-RSS von `neurogrid check` | `[--channels 64 128 256] [--jobs 4] [--size-gb 1.0] [--out .local/perf/benchmark.json]` | 0 / 1 |
+| `benchmark.py` | Wandzeit und Spitzen-RSS von `neurogrid check` | `[--channels 64 128 256] [--jobs 4] [--size-gb 1.0] [--runner] [--out .local/perf/benchmark.json]` | 0 / 1 |
 | `build_fonts.py` | statische Noto-Sans-SC-Schnitte | `[--source DIR]`, `--check` | 0 / 1 / 2 |
 | `install_pdf_browser.py` | Headless Shell 1243 in NeuroGrids Ordner (nur Standardbibliothek, Meldungen zh+en) | `[--dir D] [--from-zip ZIP --sha256 HEX] [--download-only --platform win64\|linux64 --out DIR] [--force] [--check] [--print-info]` | 0 / 1 / 2 |
 | `linux_pdf_packages.py` | apt-Liste der Shell aus Playwright 1.63.0 | `[DISTRIBUTION]`, `--list`, `--check`, `--write` | 0 / 1 / 2 |
@@ -3399,8 +3428,8 @@ Cache entfernt).
   gedruckt (belegt sind die Zeichenketten des Wheels und der grüne Testjob, 4.7.18).
 - Nie gelaufen: `docs.yml`, `corpus.yml`, `release.yml`, `publish-pypi.yml`, `mirror-gitee.yml` (nur `main`, Tag
   oder Dispatch) [NV].
-- PowerShell 7 lokal nicht installiert (nur CI); Windows 10 nicht verifiziert; NG-N02 auf einem Runner mit
-  4 vCPU/16 GB nicht gemessen.
+- PowerShell 7 lokal nicht installiert (nur CI); Windows 10 nicht verifiziert. NG-N02 auf Runnern mit
+  4 vCPU/16 GB ist seit dem 21.12.2026 gemessen (4.13).
 
 **Nicht protokolliert / nicht erhalten:**
 - genaue Befehle für uv-Installation, `uv python install`, Anlage von venv3.11/3.13 (hier [R]), lokale pytest-Aufrufe,
