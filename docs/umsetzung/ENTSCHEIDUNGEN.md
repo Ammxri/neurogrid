@@ -382,6 +382,24 @@ Befund:
 - **Nicht Teil dieser Entscheidung:** jeder Schritt von Merge und Veröffentlichung; die geschäftlichen Gates von
   BIZ-05 (G2 am 15.1.2027) bewertet der Projektverantwortliche selbst.
 
+## Entscheidungen vom 29.12.2026
+
+D-27 und D-28 betreffen nur `dev` und stehen dort.
+
+**D-29 Korrektur-Release v0.2.1 (29.12.2026).** Der Projektverantwortliche hat die Vorbereitung freigegeben: v0.2.1
+ist v0.2.0 mit der Korrektur der Skalierung von BrainVision-Werten (NG-F01, NG-F02).
+- **Fehler in v0.1.0 und v0.2.0:** MNE liest eine Einheit, die es nicht kennt, als V, bei BrainVision auch „μV“ mit
+  griechischem My und „uv“. Die Amplituden waren in `check` um den Faktor 10^6 zu groß, ebenso in Dateien, die
+  `convert` neu schreiben musste.
+- **Enthalten:** die Einheit des Kopfs gilt (`io/units.py`, `io.brainvision.microvolts_per_volt`); `convert` listet
+  eine Aufnahme mit unbekannter Einheit als nicht umgewandelt, wenn ihre Daten neu geschrieben werden müssten.
+- **Nicht enthalten:** die Unterstützung der Neuracle-Dateien (D-27) und die Regel CORE-M04-06 (D-28); beide bleiben
+  auf `dev`. `check` liest unbekannte Einheiten in v0.2.1 weiter ohne Hinweis als µV; das steht in den
+  Versionshinweisen und in der Doku (Seite „Limitations“).
+- **Weg:** Release-Zweig `release/v0.2.1` aus dem Tag `v0.2.0` (ef51772). Merge nach `main`, Tag, die Freigaben der
+  Umgebungen `testpypi` und `pypi`, Gitee-Spiegel und Gitee-Release brauchen je Schritt eine eigene Freigabe (D-18,
+  D-25).
+
 ## Annahmen (Nicht-Blocker)
 
 **A-00 Nicht ausgefüllte Eingaben des Auftrags.** Ausgangslage: neues Projekt unter `Projekte/neurogrid`.

@@ -7,6 +7,19 @@ Pre-check with NeuroGrid. Not a conformity assessment within the meaning of NMPA
 > Draft written by the release workflow. The project owner reviews and edits it before publishing it.
 > 本说明由发布流程生成草稿，由项目负责人审阅并修改后发布。
 
+## Fixed in this version / 本版本修复的问题
+
+- BrainVision recordings whose header writes the unit as `μV` with a Greek mu (U+03BC), as `uv`, or with a unit
+  NeuroGrid does not know: `check` took the values as V instead of µV, so the amplitudes were too large by a factor
+  of 1,000,000, and so did `convert` in data it had to write anew instead of copying (for example when header and
+  data file have different names). Versions 0.1.0 and 0.2.0 are affected. Results of `check` and converted files of such recordings should be created again.
+  The usual spellings `µV` (U+00B5), `uV`, `mV` and `V` were read correctly.
+  / BrainVision 记录的文件头若将单位写作带希腊字母 μ（U+03BC）的 `μV`、写作 `uv`，或使用 NeuroGrid 无法识别的单位：`check`
+  将数值按 V 而不是 µV 读取，幅值因此偏大 1,000,000 倍；`convert` 在无法直接复制而需要重新写入数据时（例如文件头与数据文件名称不同）也是如此。0.1.0 版和
+  0.2.0 版受影响。此类记录的 `check` 结果和转换后的文件应重新生成。常见写法 `µV`（U+00B5）、`uV`、`mV` 和 `V` 的读取一直正确。
+- `convert` now lists such a recording as not converted if the unit is unknown and the data would have to be written
+  anew. / 如果单位无法识别且数据需要重新写入，`convert` 现在会将该记录列为未转换。
+
 ## Files / 文件
 
 | File | Content |
@@ -47,6 +60,8 @@ signature was verified with cosign or `-SkipSignatureCheck` / `--skip-signature-
 
 ## Known limits / 已知限制
 
+- `check` takes values without a unit, or with an unknown one, as µV and does not report it in this version.
+  / 单位缺失或无法识别时，`check` 按 µV 读取数值，本版本不会就此给出提示。
 - Platforms: Windows 11 is verified locally. In the CI the offline bundle is verified on Windows Server (Windows
   PowerShell 5.1 and PowerShell 7), Debian 12, Ubuntu 22.04 and Ubuntu 24.04, and the test suite with Python
   3.11–3.13 on Windows Server and Ubuntu 24.04; the CI does not run the test suite on Debian 12 and Ubuntu 22.04.

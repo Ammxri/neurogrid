@@ -29,6 +29,10 @@ and it is not a medical device. It gives no legal advice.
 - M09: autoreject often rejects 0 % on clean data, and the ICLabel share depends on the number of components;
   both are hard to compare between devices.
 - M12 finds exact duplicates only, no partial ones.
+- The signal metrics (M06, M07, M09) take values without a unit, or with one NeuroGrid does not know, as µV, and
+  version 0.2.1 does not report that; if the unit is another one, the values are wrong by a factor of 1000 or more.
+- `convert` lists a BrainVision recording as not converted if its data would have to be written anew and the unit
+  of a channel is unknown.
 - EEGLAB data sets with the data embedded in the `.set` file cannot be read in blocks; their memory use is about
   the size of the file.
 - The BIDS validator 3.0.2 validates against its bundled schema (BIDS 1.11.1), while the current specification

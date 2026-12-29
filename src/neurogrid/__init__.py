@@ -4,4 +4,4 @@ NeuroGrid reports whether a dataset passes the checks of the loaded rule packs.
 It never claims conformity; conformity is assessed by test institutes and the NMPA.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
