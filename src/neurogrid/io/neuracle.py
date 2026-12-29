@@ -1,4 +1,4 @@
-"""The folder of a Neuracle (博睿康) recording session (NG-F01, NG-F08, A-126).
+"""The folder of a Neuracle recording session (NG-F01, NG-F08, A-126).
 
 The recorder writes one folder per session: ``data.bdf`` (the signals), ``evt.bdf`` (the markers, BDF+) and
 ``recordInformation.json``. The names are fixed, so the stem rule of :mod:`neurogrid.io.annotations` cannot
