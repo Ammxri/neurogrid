@@ -195,6 +195,14 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-29 – Warnung bei unbekannter Einheit, Skalierung von BrainVision korrigiert (M04, NG-F01, NG-F02; D-28, A-127)
+
+- **Gebaut (f1c04ba, M04, NG-F01, NG-F02):** neue Regel CORE-M04-06 (Warnung, Paket `core` 1.1.0) mit Datei, Kanälen und Einheit; neues Modul `io/units.py`; Texte und Doku in de, en und zh beziehungsweise en und zh.
+- **Dabei gefunden und behoben (NG-F01, NG-F02):** MNE liest eine unbekannte Einheit als V, nicht als µV, wie es der Quelltext behauptete, bei BrainVision auch „μV“ mit griechischem My und „uv“. Die Amplituden solcher BrainVision-Aufnahmen waren in `check` um den Faktor 10^6 zu groß, ebenso in Dateien, die `convert` neu schreiben musste. Der Fehler steckt auch in v0.1.0 und v0.2.0; dort ist er nicht behoben.
+- **Nachweis:** Messung an synthetischen Dateien vor und nach der Änderung: BrainVision mit „μV“ Faktor 10^6, jetzt 1; `convert` ebenso; mit unbekannter Einheit wird die Aufnahme jetzt gelistet statt geschrieben.
+- **Tests:** 35 neue (`tests/unit/test_units.py`, `tests/integration/test_convert_units.py`) und zwei Regelfälle. Lokal (Windows 11, Python 3.12) alle Testdateien zu Regeln, Einheiten, Formaten, Konvertierung, Signalqualität, Bericht, Kommandozeile, Doku und zh-Prüfpaket: 2436 bestanden, 8 übersprungen, 0 Fehler; nach der letzten kleinen Änderung (Länge des gezeigten Einheitentexts) nur die davon berührten erneut; ruff, ruff format und mypy sauber.
+- **CI (TECH-05, TECH-12):** fea2e33 (Doku zu Neuracle): ganz grün (`ci` 52448513093, `offline` 52448513048, `ci-integration` 52448513136). f1c04ba: ganz grün (`ci` 52460662970, `offline` 52460662907, `ci-integration` 52460663044).
+
 ### 2026-12-29 – Neuracle: `evt.bdf` gehört zu `data.bdf` (NG-F01, NG-F02, NG-F08; D-27, A-126)
 
 - **Anlass (NG-F01, NG-F08):** Bei Sitzungsordnern der Aufnahmesoftware von Neuracle hielt NeuroGrid die Markendatei `evt.bdf` für eine eigene Aufnahme. Folge waren falsche Befunde, und bei `data.bdf` fehlten die Marken.
