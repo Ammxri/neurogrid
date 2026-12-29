@@ -384,6 +384,14 @@ Befund:
 - **Umsetzung, je Schritt freigegeben:** Merge nach `main` (ef51772) und Tag `v0.2.0` am 29.11.2026;
   GitHub-Release, TestPyPI, PyPI, Gitee-Spiegel und Gitee-Release am 30.11.2026.
 
+## Entscheidungen vom 29.12.2026
+
+**D-27 Unterstützung der Neuracle-Dateien (29.12.2026).** Der Projektverantwortliche hat den Vorschlag des Leads
+freigegeben: NeuroGrid liest die Markendatei `evt.bdf` der Aufnahmesoftware von Neuracle (博睿康) zu ihrer Aufnahme
+`data.bdf` (NG-F01, NG-F02, NG-F08; Einzelheiten in A-126). Gebaut auf `dev`, ohne neue Veröffentlichung.
+- **Nicht Teil dieser Entscheidung:** eine Warnung bei unbekannten Einheiten, der Schweregrad von CORE-M01-05 und die
+  Bewertung von Kanälen nahe der Referenz (M06).
+
 ## Annahmen (Nicht-Blocker)
 
 **A-00 Nicht ausgefüllte Eingaben des Auftrags.** Ausgangslage: neues Projekt unter `Projekte/neurogrid`.
@@ -2267,3 +2275,31 @@ Status `open`, Wirkung `none` und der gewählten Lesart a:
 - **Grenze:** Die Reinräume der CI prüfen weiter nur die Kommandos von 0.1 aus dem Offline-Bündel; `installation.md`
   sagt das so. Die Kommandos von 0.2 laufen in den Testjobs der CI.
 - Freigabe: Folge von D-26, zur Kenntnis bei der Vorlage des Release-Zweigs.
+
+## Annahmen aus der Unterstützung der Neuracle-Dateien
+
+**A-126 Sitzungsordner von Neuracle** (NG-F01, NG-F02, NG-F08; D-27).
+- **Anlass:** Die Aufnahmesoftware schreibt je Sitzung einen Ordner mit `data.bdf` (Signale), `evt.bdf` (Marken, BDF+)
+  und `recordInformation.json`. NeuroGrid hielt `evt.bdf` für eine eigene Aufnahme und meldete dafür falsche Befunde
+  (fehlende Metadaten, unbekannter Elektrodenname, zu niedrige Abtastrate, Duplikate); die Marken fehlten bei `data.bdf`.
+- **Quellen:** der Aufbau von 15 echten Dateipaaren (lokal, nicht im Repository) und der offizielle EEGLAB-Leser des
+  Herstellers (`neuracle/neuracle-eegfile-reader`, GPL-3.0). Aus ihm stammen nur Fakten zum Format, kein Code.
+- **Erkennung:** `evt.bdf` hat neben „BDF Annotations“ ein Signal „Empty Event Data“ mit einem Nullwert je Datensatz. Eine
+  Datei, die nur aus Annotationssignalen und diesem Platzhalter besteht, ist eine reine Annotationsdatei (A-74). Neben
+  einem echten Signal oder ohne Annotationssignal bleibt ein Signal dieses Namens ein Signal.
+- **Zuordnung:** `evt.bdf` gehört zur einzigen `data.bdf` im selben Ordner; die Marken gelten als eigene Marken der
+  Aufnahme (Annotator „default“), und in BIDS ersetzt `events.tsv` sie. `[[annotation.files]]` geht vor.
+- **Zeitbezug:** Die Zeiten zählen ab Beginn von `data.bdf`. Die Startzeiten beider Köpfe können um 1 s abweichen (4 der
+  15 Paare), weil das Feld nur ganze Sekunden hat; wie beim Hersteller wird nichts verschoben.
+- **Mehrere Teile** (`data.1.bdf`, …, nach einer Unterbrechung): Die Lage der Teile auf der Zeitachse der Marken steht
+  nur sekundengenau in den Köpfen. NeuroGrid ordnet nichts zu und meldet die Datei (`notice.annotations_ambiguous`;
+  bei `convert` als nicht umgewandelt). Ein echtes Beispiel lag nicht vor.
+- **`convert`:** Die Marken kommen in `events.tsv`, mit der Markennummer in `value`, wenn alle Codes Zahlen sind (MNE-BIDS
+  nummeriert sonst in Sortierfolge). Der Verarbeitungsschritt nimmt `evt.bdf` in `input_hash` auf. Marken außerhalb der
+  Daten lässt MNE weg; dann steht die Datei mit dem neuen Grund `convert.markers_outside` in der Liste. Eine
+  unlesbare Markendatei wird ebenso gelistet, die Signale werden trotzdem umgewandelt.
+- **Einheit:** Die Software schreibt „?V“ für „µV“ (das Kopffeld fasst nur ASCII). `channels.tsv` bekommt „µV“.
+- **Grenze:** Eine einzelne `data.bdf` als Eingabe wird ohne ihre Markendatei gelesen (A-66: genau diese Datei).
+- **zh-Texte:** ein neuer Grund in der Sprachtabelle und die neuen Sätze in docs/zh; Selbstprüfung mit dem nächsten Paket nach
+  A-112 vor der nächsten Veröffentlichung.
+- Freigabe: Umfang mit D-27; die Einzelheiten zur Kenntnis.

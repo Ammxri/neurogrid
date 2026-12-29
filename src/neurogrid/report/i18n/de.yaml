@@ -609,6 +609,7 @@ reason:
     epoched: "Epochierter EEGLAB-Datensatz; EEG-BIDS braucht fortlaufende Daten."
     failed: "Die Aufnahme konnte nicht geschrieben werden; nichts davon bleibt in der Ausgabe."
     no_eeg_channels: "Kein EEG-Kanal zum Schreiben (EEG-BIDS braucht mindestens einen); nicht umgewandelt."
+    markers_outside: "Markendatei: Einige Marken liegen außerhalb der aufgezeichneten Daten und fehlen in events.tsv."
     gbt_runs: "Mehrere Aufnahmen einer Aufgabe in einer Sitzung ohne unterschiedliche Aufnahmezeiten (scans.tsv); GB/T 47127 hat kein Run-Label, um sie zu unterscheiden; nicht konvertiert."
     gbt_eeglab: "EEGLAB-Aufnahme einer BIDS-Eingabe: die in der .set genannte Datendatei lässt sich für GB/T 47127 nicht umbenennen; bitte den Rohordner konvertieren; nicht konvertiert."
   format:

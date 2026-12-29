@@ -37,7 +37,8 @@
 `neurogrid convert PATH --to bids|gbt47127 --out FOLDER [--config FILE] [--strip-identifying-headers]`
 
 `--to bids` 将原始数据文件夹转换为 EEG-BIDS（MNE-BIDS 0.20.0），并对结果运行 BIDS 验证器。任何地方都没有记录的必填
-元数据写为 `n/a` 并列出；名称和作者从不编造。
+元数据写为 `n/a` 并列出；名称和作者从不编造。对于博睿康（Neuracle）的会话文件夹，`evt.bdf` 中的标记会写入 `data.bdf` 对应的
+`events.tsv`；只有 `data.bdf` 需要映射。请指定文件夹，而不是单独的 `data.bdf`：读取单个文件时不会读取其标记文件。
 
 `--to gbt47127` 将 BIDS 数据集或原始数据文件夹中的 EEG 记录写成 GB/T 47127 多模态数据格式：原始数据文件夹先按相同规则在
 工作文件夹中转换为 BIDS。输出采用模态目录 `EEG`、JSON 格式的附属元数据文件和 TSV 格式的元数据表，字段名为该格式的标识符，

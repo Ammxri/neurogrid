@@ -42,11 +42,14 @@ In BIDS datasets events.tsv replaces the annotations inside the data file (MNE-B
 both; no merge). Annotation-only files are no recordings for other checks (A-74, C10): they are attached to a
 signal recording by [[annotation.files]] (dataset-relative paths, critic X12) or, as fallback, by their stem:
 '<stem of a signal recording>_<annotator>' (the longest such stem wins; on a tie the one in the same folder,
-then the one with the nearest common folder). A file that is still ambiguous or matches no recording is an M10
-object of its own with the annotator "default"; an attached file without any annotation is still its
-annotator (an empty track). ``[annotation] annotators`` (patterns, kernel.glob) restricts which annotators
-take part; the patterns are compared with the annotator IDs (events.tsv column,
-``[[annotation.files]].annotator`` or the stem rest), not with file names; the others are counted only.
+then the one with the nearest common folder). The marker file of a Neuracle session, evt.bdf, belongs to the
+data.bdf of its folder (io.neuracle, A-126): its markers are the recording's own, so their annotator is
+"default" and a BIDS events.tsv replaces them as well; with several parts (data.1.bdf, ...) it is ambiguous. A
+file that is still ambiguous or matches no recording is an M10 object of its own with the annotator "default";
+an attached file without any annotation is still its annotator (an empty track). ``[annotation] annotators``
+(patterns, kernel.glob) restricts which annotators take part; the patterns are compared with the annotator IDs
+(events.tsv column, ``[[annotation.files]].annotator`` or the stem rest), not with file names; the others are
+counted only.
 
 Limits (A-53): at most MAX_ANNOTATIONS per source and per object, texts cut at MAX_TEXT_BYTES. Onset, duration
 and end of every annotation must be finite and lie within MAX_ANNOTATION_TIME_S (10^9 s, about 31.7 years)
@@ -82,6 +85,7 @@ from neurogrid.io.discover import FoundFile
 from neurogrid.io.edf import FIXED_HEADER_BYTES, SIGNAL_HEADER_BYTES, parse_header
 from neurogrid.io.eeglab import _number, _trials, load_events
 from neurogrid.io.fif import _raw, _unsafe_split
+from neurogrid.io.neuracle import data_files
 from neurogrid.kernel import glob
 from neurogrid.kernel.errors import InputError
 from neurogrid.kernel.safety import read_limited
@@ -679,7 +683,10 @@ def _candidates(
     annotation_file: SourceRecording, signals: Sequence[SourceRecording]
 ) -> list[SourceRecording]:
     """Signal recordings whose stem plus '_' starts the stem of ``annotation_file``, after the tie-breaks of
-    the module text."""
+    the module text; for the marker file of a Neuracle session the data files of its folder."""
+    parts = set(data_files(annotation_file.found.relative, (s.found.relative for s in signals)))
+    if parts:
+        return [s for s in signals if s.found.relative in parts]
     stem = _stem(annotation_file.found)
     found = [
         s for s in signals if stem.startswith(_stem(s.found) + "_") and len(stem) > len(_stem(s.found)) + 1
@@ -698,7 +705,14 @@ def _candidates(
     return found
 
 
+def _own_markers(annotation_file: SourceRecording, recording: SourceRecording) -> bool:
+    """The marker file of a Neuracle session and its only data file: the recording's own markers."""
+    return data_files(annotation_file.found.relative, [recording.found.relative]) != []
+
+
 def _annotator_from_stem(annotation_file: SourceRecording, recording: SourceRecording) -> str:
+    if _own_markers(annotation_file, recording):
+        return DEFAULT_ANNOTATOR
     stem, prefix = _stem(annotation_file.found), _stem(recording.found) + "_"
     return stem[len(prefix) :] if stem.startswith(prefix) and len(stem) > len(prefix) else stem
 
@@ -798,6 +812,8 @@ def _signal_object(
         )
         invalid = in_file.invalid
     for item, who in attached:
+        if table is not None and _own_markers(item, signal):
+            continue  # events.tsv replaces the recording's own markers, wherever the recorder wrote them
         try:
             extra = read_edf_tal(item.path)
         except AnnotationsUnreadable as exc:

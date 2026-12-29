@@ -609,6 +609,7 @@ reason:
     epoched: "Epoched EEGLAB data set; EEG-BIDS needs continuous data."
     failed: "The recording could not be written; nothing of it remains in the output."
     no_eeg_channels: "No EEG channel to write (EEG-BIDS needs at least one); not converted."
+    markers_outside: "Marker file: some markers lie outside the recorded data and are missing in events.tsv."
     gbt_runs: "Several recordings of one task in one session without distinct acquisition times (scans.tsv); GB/T 47127 has no run label to tell them apart; not converted."
     gbt_eeglab: "EEGLAB recording of a BIDS input: the data file named inside the .set cannot be renamed for GB/T 47127; convert the raw folder instead; not converted."
   format:

@@ -95,7 +95,7 @@ Mapping of raw files to subject, session, task and run for `convert` (and subjec
 | `epoch_s` | Grid of κ; default 30 s continuous, 1 s events. |
 | `vocabulary` | Allowed codes (exact match); without it the `Levels` of `events.json` apply. |
 | `annotators` | Patterns (`*`, `?`) over annotator IDs that take part. |
-| `files` | `[[annotation.files]]` with `path`, `recording` and optional `annotator`: annotation-only files (for example hypnograms) and the recording they belong to. |
+| `files` | `[[annotation.files]]` with `path`, `recording` and optional `annotator`: annotation-only files (for example hypnograms) and the recording they belong to. Not needed for the `evt.bdf` of a Neuracle session with one `data.bdf` in the same folder. |
 | `reference_onset_column` | Column of the events table with the reference time of each label, in seconds (yyt2029: time difference and deviation of the labels, [Rule packs](rulepacks.md#yyt2029)). |
 | `reference_duration_column` | Column with the reference duration of each segment label, in seconds. |
 | `alignment_onset_column` | Column with the time of the same event in the second acquisition system, in seconds; compared with `onset`. |

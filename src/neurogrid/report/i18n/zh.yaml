@@ -610,6 +610,7 @@ reason:
     epoched: "分段的 EEGLAB 数据集；EEG-BIDS 需要连续数据。"
     failed: "无法写入该记录；输出中不保留其任何部分。"
     no_eeg_channels: "没有可写入的 EEG 通道（EEG-BIDS 至少需要一个）；未转换。"
+    markers_outside: "标记文件：部分标记超出已记录数据的时间范围，未写入 events.tsv。"
     gbt_runs: "同一会话中同一任务有多条记录，但 scans.tsv 中没有能区分它们的采集时间；GB/T 47127 没有用于区分的运行标签；未转换。"
     gbt_eeglab: "BIDS 输入中的 EEGLAB 记录：无法为 GB/T 47127 重命名 .set 中引用的数据文件；请改为转换原始文件夹；未转换。"
   format:

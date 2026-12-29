@@ -38,6 +38,8 @@ unsupported and unreadable files, links that are not followed, and a hint if fil
 
 `--to bids` converts a raw folder to EEG-BIDS (MNE-BIDS 0.20.0) and runs the BIDS validator on the result.
 Required metadata that is documented nowhere is written as `n/a` and listed; names and authors are never invented.
+In a Neuracle session folder the markers of `evt.bdf` are written to the `events.tsv` of `data.bdf`; only `data.bdf`
+needs a mapping. Give the folder, not `data.bdf` alone: a single file is read without its marker file.
 
 `--to gbt47127` writes the EEG recordings of a BIDS dataset, or of a raw folder, in the GB/T 47127 multi-modal
 data format: a raw folder is first converted to BIDS in the work folder with the same rules. The output has the

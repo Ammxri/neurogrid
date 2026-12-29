@@ -31,6 +31,9 @@ and it is not a medical device. It gives no legal advice.
 - M12 finds exact duplicates only, no partial ones.
 - EEGLAB data sets with the data embedded in the `.set` file cannot be read in blocks; their memory use is about
   the size of the file.
+- A Neuracle session in several parts (`data.bdf`, `data.1.bdf`, …) has one marker file for all of them, and the
+  headers give the start of each part to the second only. NeuroGrid therefore assigns the markers to no part and
+  reports the file.
 - The BIDS validator 3.0.2 validates against its bundled schema (BIDS 1.11.1), while the current specification
   is BIDS 1.11.2. HED schemas newer than 8.4.0 are not available offline and give a finding of their own.
 - Mapping patterns in `[convert] pattern` with adjacent overlapping repetitions are not detected and can make a

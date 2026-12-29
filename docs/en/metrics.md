@@ -174,11 +174,12 @@ and can be overridden.
 
 ## M10 Annotation {#M10}
 
-**Measured.** Annotations from EDF+/BDF+ annotation channels, BrainVision markers, EEGLAB events, FIF annotations
-and BIDS `events.tsv`. κ: pairwise unweighted Cohen's κ on a grid (30 s continuous, 1 s events; `[annotation]`
-`mode`, `epoch_s`), "no event" is a class of its own; the mean over the pairs is compared with `min_kappa`, the
-minimum and the weakest pair are in the details. Codes: within the vocabulary and one code per label. Gaps
-(continuous mode only) and overlaps per annotator. With one annotator κ is not applicable.
+**Measured.** Annotations from EDF+/BDF+ annotation channels, BrainVision markers, EEGLAB events, FIF
+annotations, the marker file `evt.bdf` of a Neuracle session and BIDS `events.tsv`. κ: pairwise unweighted
+Cohen's κ on a grid (30 s continuous, 1 s events; `[annotation]` `mode`, `epoch_s`), "no event" is a class of
+its own; the mean over the pairs is compared with `min_kappa`, the minimum and the weakest pair are in the
+details. Codes: within the vocabulary and one code per label. Gaps (continuous mode only) and overlaps per
+annotator. With one annotator κ is not applicable.
 
 <!-- BEGIN GENERATED thresholds M10 -->
 | Rule | Severity | Parameter | Origin |

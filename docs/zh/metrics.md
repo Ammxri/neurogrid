@@ -160,7 +160,8 @@ onnxruntime 运行，其遥测已关闭。
 
 ## M10 标注 {#M10}
 
-**测量内容。** 标注来自 EDF+/BDF+ 标注通道、BrainVision 标记、EEGLAB 事件、FIF 标注和 BIDS `events.tsv`。κ：在网格上
+**测量内容。** 标注来自 EDF+/BDF+ 标注通道、BrainVision 标记、EEGLAB 事件、FIF 标注、博睿康（Neuracle）会话的标记文件
+`evt.bdf` 和 BIDS `events.tsv`。κ：在网格上
 （连续模式 30 秒，事件模式 1 秒；`[annotation]` 的 `mode`、`epoch_s`）计算两两之间不加权的 Cohen's κ，“无事件”是单独
 的一类；将各对的平均值与 `min_kappa` 比较，最小值和最弱的一对写在详情中。代码：在词表范围内，且每个标签只对应一个
 代码。此外检查间隙（仅连续模式）以及同一标注者的标注之间的重叠。只有一名标注者时 κ 不适用。

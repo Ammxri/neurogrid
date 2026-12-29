@@ -2,7 +2,10 @@
 
 - Raw folders need a mapping of every data file to subject/session/task/run (neurogrid.toml, A-05). Files with
   annotation channels only (hypnograms) are no recordings (A-77): they need no mapping, take no part in the
-  duplicate check and are listed as not converted. Without a mapping the run ends with exit 2 and writes a
+  duplicate check and are listed as not converted. The marker file of a Neuracle session (evt.bdf next to its
+  only data.bdf, io.neuracle, A-126) belongs to its recording: the markers go into events.tsv, with the marker
+  numbers as ``value``. If it cannot be read, or if markers lie outside the recorded data (MNE leaves those
+  out), it is listed. Without a mapping the run ends with exit 2 and writes a
   template to ``.neurogrid/mapping-template.toml`` in the input folder: never through a link (A-52, A-66),
   via a temporary file that replaces the old one, with every name as a TOML string that parses (A-74).
 - Two recordings with the same target (sub/ses/task/run) end with exit 2. Targets are compared without regard
@@ -55,10 +58,12 @@ from typing import Any
 import neurogrid
 from neurogrid.config import Config
 from neurogrid.io import ADAPTERS, ORPHAN_SUFFIXES
+from neurogrid.io.annotations import AnnotationsUnreadable, read_edf_tal
 from neurogrid.io.base import FormatAdapter, ModulePatch
 from neurogrid.io.brainvision import mne_read_raw_brainvision, mne_reading_without_locale
 from neurogrid.io.discover import FoundFile, scan
 from neurogrid.io.eeglab import epoched as eeglab_epoched
+from neurogrid.io.neuracle import data_files
 from neurogrid.kernel import canonical
 from neurogrid.kernel.errors import InputError, NeuroGridError, UnsafePathError
 from neurogrid.kernel.provenance import sha256_file
@@ -70,7 +75,7 @@ from neurogrid.kernel.safety import (
     work_directory,
 )
 from neurogrid.metadata import RecordingMetadata, collect, mapped_entities
-from neurogrid.model.dataset import ProcessingStep, Recording
+from neurogrid.model.dataset import Annotation, ProcessingStep, Recording
 
 BIDS_VERSION = "1.11.1"  # BIDS version of schema 1.2.7 bundled with bids-validator-deno 3.0.2
 NA_ALLOWED = frozenset({"EEGReference", "PowerLineFrequency", "SoftwareFilters"})
@@ -92,6 +97,7 @@ _COPIED = "auto"  # MNE-BIDS copies the files
 _BRAINVISION = "BrainVision"  # MNE-BIDS writes the loaded data with pybv
 _COMPANIONS = {".vhdr": (".eeg", ".vmrk"), ".set": (".fdt",)}  # further files next to a written data file
 _EDF_SUFFIXES = (".edf", ".bdf")
+_MARKER_NUMBER = re.compile(r"[1-9]\d{0,8}")  # a marker code that is a plain positive number
 _CUTOFFS = (("low_cutoff", "HP"), ("high_cutoff", "LP"))  # channels.tsv column, EDF prefilter token
 # The date field of a 'New Segment' marker: its leading digits are zeroed, whatever follows them (spaces) and
 # whatever separates the lines (the adapter splits lines like str.splitlines and strips them, A-77).
@@ -357,10 +363,13 @@ def convert_to_bids(
             result.skipped.append((item, "format.orphan_companion" if orphan else "format.unsupported"))
         for item in found.unreadable:
             result.skipped.append((item, "read.failed"))
+        marker_files = _marker_files(found.recordings, recordings)
+        own_markers = {marker.relative for marker in marker_files.values()}
         for item in found.recordings:
             header = headers[item.relative]
             if annotations_only(header):
-                result.skipped.append((item, "recording.annotations_only"))
+                if item.relative not in own_markers:
+                    result.skipped.append((item, "recording.annotations_only"))
                 continue
             _convert_one(
                 root,
@@ -372,6 +381,7 @@ def convert_to_bids(
                 result,
                 header,
                 folder,
+                marker_files.get(item.relative),
             )
     if result.converted:
         _description(output, cfg)
@@ -380,6 +390,18 @@ def convert_to_bids(
     steps_path.parent.mkdir(parents=True, exist_ok=True)
     steps_path.write_bytes(canonical.dumps(result.steps))
     return result
+
+
+def _marker_files(
+    found: Iterable[FoundFile], recordings: Iterable[FoundFile]
+) -> dict[PurePosixPath, FoundFile]:
+    """Data file -> marker file of the same Neuracle session (A-126), where the session has one data file."""
+    signals = {item.relative for item in recordings}
+    pairs = {}
+    for item in found:
+        if item.relative not in signals and len(parts := data_files(item.relative, signals)) == 1:
+            pairs[parts[0]] = item
+    return pairs
 
 
 # --- one recording -----------------------------------------------------------------------------------------
@@ -439,6 +461,7 @@ def _convert_one(
     result: ConvertResult,
     header: Recording | None,
     work: Path,
+    marker_file: FoundFile | None = None,
 ) -> None:
     source = root.joinpath(*item.relative.parts)
     adapter = ADAPTERS[item.suffix]
@@ -453,9 +476,17 @@ def _convert_one(
     if reason is not None:
         result.skipped.append((item, reason))
         return
+    markers: _Markers | None = None
+    marker_problem: str | None = None
+    if marker_file is not None:
+        path = root.joinpath(*marker_file.relative.parts)
+        try:
+            markers = _Markers(path, read_edf_tal(path).annotations)
+        except AnnotationsUnreadable as exc:
+            marker_problem = exc.reason
     state = _OutputState(output, entities["subject"])
     try:
-        converted, step = _write(root, output, item, entities, recording, meta, source, strip, work)
+        converted, step = _write(root, output, item, entities, recording, meta, source, strip, work, markers)
     except _NotConverted as exc:
         state.restore()
         result.skipped.append((item, exc.reason))
@@ -469,6 +500,10 @@ def _convert_one(
         return
     result.converted.append(converted)
     result.steps.append(step)
+    if markers is not None and markers.outside:
+        marker_problem = "convert.markers_outside"
+    if marker_file is not None and marker_problem is not None:
+        result.skipped.append((marker_file, marker_problem))
 
 
 def _prepare(
@@ -488,6 +523,39 @@ def _prepare(
     if adapter.read_check(source) is not None:
         return recording, meta, "read.failed"
     return recording, meta, None
+
+
+@dataclass
+class _Markers:
+    """The markers a recorder wrote to a file of their own."""
+
+    path: Path
+    annotations: tuple[Annotation, ...]
+    outside: bool = False  # set by _add_markers: MNE left markers out, they lie outside the recorded data
+
+
+def _add_markers(raw: Any, markers: _Markers) -> None:
+    """Add the markers to the annotations of ``raw``; their onsets count from the start of the data."""
+    import mne
+
+    own = raw.annotations
+    new = mne.Annotations(
+        [marker.onset_s for marker in markers.annotations],
+        [marker.duration_s for marker in markers.annotations],
+        [marker.code for marker in markers.annotations],
+        orig_time=own.orig_time,
+    )
+    raw.set_annotations(own + new, verbose="error")
+    markers.outside = len(raw.annotations) < len(own) + len(new)
+
+
+def _marker_values(raw: Any) -> dict[str, int] | None:
+    """Marker code -> number for the ``value`` column of events.tsv if every code is a number; without it
+    MNE-BIDS numbers the codes in their sorted order, and marker "7" would get another value."""
+    codes = {str(code) for code in raw.annotations.description}
+    if not codes or not all(_MARKER_NUMBER.fullmatch(code) for code in codes):
+        return None
+    return {code: int(code) for code in sorted(codes)}
 
 
 def _open_raw(path: Path, item: FoundFile, recording: Recording, meta: RecordingMetadata) -> Any:
@@ -521,6 +589,7 @@ def _write(
     source: Path,
     strip: bool,
     work: Path,
+    markers: _Markers | None = None,
 ) -> tuple[ConvertedRecording, ProcessingStep]:
     from mne_bids import write_raw_bids
 
@@ -547,17 +616,22 @@ def _write(
             raw.load_data(verbose="error")
         if item.suffix in (".set", ".vhdr"):
             raw.set_montage(None)  # may be template positions; never written as measured CapTrak (A-05)
+        if markers is not None:
+            _add_markers(raw, markers)
         if strip:
             raw.set_meas_date(None)
             raw.info["subject_info"] = None
             raw.info["experimenter"] = None
             raw.info["description"] = None
         inputs = _input_files(root, source, item, raw)
+        if markers is not None:
+            inputs.append(markers.path)
         stack.enter_context(mne_reading_without_locale())  # MNE-BIDS reads a recording it copies again
         stack.enter_context(_copy_codec_for_mne_bids())
         written = write_raw_bids(
             raw,
             _bids_path(output, entities),
+            event_id=_marker_values(raw) if markers is not None else None,
             format=write_format,
             allow_preload=write_format == _BRAINVISION,
             overwrite=False,
@@ -792,8 +866,9 @@ def _cutoff(prefilter: str, token: str) -> str:
 
 
 def _unit(text: str) -> str:
+    """The unit as BIDS writes it. "?V" is "µV" from a recorder that writes ASCII (Neuracle, A-126)."""
     unit = text.strip()
-    return {"uV": "µV"}.get(unit, unit) or "n/a"
+    return {"uV": "µV", "?V": "µV"}.get(unit, unit) or "n/a"
 
 
 def _edf_channels(path: Path, source: Path, recording: Recording, *, copied: bool) -> None:

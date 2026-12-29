@@ -219,6 +219,57 @@ def write_annotation_edf(
     _binary(path, bytes(header) + tal.ljust(samples * bytes_per_sample, b"\x00"))
 
 
+def write_neuracle_session(
+    folder: Path,
+    markers: tuple[tuple[float, float, str], ...],
+    *,
+    seconds: int = 10,
+    parts: tuple[str, ...] = ("data.bdf",),
+    labels: tuple[str, ...] = EEG_LABELS,
+    seed: int = 1,
+) -> None:
+    """One session as the Neuracle recorder writes it (A-126): the signals in data.bdf (further parts
+    data.1.bdf, ...) and the markers in evt.bdf. evt.bdf is BDF+C with the signal "Empty Event Data" (one zero
+    sample per record) before the annotation signal, and one marker per 1-s record, wherever its onset lies;
+    the unit is written "?V" and the patient field is padded with NUL bytes."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for number, name in enumerate(parts):
+        write_edf(
+            folder / name,
+            sfreq=250,
+            seconds=seconds,
+            labels=labels,
+            label_prefix="",
+            seed=seed + number,
+            bdf=True,
+        )
+        data = bytearray((folder / name).read_bytes())
+        units = 256 + len(labels) * (16 + 80)
+        data[units : units + 8 * len(labels)] = b"?V      " * len(labels)
+        data[15:88] = b"\x00" * 73
+        _binary(folder / name, bytes(data))
+    samples = 100
+    header = bytearray(b"\xffBIOSEMI")
+    header += b"X X X X".ljust(80, b"\x00") + _field("Startdate X X X X", 80)
+    header += _field("01.01.85", 8) + _field("00.00.00", 8) + _num(256 * 3, 8) + _field("BDF+C", 44)
+    header += _num(len(markers), 8) + _num(1, 8) + _num(2, 4)
+    digital = (-8388608, 8388607)
+    fields: list[tuple[str | float | int, ...]] = [
+        ("Empty Event Data", "EEG", "?V", -375000, 375000, *digital, "", 1),
+        ("BDF Annotations", "", "", -1, 1, *digital, "", samples),
+    ]
+    for index, width in enumerate((16, 80, 8, 8, 8, 8, 8, 80, 8)):
+        for entry in fields:
+            value = entry[index]
+            header += _field(value, width) if isinstance(value, str) else _num(value, width)
+    header += _field("", 32) * 2
+    body = bytearray()
+    for record, (onset, duration, code) in enumerate(markers):
+        tal = f"+{record}\x14\x14\x00{onset:+.4f}\x15{duration:g}\x14{code}\x14\x00".encode()
+        body += b"\x00" * 3 + tal.ljust(3 * samples, b"\x00")
+    _binary(folder / "evt.bdf", bytes(header) + bytes(body))
+
+
 def write_brainvision(
     vhdr: Path,
     *,

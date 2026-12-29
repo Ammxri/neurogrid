@@ -25,6 +25,7 @@ from neurogrid.io.identifying import (
     placeholder,
     real_dates,
 )
+from neurogrid.io.neuracle import is_placeholder
 from neurogrid.model.dataset import Channel, Recording
 
 FIXED_HEADER_BYTES = 256
@@ -268,8 +269,11 @@ def to_recording(header: EdfHeader, *, recording_id: str, relative_path: str) ->
     """The data model view of the header (ARC-01). Rates are exact quotients of the ASCII fields."""
     duration = header.record_duration
     channels = []
-    for signal in header.signals:
-        kind = classify(signal.label)
+    kinds = [classify(signal.label) for signal in header.signals]
+    others = [signal.label for signal, kind in zip(header.signals, kinds, strict=True) if kind != "ANNOT"]
+    if len(others) < len(kinds) and all(is_placeholder(label) for label in others):
+        kinds = ["ANNOT"] * len(kinds)  # Neuracle evt.bdf: markers and a signal without data (A-126)
+    for signal, kind in zip(header.signals, kinds, strict=True):
         rate = None
         if duration and duration > 0 and signal.samples_per_record and signal.samples_per_record > 0:
             rate = float(Fraction(signal.samples_per_record) / duration)
