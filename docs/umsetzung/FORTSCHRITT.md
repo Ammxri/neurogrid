@@ -195,6 +195,17 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-29 – Korrektur-Release v0.2.1 vorbereitet, nicht veröffentlicht (V-02, NG-F01, NG-F02; D-29)
+
+- **Stand:** Release-Zweig `release/v0.2.1` (085c14d) aus dem Tag `v0.2.0`, nur lokal: kein Push, kein Tag, keine Veröffentlichung. Jeder dieser Schritte braucht eine eigene Freigabe (D-18, D-25).
+- **Inhalt (NG-F01, NG-F02):** v0.2.0 mit der Korrektur der Skalierung von BrainVision-Werten in `check` und `convert`; dazu Version, Adressen, Versionshinweise und die Seite „Limitations“ in en und zh. Nicht enthalten: Neuracle (D-27) und CORE-M04-06 (D-28).
+- **Nachweis:** Die neuen Tests schlagen auf dem unveränderten v0.2.0 fehl (`check` Faktor 10^6; `convert` machte aus 1,7 µV den Wert 1.700.000 µV) und bestehen mit der Korrektur, auch gegen das gebaute Wheel.
+- **Tests lokal (Windows 11, Python 3.12):** Standardauswahl in 22 Teilen: 5152 bestanden, 41 übersprungen. 13 davon liefen zuerst in Zeitgrenzen, weil fünf Teile gleichzeitig liefen (`test_one_recording_with_jobs_4_equals_jobs_1` 137 s statt höchstens 120 s; zwölf Tests am Doku-Bau); allein wiederholt bestehen sie, die Grenzen sind unverändert. Nicht gelaufen: die Tests mit den Markern `corpus`, `perf` und `bundle`. ruff, ruff format und mypy sauber, `gen_docs.py --check` und `uv lock --check` ohne Befund.
+- **Paketprobe:** Wheel und Quellpaket 0.2.1 lokal gebaut; der Code im Wheel gleicht dem Commit, das Quellpaket enthält außer der erzeugten `PKG-INFO` nur versionierte Dateien. `release_check.py --tag v0.2.1` meldet nur den fehlenden Tag; dass der Commit in `main` liegt, prüft es erst mit Tag.
+- **zh-Texte:** die neuen Sätze von v0.2.1 gegen die englische Quelle, den Code und die Begriffe nach A-112 geprüft, ohne Befund. Die zh-Texte zu Neuracle und CORE-M04-06 folgen vor der Veröffentlichung, die sie enthält.
+- **Nicht verifiziert:** Linux und die übrigen Python-Versionen für diesen Zweig; dafür braucht es die CI nach einem Push.
+- **CI (TECH-05, TECH-12):** ed91362 (Doku zu CORE-M04-06): ganz grün (`ci` 52469832429, `offline` 52469832486, `ci-integration` 52469832517).
+
 ### 2026-12-29 – Warnung bei unbekannter Einheit, Skalierung von BrainVision korrigiert (M04, NG-F01, NG-F02; D-28, A-127)
 
 - **Gebaut (f1c04ba, M04, NG-F01, NG-F02):** neue Regel CORE-M04-06 (Warnung, Paket `core` 1.1.0) mit Datei, Kanälen und Einheit; neues Modul `io/units.py`; Texte und Doku in de, en und zh beziehungsweise en und zh.
@@ -1080,6 +1091,7 @@ den Projektverantwortlichen.
 P8 ist abgeschlossen (23b10d2, eccd800; CI siehe den Eintrag von P8), STOPP G2 ist entschieden (D-26, 29.11.2026).
 - **zh-Prüfung der Texte von P7 und P8:** erledigt (811d91c, A-124); die Versionsangaben folgen D-26 (A-125).
 - **v0.2.0:** veröffentlicht am 30.11.2026 (D-26): GitHub-Release, TestPyPI, PyPI, Gitee-Spiegel und Gitee-Release; Release-Zweig 07ac092 und ef51772, `main` ef51772.
+- **v0.2.1:** vorbereitet am 29.12.2026 (D-29), nur lokal auf `release/v0.2.1` (085c14d); Push nach `main`, Tag und Veröffentlichung warten je auf eine Freigabe.
 - **P10:** wartet auf ISO/IEC TS 27571 (G-C); den Kauf macht der Projektverantwortliche (D-26).
 - **P12:** Die Abnahme mit der Matrix Zeile für Zeile folgt nach KONZEPT 5 auf P10.
 
