@@ -195,6 +195,15 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-29 – Neuracle: `evt.bdf` gehört zu `data.bdf` (NG-F01, NG-F02, NG-F08; D-27, A-126)
+
+- **Anlass (NG-F01, NG-F08):** Bei Sitzungsordnern der Aufnahmesoftware von Neuracle hielt NeuroGrid die Markendatei `evt.bdf` für eine eigene Aufnahme. Folge waren falsche Befunde, und bei `data.bdf` fehlten die Marken.
+- **Gebaut (bf19e94, NG-F01, NG-F02, NG-F08):** neues Modul `io/neuracle.py`; Erkennung über das Platzhaltersignal „Empty Event Data“ in `io/edf.py`; Zuordnung in `io/annotations.py`; `convert` schreibt die Marken mit ihrer Nummer in `events.tsv` und die Einheit „?V“ als „µV“. Bei Sitzungen in mehreren Teilen ordnet NeuroGrid nichts zu und meldet die Datei. Doku en und zh ergänzt; ein neuer Meldungstext in de, en und zh.
+- **An einer echten Sitzung (lokal, nicht im Repository):** `convert`: 206 von 206 Marken in `events.tsv`, Zeiten und Codes gleich wie in `evt.bdf`, 0 Validator-Fehler. `check` mit `core` und `yyt2029`: an `evt.bdf` nur noch die zwei Befunde zum Dateikopf (CORE-M01-02, CORE-M01-05), alle Signalprüfungen „nicht anwendbar“; die 206 Marken stehen bei `data.bdf`.
+- **Tests:** 21 neue (`tests/unit/test_neuracle.py`, `tests/integration/test_neuracle_convert.py`) mit synthetischen Sitzungen aus `write_neuracle_session` in `tools/gen_fixtures.py`. Lokal (Windows 11, Python 3.12) die betroffenen Dateien zu Annotationen, Formaten, Konvertierung, Architektur und Doku auf dem Endstand: 754 bestanden, 1 übersprungen, 0 Fehler; ruff, ruff format und mypy sauber.
+- **Nicht verifiziert:** eine echte Sitzung in mehreren Teilen (`data.1.bdf`); die Regel folgt der Beschreibung des Herstellers.
+- **CI (TECH-05, TECH-12):** 7d2d2b0: ganz grün (`ci` 50735951630, `offline` 50735951558, `ci-integration` 50735951620). bf19e94: `offline` 52428617087 und `ci-integration` 52428617257 grün, `ci` 52428617080 rot in allen sechs Testjobs an `test_every_file_with_chinese_text_is_in_the_package`: Der Docstring von `io/neuracle.py` nannte den Hersteller auch auf Chinesisch, und die Datei gehört nicht zum zh-Prüfpaket. Dieser Test lief lokal vor dem Push nicht mit. Behoben in 3bf226a (NG-F08, NG-N06), ohne Änderung am Test: ganz grün (`ci` 52436924093, `offline` 52436924054, `ci-integration` 52436924187).
+
 ### 2026-12-21 – NG-N02 auf Runnern mit 4 vCPU und 16 GB gemessen (NG-N02, TECH-05; D-12, D-14)
 
 - **NG-N02** von `teilweise` auf `erfüllt` (D-12, D-14, A-50): Offen war nur die Messung auf einem Runner mit 4 vCPU und 16 GB. Die Standard-Runner von GitHub haben in einem öffentlichen Repository genau diese Ausstattung und kosten nichts.
