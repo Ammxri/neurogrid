@@ -262,7 +262,8 @@ def _ramp(n: int, start: int, step: int, limits: tuple[int, int]) -> np.ndarray:
     ],
 )
 def test_unit_scale_converts_header_units_to_microvolts(unit: str | None, factor: float) -> None:
-    """A-18, A-77: header units to µV; an empty or unknown unit is taken as µV, as MNE does."""
+    """A-18, A-77: header units to µV; an empty or unknown unit is taken as µV
+    (CORE-M04-06 reports it, A-127)."""
     assert unit_scale(unit) == pytest.approx(factor, rel=1e-15)
 
 

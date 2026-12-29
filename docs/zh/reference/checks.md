@@ -183,6 +183,16 @@
 | 测量对象 | 记录中的每个 EEG 通道 |
 | 内置规则 | [CORE-M04-01](rules.md#CORE-M04-01) |
 
+## channels.unit_known {#channels.unit_known}
+
+| | |
+|---|---|
+| 名称 | EEG 通道的单位可识别 |
+| 参数 | – |
+| 通过条件 | 未发现偏差 |
+| 测量对象 | 记录中 EEG 通道的每种单位，以文件头为准；单位缺失或无法识别时，只有 channels.tsv 给出 µV 才算确认 |
+| 内置规则 | [CORE-M04-06](rules.md#CORE-M04-06) |
+
 ## consent.covered {#consent.covered}
 
 | | |

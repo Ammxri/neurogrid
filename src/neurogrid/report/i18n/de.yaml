@@ -610,6 +610,7 @@ reason:
     failed: "Die Aufnahme konnte nicht geschrieben werden; nichts davon bleibt in der Ausgabe."
     no_eeg_channels: "Kein EEG-Kanal zum Schreiben (EEG-BIDS braucht mindestens einen); nicht umgewandelt."
     markers_outside: "Markendatei: Einige Marken liegen außerhalb der aufgezeichneten Daten und fehlen in events.tsv."
+    unit_unknown: "Ein Kanal hat keine Einheit, die NeuroGrid kennt, und die Daten müssten neu geschrieben werden; nicht umgewandelt."
     gbt_runs: "Mehrere Aufnahmen einer Aufgabe in einer Sitzung ohne unterschiedliche Aufnahmezeiten (scans.tsv); GB/T 47127 hat kein Run-Label, um sie zu unterscheiden; nicht konvertiert."
     gbt_eeglab: "EEGLAB-Aufnahme einer BIDS-Eingabe: die in der .set genannte Datendatei lässt sich für GB/T 47127 nicht umbenennen; bitte den Rohordner konvertieren; nicht konvertiert."
   format:
@@ -820,6 +821,8 @@ issue:
     unreadable_container: "Die Datei konnte in diesem Format nicht geöffnet werden."
     external_reference: "Der HDF5-Container verweist auf andere Dateien (externer Link, externe Speicherung oder virtueller Datensatz); sie werden nicht geöffnet (A-52)."
     too_large: "Der Kopf oder der von ihm angegebene Inhalt überschreitet die Größengrenze (BrainVision-Kopf 2 MB; EEGLAB-Datensatz 4 GB oder mehr als 4096 unbenannte Kanäle)."
+  unit:
+    unknown: "Der Dateikopf nennt keine Einheit, die NeuroGrid kennt; die Werte wurden als µV gelesen."
   companion:
     data_file: "Die im Kopf genannte Datendatei fehlt."
     marker_file: "Die im Kopf genannte Markerdatei fehlt."
@@ -852,6 +855,7 @@ check:
     same_set_per_task: "Gleicher Kanalsatz je Aufgabe"
     count_consistent: "Kanalzahl konsistent"
     only_1005: "Kanalname innerhalb 10-20/10-10"
+    unit_known: "Einheit der EEG-Kanäle bekannt"
   impedance:
     documented: "Impedanz dokumentiert"
     max: "Impedanz unter der Grenze"
@@ -1117,6 +1121,7 @@ report:
     not_streamable: "nicht blockweise lesbar"
     clause_unknown: "unbekannt (Normtext nicht zugänglich)"
     free_text: "Freitext ({n} Zeichen)"
+    channels: "Kanäle: {names}"
     no_threshold: "– (diese Regel hat keine Schwelle)"
     measured_presence: "– (kein Zahlenwert; die Prüfung stellt Vorhandensein oder Fehlen fest)"
     measured_see_reason: "– (nicht gemessen, siehe Grund)"

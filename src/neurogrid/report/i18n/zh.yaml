@@ -611,6 +611,7 @@ reason:
     failed: "无法写入该记录；输出中不保留其任何部分。"
     no_eeg_channels: "没有可写入的 EEG 通道（EEG-BIDS 至少需要一个）；未转换。"
     markers_outside: "标记文件：部分标记超出已记录数据的时间范围，未写入 events.tsv。"
+    unit_unknown: "某通道没有 NeuroGrid 可识别的单位，而数据需要重新写入；未转换。"
     gbt_runs: "同一会话中同一任务有多条记录，但 scans.tsv 中没有能区分它们的采集时间；GB/T 47127 没有用于区分的运行标签；未转换。"
     gbt_eeglab: "BIDS 输入中的 EEGLAB 记录：无法为 GB/T 47127 重命名 .set 中引用的数据文件；请改为转换原始文件夹；未转换。"
   format:
@@ -821,6 +822,8 @@ issue:
     unreadable_container: "无法按该格式打开文件。"
     external_reference: "HDF5 容器引用了其他文件（外部链接、外部存储或虚拟数据集）；这些文件不会被打开（A-52）。"
     too_large: "文件头或其声明的内容超出大小上限（BrainVision 文件头 2 MB；EEGLAB 数据集 4 GB，或超过 4096 个未命名通道）。"
+  unit:
+    unknown: "文件头未给出 NeuroGrid 可识别的单位；数值按 µV 读取。"
   companion:
     data_file: "文件头中指定的数据文件缺失。"
     marker_file: "文件头中指定的标记文件缺失。"
@@ -853,6 +856,7 @@ check:
     same_set_per_task: "同一任务内各记录的通道组相同"
     count_consistent: "通道数一致"
     only_1005: "通道名在 10-20/10-10 范围内"
+    unit_known: "EEG 通道的单位可识别"
   impedance:
     documented: "阻抗已记录"
     max: "阻抗低于阈值"
@@ -1118,6 +1122,7 @@ report:
     not_streamable: "无法分块读取"
     clause_unknown: "未知（无法获取标准原文）"
     free_text: "自由文本（{n} 个字符）"
+    channels: "通道：{names}"
     no_threshold: "–（该规则没有阈值）"
     measured_presence: "–（无数值；该检查记录的是存在与否）"
     measured_see_reason: "–（未测量，见原因）"

@@ -24,6 +24,8 @@
     channel is not converted.
   - Electrode positions of EEGLAB (``chanlocs``) and BrainVision (``[Coordinates]`` of a cap file) may be
     template positions, so they are not written as measured (CapTrak) positions (A-05).
+  - BrainVision data that are written anew are scaled by the unit in the header; with an unknown unit the
+    recording is listed as not converted (A-127).
   - ``channels.tsv`` of an EDF/BDF recording takes sampling rate, unit and filter cutoffs per channel from the
     header instead of MNE's values for the whole file (A-04); a value the header does not give is n/a.
 - Each recording is converted on its own. If writing it fails, what it wrote is taken back (its files and its
@@ -60,10 +62,16 @@ from neurogrid.config import Config
 from neurogrid.io import ADAPTERS, ORPHAN_SUFFIXES
 from neurogrid.io.annotations import AnnotationsUnreadable, read_edf_tal
 from neurogrid.io.base import FormatAdapter, ModulePatch
-from neurogrid.io.brainvision import mne_read_raw_brainvision, mne_reading_without_locale
+from neurogrid.io.brainvision import (
+    microvolts_per_volt,
+    mne_read_raw_brainvision,
+    mne_reading_without_locale,
+    parse_vhdr,
+)
 from neurogrid.io.discover import FoundFile, scan
 from neurogrid.io.eeglab import epoched as eeglab_epoched
 from neurogrid.io.neuracle import data_files
+from neurogrid.io.units import microvolts
 from neurogrid.kernel import canonical
 from neurogrid.kernel.errors import InputError, NeuroGridError, UnsafePathError
 from neurogrid.kernel.provenance import sha256_file
@@ -97,6 +105,7 @@ _COPIED = "auto"  # MNE-BIDS copies the files
 _BRAINVISION = "BrainVision"  # MNE-BIDS writes the loaded data with pybv
 _COMPANIONS = {".vhdr": (".eeg", ".vmrk"), ".set": (".fdt",)}  # further files next to a written data file
 _EDF_SUFFIXES = (".edf", ".bdf")
+_VOLTAGE_TYPES = ("eeg", "eog", "ecg", "emg")  # MNE channel types with values in volts
 _MARKER_NUMBER = re.compile(r"[1-9]\d{0,8}")  # a marker code that is a plain positive number
 _CUTOFFS = (("low_cutoff", "HP"), ("high_cutoff", "LP"))  # channels.tsv column, EDF prefilter token
 # The date field of a 'New Segment' marker: its leading digits are zeroed, whatever follows them (spaces) and
@@ -579,6 +588,21 @@ def _open_raw(path: Path, item: FoundFile, recording: Recording, meta: Recording
     return raw
 
 
+def _scale_brainvision(raw: Any, header: Path) -> None:
+    """Scale the loaded voltage channels by the unit in the header where MNE took another one (A-127). Data
+    in an unknown unit are not written anew: the new file would state a unit nobody documented."""
+    units = [unit for _name, _reference_name, _resolution, unit in parse_vhdr(header).channels]
+    factors = microvolts_per_volt(header, raw)
+    kinds = raw.get_channel_types()
+    for index, (unit, factor, kind) in enumerate(zip(units, factors, kinds, strict=False)):
+        if kind not in _VOLTAGE_TYPES:
+            continue
+        if microvolts(unit) is None:
+            raise _NotConverted("convert.unit_unknown")
+        if factor != 1e6:
+            raw.apply_function(lambda values, by=factor / 1e6: values * by, picks=[index])
+
+
 def _write(
     root: Path,
     output: Path,
@@ -614,6 +638,8 @@ def _write(
             write_format = _BRAINVISION
         if write_format == _BRAINVISION:
             raw.load_data(verbose="error")
+            if item.suffix == ".vhdr":
+                _scale_brainvision(raw, source)
         if item.suffix in (".set", ".vhdr"):
             raw.set_montage(None)  # may be template positions; never written as measured CapTrak (A-05)
         if markers is not None:
@@ -866,9 +892,9 @@ def _cutoff(prefilter: str, token: str) -> str:
 
 
 def _unit(text: str) -> str:
-    """The unit as BIDS writes it. "?V" is "µV" from a recorder that writes ASCII (Neuracle, A-126)."""
+    """The unit as BIDS writes it: every spelling of µV as "µV" (io.units; "?V" from Neuracle, A-126)."""
     unit = text.strip()
-    return {"uV": "µV", "?V": "µV"}.get(unit, unit) or "n/a"
+    return "µV" if microvolts(unit) == 1.0 else unit or "n/a"
 
 
 def _edf_channels(path: Path, source: Path, recording: Recording, *, copied: bool) -> None:

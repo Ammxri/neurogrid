@@ -296,6 +296,9 @@ class _Formatter:
             names = self.sub_codes(finding.details.get("sub_codes"))
             if names:
                 parts.append(self.tr("report.validator.sub_codes", names=names))
+        if isinstance(finding.details.get("channels"), list):  # CORE-M04-06
+            names = self.names(finding.details["channels"], finding.details.get("channels_total"))
+            parts.append(self.tr("report.value.channels", names=names))
         parts.extend(self.ai_details(finding.details))
         if finding.message_key == f"check.{ACCESS_LOG_CHECK}":
             parts.extend(self.access_details(finding.details))

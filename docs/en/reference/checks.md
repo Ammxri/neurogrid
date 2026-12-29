@@ -183,6 +183,16 @@ Every check a rule pack may name in `check`, generated from the registry of this
 | Measured on | each EEG channel of a recording |
 | Built-in rules | [CORE-M04-01](rules.md#CORE-M04-01) |
 
+## channels.unit_known {#channels.unit_known}
+
+| | |
+|---|---|
+| Title | Unit of the EEG channels known |
+| Parameters | – |
+| Passes when | no deviation found |
+| Measured on | each unit of the EEG channels of a recording, as the file header gives it; channels.tsv settles a missing or unknown one only with µV |
+| Built-in rules | [CORE-M04-06](rules.md#CORE-M04-06) |
+
 ## consent.covered {#consent.covered}
 
 | | |

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import codecs
 import configparser
+import math
 import re
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
@@ -30,6 +31,7 @@ from typing import Any
 from neurogrid.io.base import HeaderInspection, HeaderUnreadable, ModulePatch, mne_read_check
 from neurogrid.io.channels import classify
 from neurogrid.io.identifying import looks_identifying, real_dates
+from neurogrid.io.units import microvolts
 from neurogrid.kernel.errors import InputError, UnsafePathError
 from neurogrid.kernel.safety import check_relative, is_link, read_limited, resolve_within
 from neurogrid.model.dataset import Channel, Recording
@@ -430,6 +432,18 @@ def mne_read_raw_brainvision(path: Path | str, **kwargs: Any) -> Any:
 
     with mne_reading_without_locale():
         return mne.io.read_raw_brainvision(path, **kwargs)
+
+
+def microvolts_per_volt(path: Path, raw: Any) -> list[float]:
+    """For each channel of ``raw`` the factor from MNE's volts to µV by the unit in the header (A-127): 1e6,
+    except where MNE does not know the unit and took it as V ("μV" with a Greek mu, "uv", any unknown text;
+    an unknown unit counts as µV, see io.units)."""
+    volts = [float(channel["range"]) for channel in raw.info["chs"]]  # per unit, as MNE read the header
+    units = [unit for _name, _reference_name, _resolution, unit in parse_vhdr(path).channels]
+    if len(units) != len(volts):
+        return [1e6] * len(volts)
+    factors = [(microvolts(unit) or 1.0) / taken for unit, taken in zip(units, volts, strict=True)]
+    return [1e6 if math.isclose(factor, 1e6) else factor for factor in factors]
 
 
 def _segment_date(marker: Path) -> bool:

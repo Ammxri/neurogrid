@@ -257,6 +257,15 @@ def _negative_header_size(folder: Path) -> None:
     path.write_bytes(bytes(raw))
 
 
+def _unknown_unit(folder: Path) -> None:
+    """CORE-M04-06: the unit field of the first signal holds a text that is no unit of a voltage (A-127)."""
+    path = folder / "rec_a.edf"
+    raw = bytearray(path.read_bytes())
+    start = 256 + int(raw[252:256]) * (16 + 80)
+    raw[start : start + 8] = b"furlong "
+    path.write_bytes(bytes(raw))
+
+
 ODDBALL_EVENTS_TSV = Path("sub-01") / "eeg" / "sub-01_task-oddball_events.tsv"
 
 
@@ -276,6 +285,7 @@ def _many_annotators(folder: Path) -> None:
 
 SETUPS.update(
     {
+        "unknown_unit": _annotation_copy(_unknown_unit),
         "annotation_marker_track": _annotation_copy(_marker_night),
         "annotation_empty_scorer": _annotation_copy(_empty_scorer),
         "annotation_negative_header": _annotation_copy(_negative_header_size),
@@ -337,6 +347,8 @@ CASES = [
     Case("CORE-M04-04", "bids_issues", Status.FAILED),
     Case("CORE-M04-05", "bids_ok", Status.PASSED),
     Case("CORE-M04-05", "bids_issues", Status.FAILED),
+    Case("CORE-M04-06", "bids_ok", Status.PASSED),
+    Case("CORE-M04-06", "edf_ok", Status.FAILED, setup="unknown_unit"),
     Case("CORE-M05-01", "bids_ok", Status.PASSED),
     Case("CORE-M05-01", "brainvision_ok", Status.PASSED),
     Case("CORE-M05-01", "bids_issues", Status.FAILED),

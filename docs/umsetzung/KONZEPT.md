@@ -330,6 +330,7 @@ rules:
 | CORE-M04-03 | gleicher Kanalsatz je Aufgabe | acquisition | warning | – | A-18 |
 | CORE-M04-04 | Kanalzahl konsistent | acquisition | warning | – | A-46 |
 | CORE-M04-05 | Name nur in 10-05 | acquisition | info | – | A-18 |
+| CORE-M04-06 | Einheit der EEG-Kanäle bekannt | acquisition | warning | – | A-127 |
 | CORE-M05-01 | Impedanz dokumentiert | acquisition | warning | – | PRD |
 | CORE-M05-02 | Impedanz unter Schwelle (nass) | acquisition | warning | 5 kΩ | PRD (T/GXDSL 008) |
 | CORE-M06-01 | Anteil schlechter Kanäle | acquisition | warning | kalibriert | PRD, A-44 |

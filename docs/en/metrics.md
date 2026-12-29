@@ -76,7 +76,9 @@ the header (for example 550 samples per 1.1 s = 500 Hz). Recordings with differe
 `standard_1005` (without a leading "EEG" and without reference endings such as REF, AVG; bipolar derivations
 count when both parts are standard names). `[metadata] channel_map` maps own labels. A name that exists only in
 10-05 gives a note. Further: electrode positions present, the same channel set for every task, the channel count
-in sidecar, `channels.tsv` and data file.
+in sidecar, `channels.tsv` and data file, and the unit of the EEG channels in the file header (V, mV, µV, nV). The
+signal metrics take a missing or unknown unit as µV; if it is another one, their values are wrong by a factor of
+1000 or more.
 
 <!-- BEGIN GENERATED thresholds M04 -->
 | Rule | Severity | Parameter | Origin |
@@ -86,6 +88,7 @@ in sidecar, `channels.tsv` and data file.
 | [CORE-M04-03](reference/rules.md#CORE-M04-03) Same channel set for each task | Warning | – | assumption A-18 (decision log) |
 | [CORE-M04-04](reference/rules.md#CORE-M04-04) Channel count is consistent | Warning | – | assumption A-46 (decision log) |
 | [CORE-M04-05](reference/rules.md#CORE-M04-05) Channel name is within 10-20/10-10 | Note | – | assumption A-18 (decision log) |
+| [CORE-M04-06](reference/rules.md#CORE-M04-06) Unit of the EEG channels is known | Warning | – | assumption A-127 (decision log) |
 <!-- END GENERATED -->
 
 ## M05 Impedance {#M05}

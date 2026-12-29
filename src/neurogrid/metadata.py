@@ -59,6 +59,7 @@ class RecordingMetadata:
     sidecar: dict[str, Any] = field(default_factory=dict)
     has_sidecar: bool = False
     channels_tsv: list[dict[str, str]] | None = None
+    header_units: tuple[str | None, ...] = ()  # per channel, before channels.tsv: the values are read in it
     entities: dict[str, Documented] = field(default_factory=dict)
 
     @property
@@ -349,6 +350,7 @@ def collect(
     )
 
     meta.channel_columns = _channel_columns(header, channel_rows or [], columns)
+    meta.header_units = tuple(ch.unit for ch in header.channels) if header is not None else ()
 
     if recording is not None:
         recording = _apply_defaults(recording, meta, defaults)

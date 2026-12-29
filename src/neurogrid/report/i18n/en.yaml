@@ -610,6 +610,7 @@ reason:
     failed: "The recording could not be written; nothing of it remains in the output."
     no_eeg_channels: "No EEG channel to write (EEG-BIDS needs at least one); not converted."
     markers_outside: "Marker file: some markers lie outside the recorded data and are missing in events.tsv."
+    unit_unknown: "A channel has no unit that NeuroGrid knows, and the data would have to be written anew; not converted."
     gbt_runs: "Several recordings of one task in one session without distinct acquisition times (scans.tsv); GB/T 47127 has no run label to tell them apart; not converted."
     gbt_eeglab: "EEGLAB recording of a BIDS input: the data file named inside the .set cannot be renamed for GB/T 47127; convert the raw folder instead; not converted."
   format:
@@ -820,6 +821,8 @@ issue:
     unreadable_container: "The file could not be opened as this format."
     external_reference: "The HDF5 container refers to other files (external link, external storage or virtual dataset); they are not opened (A-52)."
     too_large: "The header or the content it declares exceeds the size limit (BrainVision header 2 MB; EEGLAB data set 4 GB, or more than 4096 unnamed channels)."
+  unit:
+    unknown: "The file header gives no unit that NeuroGrid knows; the values were read as µV."
   companion:
     data_file: "The data file named in the header is missing."
     marker_file: "The marker file named in the header is missing."
@@ -852,6 +855,7 @@ check:
     same_set_per_task: "Same channel set per task"
     count_consistent: "Channel count consistent"
     only_1005: "Channel name within 10-20/10-10"
+    unit_known: "Unit of the EEG channels known"
   impedance:
     documented: "Impedance documented"
     max: "Impedance below the limit"
@@ -1117,6 +1121,7 @@ report:
     not_streamable: "not readable in blocks"
     clause_unknown: "unknown (norm text not accessible)"
     free_text: "free text ({n} characters)"
+    channels: "Channels: {names}"
     no_threshold: "– (this rule has no threshold)"
     measured_presence: "– (no numeric value; the check records presence or absence)"
     measured_see_reason: "– (not measured, see reason)"

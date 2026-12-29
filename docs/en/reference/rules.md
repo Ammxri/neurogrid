@@ -7,11 +7,11 @@ The rules of the built-in rule packs of this NeuroGrid version, generated from t
 
 | | |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Source | NeuroGrid core metrics (docs/<lang>/metrics.md) |
 | Source status | final |
 | Maps a norm (coverage measure) | no |
-| SHA-256 | `ae25a406b7275f4b5daf27c7ee9a5b9c22df03a285e598c83e5723b3f703dd12` |
+| SHA-256 | `b940e21725eff890b01608b62ab8304ef92a4c6a67e4cbc63d5d70b6c39438cc` |
 
 ### CORE-M01-01 {#CORE-M01-01}
 
@@ -206,6 +206,19 @@ The rules of the built-in rule packs of this NeuroGrid version, generated from t
 | Parameters | – |
 | Severity | Note |
 | Severity with --strict | Note |
+| Verification | automatic |
+
+### CORE-M04-06 {#CORE-M04-06}
+
+| | |
+|---|---|
+| Title | Unit of the EEG channels is known |
+| Clause | [M04](../metrics.md#M04) |
+| Phase | Acquisition |
+| Check | [channels.unit_known](checks.md#channels.unit_known) |
+| Parameters | – |
+| Severity | Warning |
+| Severity with --strict | Warning |
 | Verification | automatic |
 
 ### CORE-M05-01 {#CORE-M05-01}

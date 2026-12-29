@@ -1,4 +1,4 @@
-"""M02 Metadaten, M04 Kanalsatz und Montage, M05 Impedanz (PRD §12; A-03, A-04, A-18, A-46).
+"""M02 Metadaten, M04 Kanalsatz und Montage, M05 Impedanz (PRD §12; A-03, A-04, A-18, A-46, A-127).
 
 Values come from the merged metadata of each recording (neurogrid.toml > BIDS sidecars > header).
 """
@@ -12,6 +12,7 @@ from typing import Any
 
 from neurogrid.checks.context import CheckContext, RecordingState
 from neurogrid.io.channels import standard_name
+from neurogrid.io.units import microvolts
 from neurogrid.kernel.rules import (
     CheckSpec,
     Evaluation,
@@ -30,8 +31,11 @@ POSITIONS = "channels.positions"
 SAME_SET = "channels.same_set_per_task"
 COUNT = "channels.count_consistent"
 ONLY_1005 = "channels.only_1005"
+UNIT_KNOWN = "channels.unit_known"
 IMPEDANCE_DOCUMENTED = "impedance.documented"
 IMPEDANCE_MAX = "impedance.max"
+MAX_CHANNELS = 20  # channel names in the details of one finding (A-59)
+MAX_UNIT_CHARS = 20  # of a unit text that is shown: a BrainVision header sets no limit
 BIDS_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -57,6 +61,7 @@ SPECS = (
     CheckSpec(id=SAME_SET, evaluate=is_true),
     CheckSpec(id=COUNT, evaluate=_counts_consistent),
     CheckSpec(id=ONLY_1005, evaluate=is_true),
+    CheckSpec(id=UNIT_KNOWN, evaluate=is_true),
     CheckSpec(id=IMPEDANCE_DOCUMENTED, evaluate=_complete),
     CheckSpec(id=IMPEDANCE_MAX, evaluate=at_most("max_kohm"), params={"max_kohm": ParamSpec("number", 5)}),
 )
@@ -205,6 +210,35 @@ def measure_only_1005(ctx: CheckContext) -> list[Measurement]:
     return out
 
 
+def measure_unit_known(ctx: CheckContext) -> list[Measurement]:
+    """M04-06 (A-127): one measurement per recording and unit text of its EEG channels (subkey = the text in
+    the header, none if it is missing). The signal metrics scale the values by the unit in the header and take
+    a missing or unknown one as µV; that is confirmed only if channels.tsv gives µV."""
+    out: list[Measurement] = []
+    for rec in ctx.recordings:
+        if rec.annotations_only:
+            out.append(_annotations_only(rec, UNIT_KNOWN))
+            continue
+        if rec.recording is None:
+            out.append(_unreadable(rec, UNIT_KNOWN))
+            continue
+        groups: dict[tuple[str, bool], list[str]] = defaultdict(list)
+        for channel, unit in zip(rec.recording.channels, rec.metadata.header_units, strict=True):
+            if channel.type == "EEG":
+                known = microvolts(unit) is not None or microvolts(channel.unit) == 1.0
+                groups[((unit or "").strip()[:MAX_UNIT_CHARS], known)].append(channel.name)
+        if not groups:
+            out.append(_base(rec, UNIT_KNOWN, state="not_checkable", reason="signal.no_eeg_channels"))
+        for (unit, known), names in sorted(groups.items()):
+            details: dict[str, Any] = {}
+            if not known:
+                details = {"channels": names[:MAX_CHANNELS], "channels_total": len(names)}
+                if rec.recording.format != "FIF":  # there MNE gives the values in V
+                    details["issue"] = "unit.unknown"
+            out.append(_base(rec, UNIT_KNOWN, subkey=unit or None, value=known, details=details))
+    return out
+
+
 def measure_positions(ctx: CheckContext) -> list[Measurement]:
     """M04-02 (A-18): positions of the EEG channels documented (electrodes.tsv or the file)."""
     out: list[Measurement] = []
@@ -343,6 +377,7 @@ MEASURERS = {
     SAME_SET: measure_same_set,
     COUNT: measure_count,
     ONLY_1005: measure_only_1005,
+    UNIT_KNOWN: measure_unit_known,
     IMPEDANCE_DOCUMENTED: measure_impedance_documented,
     IMPEDANCE_MAX: measure_impedance_max,
 }

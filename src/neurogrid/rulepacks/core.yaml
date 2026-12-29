@@ -2,7 +2,7 @@
 # (docs/<lang>/metrics.md). Rule IDs follow CORE-Mxx-NN by design (documented exception to PACK-PHASE-NNN).
 # Further metrics are added phase by phase (KONZEPT.md §2.2).
 rulepack: core
-version: "1.0.0"
+version: "1.1.0"
 source: "NeuroGrid core metrics (docs/<lang>/metrics.md)"
 source_status: final
 norm: false
@@ -141,6 +141,15 @@ rules:
     phase: acquisition
     check: channels.only_1005
     severity: info
+    verification: automatic
+
+  - id: CORE-M04-06
+    clause: M04
+    title_zh: EEG 通道的单位可识别
+    title_en: Unit of the EEG channels is known
+    phase: acquisition
+    check: channels.unit_known
+    severity: warning
     verification: automatic
 
   - id: CORE-M05-01

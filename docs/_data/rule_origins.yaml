@@ -18,6 +18,7 @@ CORE-M04-02: {origin: assumption, ref: "A-18"}
 CORE-M04-03: {origin: assumption, ref: "A-18"}
 CORE-M04-04: {origin: assumption, ref: "A-46"}
 CORE-M04-05: {origin: assumption, ref: "A-18"}
+CORE-M04-06: {origin: assumption, ref: "A-127"}
 CORE-M05-01: {origin: spec, ref: "A-83"}
 CORE-M05-02: {origin: spec_second_hand, ref: "A-40"}
 CORE-M06-01: {origin: calibrated, ref: "A-20, A-44"}

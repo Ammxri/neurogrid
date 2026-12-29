@@ -8,7 +8,8 @@ Two sources:
   recording time, not the sample count (A-12, A-77). Only complete data records are read, so a truncated
   file is measured on the data it holds (M01-02 reports the truncation).
 - ``MneSignals`` reads BrainVision, EEGLAB and FIF through MNE with ``preload=False`` (EEGLAB with embedded
-  data is loaded by MNE as a whole, R14).
+  data is loaded by MNE as a whole, R14). BrainVision values get the unit of the header, not the one MNE
+  took (A-127).
 
 Both give µV as float64 and never load more than one block per channel.
 """
@@ -25,24 +26,18 @@ from typing import Any, Protocol
 
 import numpy as np
 
+from neurogrid.io.brainvision import microvolts_per_volt
 from neurogrid.io.edf import FIXED_HEADER_BYTES, SIGNAL_HEADER_BYTES, EdfHeader, parse_header
+from neurogrid.io.units import microvolts
 from neurogrid.model.dataset import Recording
 
-_UNIT_TO_UV = {
-    "uv": 1.0,
-    "µv": 1.0,
-    "μv": 1.0,
-    "microvolt": 1.0,
-    "mv": 1e3,
-    "v": 1e6,
-    "nv": 1e-3,
-}
 _TAL_ONSET = re.compile(rb"^([+-]\d+(?:\.\d+)?)\x14\x14")
 
 
 def unit_scale(unit: str | None) -> float:
-    """Factor from a header unit to µV; an empty or unknown unit is taken as µV (MNE does the same)."""
-    return _UNIT_TO_UV.get((unit or "").strip().lower(), 1.0)
+    """Factor from a header unit to µV; an empty or unknown unit is taken as µV (CORE-M04-06 reports it)."""
+    factor = microvolts(unit)
+    return 1.0 if factor is None else factor
 
 
 def unique_names(names: Sequence[str]) -> list[str]:
@@ -270,6 +265,10 @@ class MneSignals:
         present = set(self.raw.ch_names)
         names = [name for name in eeg_names if name in present]
         self._picks = [self.raw.ch_names.index(name) for name in names]
+        factors = [1e6] * len(self.raw.ch_names)  # MNE gives EEG in volts
+        if recording.format == "BrainVision":
+            factors = microvolts_per_volt(path, self.raw)
+        self._factors = np.array([factors[pick] for pick in self._picks], dtype=np.float64)
         floating = _floating_point(path, recording)
         channels = []
         for name in names:
@@ -289,7 +288,7 @@ class MneSignals:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             data = self.raw.get_data(picks=[self._picks[index]], start=start, stop=stop, verbose="error")
-        return np.asarray(data[0], dtype=np.float64) * 1e6  # MNE gives EEG in volts
+        return np.asarray(data[0], dtype=np.float64) * self._factors[index]
 
     def read_digital(self, index: int, start: int, stop: int) -> np.ndarray | None:
         return None
@@ -312,7 +311,7 @@ class MneSignals:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             data = self.raw.get_data(picks=[self._picks[i] for i in indices], start=start, stop=stop)
-        return np.asarray(data, dtype=np.float64) * 1e6
+        return np.asarray(data, dtype=np.float64) * self._factors[list(indices)][:, None]
 
     def time_s(self, index: int, sample: int) -> float:
         return sample / self._rate

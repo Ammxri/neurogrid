@@ -392,6 +392,10 @@ freigegeben: NeuroGrid liest die Markendatei `evt.bdf` der Aufnahmesoftware von 
 - **Nicht Teil dieser Entscheidung:** eine Warnung bei unbekannten Einheiten, der Schweregrad von CORE-M01-05 und die
   Bewertung von Kanälen nahe der Referenz (M06).
 
+**D-28 Warnung bei unbekannten Einheiten (29.12.2026).** Der Projektverantwortliche hat den Vorschlag des Leads
+freigegeben: NeuroGrid warnt, wenn es die Einheit eines EEG-Kanals nicht kennt (M04, NG-F01, NG-F02; Einzelheiten in
+A-127). Gebaut auf `dev`, ohne neue Veröffentlichung.
+
 ## Annahmen (Nicht-Blocker)
 
 **A-00 Nicht ausgefüllte Eingaben des Auftrags.** Ausgangslage: neues Projekt unter `Projekte/neurogrid`.
@@ -2303,3 +2307,26 @@ Status `open`, Wirkung `none` und der gewählten Lesart a:
 - **zh-Texte:** ein neuer Grund in der Sprachtabelle und die neuen Sätze in docs/zh; Selbstprüfung mit dem nächsten Paket nach
   A-112 vor der nächsten Veröffentlichung.
 - Freigabe: Umfang mit D-27; die Einzelheiten zur Kenntnis.
+
+## Annahmen aus der Warnung bei unbekannten Einheiten
+
+**A-127 Einheit der EEG-Kanäle** (M04, NG-F01, NG-F02; D-28).
+- **Anlass:** Die Signalmetriken lesen Werte ohne bekannte Einheit als µV. Das stand in keiner Ausgabe; bei einem falsch
+  geschriebenen „mV“ wären die Werte um den Faktor 1000 falsch.
+- **Regel CORE-M04-06** (Warnung, Paket `core` jetzt 1.1.0), weil die PRD `units` unter M04 führt: ein Ergebnis je
+  Aufnahme und Einheit, mit den betroffenen Kanälen (höchstens 20 Namen, dazu die Gesamtzahl).
+- **Bekannt** sind V, mV, µV und nV in Groß- und Kleinschreibung. Ein Zeichen außerhalb von ASCII oder „?“ vor „V“ gilt als
+  „µ“, weil kein anderer Vorsatz des Volt außerhalb von ASCII liegt; „µV“ in Latin-1 oder UTF-8 löst also keine Warnung aus.
+- **`channels.tsv`** klärt eine fehlende oder unbekannte Einheit im Dateikopf nur mit „µV“. Steht dort „mV“, bleibt die
+  Warnung, denn gelesen wurde als µV. Ganz fehlende Einheiten meldet weiterhin auch CORE-M02-01.
+- **Dabei gefundener Fehler:** Der Quelltext behauptete, MNE lese unbekannte Einheiten ebenfalls als µV. MNE nimmt V an, bei
+  BrainVision auch für „μV“ mit griechischem My und für „uv“. Die Amplituden solcher BrainVision-Aufnahmen waren deshalb
+  in `check` um den Faktor 10^6 zu groß, ebenso in den Dateien, die `convert` neu schreiben musste, weil MNE-BIDS die
+  Aufnahme nicht kopieren kann. Betroffen sind alle Versionen bis einschließlich v0.2.0. Jetzt gilt in beiden Fällen die
+  Einheit des Dateikopfs (`io.brainvision.microvolts_per_volt`).
+- **`convert`** schreibt BrainVision-Daten mit unbekannter Einheit nicht neu, sondern listet die Aufnahme als nicht
+  umgewandelt (`convert.unit_unknown`): Die neue Datei würde sonst eine Einheit nennen, die niemand dokumentiert hat.
+  Aufnahmen, die kopiert werden, bleiben Byte für Byte gleich.
+- **Nicht geprüft:** ein Widerspruch zwischen zwei bekannten Einheiten (Kopf „µV“, `channels.tsv` „mV“).
+- **zh-Texte:** Regeltitel, drei Meldungen und zwei Doku-Stellen; Selbstprüfung mit dem nächsten Paket nach A-112.
+- Freigabe: die Warnung mit D-28; die Korrektur der Skalierung und die übrigen Einzelheiten zur Kenntnis.
