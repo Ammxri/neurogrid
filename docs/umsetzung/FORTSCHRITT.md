@@ -195,6 +195,17 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-31 – README zuerst chinesisch, öffentlicher Beispielbericht (REP-00, UF-01, NG-F13, A-07; D-30)
+
+- **README (UF-01, A-07):** beginnt chinesisch, danach englisch. Neu: Bild und PDFs des Beispielberichts, Übersicht der Prüfungen und Regelpakete, Kurzstart mit `pip install neurogrid`, Adressen von PyPI, GitHub und Gitee, Bitte, keine Probandendaten in Issues hochzuladen.
+- **Beispielbericht (REP-00, NG-F13)** in `examples/`: fünf simulierte Aufnahmen von vier erfundenen Probanden mit absichtlichen Fehlern, geprüft mit `core`, `bids` und `yyt2029`; 21 Fehler, 19 Warnungen, darin 6 offene Nachweise; zh 35 Seiten, en 40 Seiten. Gedruckt mit 0.2.1 von PyPI (Windows 11, Python 3.12.15).
+- **Geprüft:** Der Datensatz entsteht zweimal bytegleich; zwei `check`-Läufe geben dieselben Befunde. Die PDFs enthalten keinen lokalen Pfad, keinen Namen und nicht den erfundenen Namenseintrag aus dem EDF-Kopf. Seiten in Auswahl angesehen (zh und en). Auf GitHub ohne Anmeldung: Bild, Links und Sprungmarken der README wirken, die Dateien gleichen den lokalen.
+- **Tests:** neu `tests/docs/test_example_report.py` (Links, PDFs, angekündigte Fehler, fehlende Nachweise); Wortlauttest, Lizenztest und zh-Prüfpaket kennen die neuen Dateien. Lokal grün: die betroffenen Tests, ruff, ruff format, mypy.
+- **zh-Texte:** README und `examples/README.md` aus den geprüften Formulierungen der Doku gebaut; die neuen Sätze hat der Lead gegen die englische Fassung und den Code gelesen (D-22). Eine Prüfung durch eine Muttersprachlerin oder einen Muttersprachler gab es nicht.
+- **CI auf 035b6e8:** ganz grün (`ci` 52808541109, `offline` 52808541552, `ci-integration` 52808541217).
+- **CI auf 74d5721** (Doku zu v0.2.1): ganz grün (`ci` 52777069895, `offline` 52777070072, `ci-integration` 52777069927).
+- **Offen:** Gitee und PyPI zeigen die neue README erst mit dem nächsten Release oder Push auf `main` (eigene Freigabe); für PyPI sind vorher die relativen Links zu lösen.
+
 ### 2026-12-30 – Korrektur-Release v0.2.1 veröffentlicht (V-02, NG-F01, NG-F02, TECH-08; D-29)
 
 - **Schritte**, je mit Freigabe des Projektverantwortlichen:

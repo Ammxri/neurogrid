@@ -572,6 +572,7 @@ Zeilen; Stand `181654e`: 540 Dateien, davon 111 unter `third_party`, 20 764 / 45
 | `src/neurogrid/schemas/*.schema.json` | öffentliche Schemas | `tools/gen_schemas.py` |
 | `src/neurogrid/vault/templates/pia.zh.md`, `pia.en.md` | Vorlagen der Folgenabschätzung (Platzhalter, A-94); die Vorlagen `roles.yaml`, `risks.yaml`, `retention.yaml` stehen in `vault/store.py` | von Hand; juristische Prüfung vor erster echter Verwendung (D-19) |
 | `tests/fixtures/synthetic/**` | 32 Fixture-Ordner | `tools/gen_fixtures.py` |
+| `examples/report.*.pdf`, `examples/report.zh.png` | öffentlicher Beispielbericht zh/en, Vorschaubild aus den Seiten 2 und 3 (D-30) | `tools/gen_example.py`, dann `check` und `report` mit NeuroGrid 0.2.1 von PyPI; das Bild von Hand aus dem PDF |
 | `src/neurogrid/report/fonts/*` + `fonts.json` | statische Noto-Sans-SC-Schnitte und Herkunft | `tools/build_fonts.py` |
 | `src/neurogrid/kernel/pdf_linux_packages.json` | apt-Pakete der Headless Shell (Debian 12, Ubuntu 22.04/24.04) | `tools/linux_pdf_packages.py --write` |
 | `docs/{en,zh}/reference/*.md`, generierte Blöcke in `metrics.md` | Registry, Regeln, Schwellen | `tools/gen_docs.py` |
@@ -3265,6 +3266,7 @@ Alle Werkzeuge laufen im `<Projektordner>` mit `& $PY tools\<name>.py` (PowerShe
 | `check_commit_ids.py` | Anforderungs-IDs in Commits seit `d81ad0c` (Merges übersprungen) und datierten FORTSCHRITT-Einträgen | `[--since REV] [--message-file F] [--no-history]` | 0 / 1 |
 | `coverage_gates.py` | Abdeckung je Gruppe aus `coverage json`: Kern ≥ 90 % (seit P6 mit `vault/`), Prüfer ≥ 80 %; seit P6 ohne die markierten Blöcke der anderen Plattform in `vault/_os.py`, eine Markierung anderswo lässt das Gate scheitern (A-90) | `coverage_gates.py <coverage.json> [--platform windows\|posix]` (Standard: die laufende Plattform; `--help` seit P6) | 0 / 1 |
 | `gen_fixtures.py` | synthetische Fixtures; Skalierungs-`results.json` (A-59) | `[--check]`, `--scale-results OUT [--recordings 1000] [--channels 64] [--typical]` | 0 / 1 |
+| `gen_example.py` | synthetischer Datensatz des öffentlichen Beispielberichts (D-30); die Befehle bis zum Bericht stehen in `examples/README.md` | `ORDNER` (leer oder neu) | 0 / 2 |
 | `gen_schemas.py` | JSON-Schemas aus Pydantic | `[--check]` | 0 / 1 |
 | `gen_montage_names.py` | Elektrodennamen aus MNE 1.13.2 einfrieren | `[--check]` | 0 / 1 |
 | `licenses.py` | Lizenz-Gate in eigenen venvs aus `uv.lock`; statische Komponentenprüfung | `[--groups runtime dev docs]`, `--components (--wheelhouse DIR … \| --download)`; `UV` nur für die venv-Stufen und nur, wenn uv nicht im PATH liegt; `--components` braucht kein uv | 0 / 1 / 2 (2 bei `--components`, wenn Dateien fehlen oder `notices.NoticeError` auftritt) |

@@ -412,6 +412,20 @@ ist v0.2.0 mit der Korrektur der Skalierung von BrainVision-Werten (NG-F01, NG-F
 - **Umsetzung, je Schritt freigegeben:** `main` (085c14d) am 29.12.2026; Tag `v0.2.1`, GitHub-Release, Gitee-Spiegel,
   Gitee-Release, TestPyPI und PyPI am 30.12.2026.
 
+## Entscheidungen vom 31.12.2026
+
+**D-30 README zuerst chinesisch, öffentlicher Beispielbericht (31.12.2026).** Der Projektverantwortliche hat den
+Vorschlag des Leads freigegeben (REP-00, UF-01, A-07).
+- **README:** zuerst Chinesisch, danach Englisch; am Anfang ein Bild des Berichts und die Links auf die PDFs.
+- **Beispielbericht:** `examples/` mit `report.zh.pdf`, `report.en.pdf`, Vorschaubild und Anleitung. Die Daten erzeugt
+  `tools/gen_example.py`; sie sind synthetisch, die Fehler darin sind Absicht. Kein fremder Datensatz, keine Daten
+  einer Person, kein Normtext.
+- **Version:** gedruckt mit dem veröffentlichten 0.2.1, damit Leser den Bericht mit dem Paket von PyPI wiederholen
+  können. Ein Bericht einer neuen Version ersetzt ihn erst mit deren Release.
+- **Ort:** `dev`, der Standardzweig auf GitHub. Gitee und PyPI zeigen den Stand von `main`; dorthin kommt beides mit
+  dem nächsten Release oder einem Push auf `main`, der eine eigene Freigabe braucht. Auf PyPI wirken relative Links
+  und Bilder nicht; das ist vor dem nächsten Release zu lösen.
+
 ## Annahmen (Nicht-Blocker)
 
 **A-00 Nicht ausgefüllte Eingaben des Auftrags.** Ausgangslage: neues Projekt unter `Projekte/neurogrid`.
