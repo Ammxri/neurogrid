@@ -163,6 +163,7 @@ def _forbidden() -> dict[str, list[re.Pattern[str]]]:
 def _texts_to_scan() -> list[tuple[str, str]]:
     disclaimers = [tables()[lang]["disclaimer"] for lang in LANGUAGES]
     sources = [*SRC.rglob("*.yaml"), *SRC.rglob("*.j2"), ROOT / "README.md", ROOT / "pyproject.toml"]
+    sources.append(ROOT / "examples" / "README.md")
     texts = []
     for path in sources:
         if path.name == "forbidden.yaml":
@@ -246,7 +247,7 @@ def _user_texts() -> list[tuple[str, str]]:
     README files and the messages of the install scripts, where they exist."""
     internal = ROOT / "docs" / "umsetzung"
     paths = [p for p in (ROOT / "README.md", ROOT / "mkdocs.yml") if p.is_file()]
-    for folder in (ROOT / "docs", ROOT / "packaging"):
+    for folder in (ROOT / "docs", ROOT / "packaging", ROOT / "examples"):
         paths += sorted(
             p
             for p in folder.rglob("*")

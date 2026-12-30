@@ -67,9 +67,10 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2026 Ammar Ahad", "The third-party copyright holders named in this file"]
 SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-NeuroGrid-Reproduced-Notices"
 
-# Sample data (CC BY 4.0)
+# Sample data and the example report made from synthetic data (CC BY 4.0). The PDFs embed parts of the report
+# fonts; the OFL does not extend to documents made with a font.
 [[annotations]]
-path = ["tests/fixtures/synthetic/**"]
+path = ["tests/fixtures/synthetic/**", "examples/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Ammar Ahad"
 SPDX-License-Identifier = "CC-BY-4.0"

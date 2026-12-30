@@ -4,7 +4,8 @@ One Markdown file lists, per source, every zh string with its source and key: th
 (message key; the command-line help cli.help.* and the errors errors.* are part of it), the zh rule titles of
 the built-in rule packs (rule ID), the zh validator texts (validator code), the zh documentation pages and
 the zh labels of the generated pages (page and line, or key), the zh lines of mkdocs.yml, the docs scripts,
-the README and the English rule pack page, the installer messages of install.ps1 and install.sh (line), the
+the README files, the example dataset and the English rule pack page, the installer messages of install.ps1
+and install.sh (line), the
 zh messages of tools/install_pdf_browser.py (message name), README.bundle.txt and the release notes (line),
 the zh word lists of the wording test (forbidden.yaml, statements.yaml; never displayed, listed so the
 reviewer can check them too), and the zh texts of the NeuroArena technical report (report.py, message name;
@@ -205,6 +206,8 @@ def sources(root: Path = ROOT) -> list[Source]:
         ),
         Source("docs/en/rulepacks.md", "zh examples in the English rule pack page", zh_lines, keyed=False),
         Source("README.md", "README", zh_lines, keyed=False),
+        Source("examples/README.md", "README of the example report", zh_lines, keyed=False),
+        Source("tools/gen_example.py", "texts of the example dataset", zh_lines, keyed=False),
         Source("packaging/install.ps1", "installer messages (Windows)", script_messages, keyed=False),
         Source("packaging/install.sh", "installer messages (Linux)", script_messages, keyed=False),
         Source("tools/install_pdf_browser.py", "messages of the PDF browser installer", python_messages),
