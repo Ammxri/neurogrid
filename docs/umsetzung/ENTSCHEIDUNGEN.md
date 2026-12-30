@@ -409,6 +409,8 @@ ist v0.2.0 mit der Korrektur der Skalierung von BrainVision-Werten (NG-F01, NG-F
 - **Weg:** Release-Zweig `release/v0.2.1` aus dem Tag `v0.2.0` (ef51772). Merge nach `main`, Tag, die Freigaben der
   Umgebungen `testpypi` und `pypi`, Gitee-Spiegel und Gitee-Release brauchen je Schritt eine eigene Freigabe (D-18,
   D-25).
+- **Umsetzung, je Schritt freigegeben:** `main` (085c14d) am 29.12.2026; Tag `v0.2.1`, GitHub-Release, Gitee-Spiegel,
+  Gitee-Release, TestPyPI und PyPI am 30.12.2026.
 
 ## Annahmen (Nicht-Blocker)
 

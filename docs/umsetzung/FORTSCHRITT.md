@@ -12,9 +12,9 @@ Stand P11: abgeschlossen (Ergebnisse 00f63a5, Phasencommit f103c85, CI auf f103c
 Stand P9: `dev` 5596a8d (Bereiche Register, Neueinwilligung, Paket und Vergleich; vor P7 und P8 vorgezogen nach D-13
 und D-19), CI grün (`ci` 41447040471, `offline` 41447040492, `ci-integration` 41447040527).
 Freigabemodus A. Git: `main` (Doku-Commit), Arbeitszweig `dev`, gepusht nach `https://github.com/Ammxri/neurogrid`
-(D-15; nur `dev`, D-09; zuletzt gepusht: `main` ef51772 und Tag `v0.2.0` am 29.11.2026, D-26, danach auf `dev` der Doku-Commit dazu und der zur CI von fc6c54c).
+(D-15; nur `dev`, D-09; zuletzt auf `main`: 085c14d am 29.12.2026 und Tag `v0.2.1` am 30.12.2026, D-29).
 Version auf `dev` 1.0.0.dev0 seit 8e9575f (D-19); v0.1.0 kam aus dem P5-Stand c4f240a plus den Korrekturen der
-Prüfungen (D-25), v0.2.0 aus dem Endstand von P8 (D-26), jeweils auf einem Release-Zweig.
+Prüfungen (D-25), v0.2.0 aus dem Endstand von P8 (D-26), v0.2.1 aus dem Tag `v0.2.0` (D-29), jeweils auf einem Release-Zweig.
 Stand P6: `dev` 0ffdd90, CI ganz grün (`ci` 41422859481, `offline` 41422859830); davor auf d50158b `ci` 41402168683
 rot nur an fünf Tests außerhalb der Bereiche, behoben in 2f2a5a5. Die volle Testsuite läuft nur in der CI (A-87);
 lokal liefen nur die betroffenen Tests (Zahlen in den Einträgen von P9 und P6). Stand P5: CI auf 27c3e90 ganz grün (`ci` 40680346160, `offline` 40680346176); G1-Endlauf
@@ -194,6 +194,25 @@ den Projektverantwortlichen.
   an den PNG.
 
 ## Verlauf
+
+### 2026-12-30 – Korrektur-Release v0.2.1 veröffentlicht (V-02, NG-F01, NG-F02, TECH-08; D-29)
+
+- **Schritte**, je mit Freigabe des Projektverantwortlichen:
+  - `main` per Fast-Forward von ef51772 auf 085c14d gepusht (29.12.); CI darauf ganz grün (`ci` 52590802709, `corpus` 52590802527, `docs` 52590802464, `ci-integration` 52590802410, `offline` 52590802245).
+  - Tag `v0.2.1` (annotiert) gepusht; `release.yml` 52666464851 ganz grün: Bau, Signatur, Reinräume, Testsuite, Entwurf. GitHub-Release vom Projektverantwortlichen veröffentlicht (10:03 UTC), acht Dateien.
+  - `mirror-gitee` 52726861088 lief mit der Veröffentlichung von selbst, grün. Gitee-Release vom Projektverantwortlichen angelegt.
+  - `publish-pypi` erst mit `testpypi` (52742893866), dann mit `pypi` (52766435264), beide grün; die Umgebungen gab der Projektverantwortliche frei.
+- **Geprüft:**
+  - GitHub-Release ohne Anmeldung: Prüfsummen und Signatur von Wheel, sdist und `SHA256SUMS`; Code gleich dem getaggten Commit. Die beiden Offline-Bündel nur über Erreichbarkeit, Größe und die Prüfsummen, die GitHub meldet.
+  - Wheel und sdist auf TestPyPI, PyPI und Gitee sind die Dateien der signierten `SHA256SUMS`; die Herkunftsnachweise auf TestPyPI und PyPI nennen `Ammxri/neurogrid` und `publish-pypi.yml`. PyPI führt 0.2.1 als neueste Version.
+  - Gitee: `main` und alle Tags wie auf GitHub; Titel, Text und die vier Anhänge des Gitee-Release stimmen.
+  - Installation in frischen Umgebungen (Windows 11, Python 3.12.15): von TestPyPI mit Abhängigkeiten von PyPI, danach von PyPI ohne Versionsangabe. Je 66 Pakete, verträglich, Version 0.2.1.
+  - Mit beiden Installationen: die 25 Tests der Korrektur bestanden (gegen das installierte Paket); `scan`, `check` und `report` (zh, en), dazu mit der von PyPI `manifest`, `verify` und `convert --to gbt47127`. Funde und Zusammenfassungen von `bids_ok` und `bids_issues` sind auf beiden Wegen gleich.
+  - Wirkung an derselben Aufnahme, 0.2.0 gegen 0.2.1, Einheit „μV“ mit griechischem My: `convert` schrieb mit 0.2.0 die Werte um den Faktor 10^6 zu groß, `check` wich in 8 von 127 Messwerten ab (M09b); mit 0.2.1 gleicht beides der Schreibweise „µV“. Unbekannte Einheit: 0.2.1 wandelt nicht um und meldet es (Exit 1).
+- **Nicht lokal geprüft:** Installation von PyPI unter Linux und mit Python 3.11 und 3.13; PDF und Nachweismappe (im Release-Lauf grün).
+- **Aufgeräumt:** Worktree `../neurogrid-release` (ohne Junctions, ohne eigene Dateien) und lokaler Zweig `release/v0.2.1` entfernt; sein Stand ist `main` mit dem Tag `v0.2.1`.
+- **CI auf d60bb2f** (Doku): ganz grün (`ci` 52500016011, `offline` 52500016008, `ci-integration` 52500015918).
+- **Nächster Schritt:** P10 wartet auf ISO/IEC TS 27571 (G-C, Kauf beim Projektverantwortlichen); danach P12.
 
 ### 2026-12-29 – Korrektur-Release v0.2.1 vorbereitet, nicht veröffentlicht (V-02, NG-F01, NG-F02; D-29)
 
@@ -1091,8 +1110,8 @@ den Projektverantwortlichen.
 P8 ist abgeschlossen (23b10d2, eccd800; CI siehe den Eintrag von P8), STOPP G2 ist entschieden (D-26, 29.11.2026).
 - **zh-Prüfung der Texte von P7 und P8:** erledigt (811d91c, A-124); die Versionsangaben folgen D-26 (A-125).
 - **v0.2.0:** veröffentlicht am 30.11.2026 (D-26): GitHub-Release, TestPyPI, PyPI, Gitee-Spiegel und Gitee-Release; Release-Zweig 07ac092 und ef51772, `main` ef51772.
-- **v0.2.1:** vorbereitet am 29.12.2026 (D-29), nur lokal auf `release/v0.2.1` (085c14d); Push nach `main`, Tag und Veröffentlichung warten je auf eine Freigabe.
+- **v0.2.1:** veröffentlicht am 30.12.2026 (D-29): GitHub-Release, Gitee-Spiegel und Gitee-Release, TestPyPI, PyPI; `main` und Tag auf 085c14d.
 - **P10:** wartet auf ISO/IEC TS 27571 (G-C); den Kauf macht der Projektverantwortliche (D-26).
 - **P12:** Die Abnahme mit der Matrix Zeile für Zeile folgt nach KONZEPT 5 auf P10.
 
-Beim Projektverantwortlichen: der Kauf von ISO/IEC TS 27571; juristische Prüfung der PIA-Vorlage vor der ersten echten Verwendung; echter Lauf der GitLab-Vorlage. v0.1.0 ist veröffentlicht (15.11.2026, D-25; Gitee 16.11.2026, TECH-08), v0.2.0 am 30.11.2026 (D-26; GitHub, PyPI und Gitee).
+Beim Projektverantwortlichen: der Kauf von ISO/IEC TS 27571; juristische Prüfung der PIA-Vorlage vor der ersten echten Verwendung; echter Lauf der GitLab-Vorlage. v0.1.0 ist veröffentlicht (15.11.2026, D-25; Gitee 16.11.2026, TECH-08), v0.2.0 am 30.11.2026 (D-26; GitHub, PyPI und Gitee), v0.2.1 am 30.12.2026 (D-29; GitHub, PyPI und Gitee).

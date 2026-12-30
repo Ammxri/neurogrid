@@ -12,7 +12,7 @@ NeuroGrid makes no statement about patients.
 NeuroGrid 是一个开源、本地、离线运行的工具，用于检查面向人工智能脑机接口产品的脑电数据集，
 将其转换为 EEG-BIDS，并生成中英文报告。它只说明数据集是否通过已加载规则包的各项检查。
 
-**Status:** under development towards version 1.0; the current release is version 0.2.0, on PyPI (`neurogrid`), GitHub and Gitee.
+**Status:** under development towards version 1.0; the current release is version 0.2.1, on PyPI (`neurogrid`), GitHub and Gitee.
 
 ## Usage (development version)
 
