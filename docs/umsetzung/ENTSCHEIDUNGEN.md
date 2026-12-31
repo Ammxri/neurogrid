@@ -425,6 +425,10 @@ Vorschlag des Leads freigegeben (REP-00, UF-01, A-07).
 - **Ort:** `dev`, der Standardzweig auf GitHub. Gitee und PyPI zeigen den Stand von `main`; dorthin kommt beides mit
   dem nächsten Release oder einem Push auf `main`, der eine eigene Freigabe braucht. Auf PyPI wirken relative Links
   und Bilder nicht; das ist vor dem nächsten Release zu lösen.
+- **Nachtrag vom selben Tag:** Der Projektverantwortliche hat den Push auf `main` und die Übertragung nach Gitee
+  freigegeben, ohne auf das nächste Release zu warten. `main` 7171ac5 enthält dieselben zwölf Dateien wie 035b6e8; Paket,
+  Version und Tag `v0.2.1` (085c14d) bleiben. PyPI zeigt weiter die Beschreibung aus 0.2.1. Ebenfalls freigegeben:
+  Kurzbeschreibung (zh/en) und die Themen `eeg`, `bci`, `bids`, `data-quality`, `medical-device` des GitHub-Repositorys.
 
 ## Annahmen (Nicht-Blocker)
 

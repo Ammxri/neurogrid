@@ -195,6 +195,16 @@ den Projektverantwortlichen.
 
 ## Verlauf
 
+### 2026-12-31 – README und Beispielbericht auf `main` und Gitee (REP-00, UF-01, A-07, TECH-08; D-30)
+
+- **`main` 7171ac5 (REP-00, UF-01):** ein Commit nach 085c14d, dieselben zwölf Dateien wie 035b6e8 auf `dev`; Quellcode, Regelpakete, Version, Sperrdatei und Workflows unverändert. Freigabe des Projektverantwortlichen für Push und Übertragung.
+- **Vor dem Push gegen den Code von 0.2.1 geprüft:** 508 Tests bestanden (Beispielbericht, Lizenzen, Wortlaut, Doku, zh-Prüfpaket, Bündel, Release-Prüfung), Vergleich mit den Normtexten 13 bestanden, ruff, ruff format, mypy. Übersprungen: zwei Tests von `test_notices.py`, denen im Arbeitsordner die Fremdpakete unter `.local/notices-wheels` fehlten; der Commit ändert daran nichts.
+- **CI auf 7171ac5:** ganz grün (`ci` 52892168194, `offline` 52892168350, `ci-integration` 52892168199, `docs` 52892168206, `corpus` 52892168211).
+- **Gitee (TECH-08):** `mirror-gitee` 52902267339 von Hand ohne Tag gestartet, grün, unter einer Minute. Geprüft: `main` auf 7171ac5, die drei Tags unverändert; README mit Bild und Tabellen, Links zeigen auf Dateien desselben Stands, die Sprungmarke zum englischen Teil wirkt; README, Beispielseite, Bild und beide PDFs bytegleich. Nicht angesehen: die Dateiansicht der PDFs, Gitee verlangte dort eine Sicherheitsabfrage.
+- **GitHub (A-07):** Kurzbeschreibung und fünf Themen eingetragen (D-30), ohne Anmeldung zurückgelesen. Auf Gitee ist die Kurzbeschreibung noch leer.
+- **CI auf 1eece01** (Doku): ganz grün (`ci` 52823118558, `offline` 52823118496, `ci-integration` 52823118444).
+- **Offen:** Beschreibung auf PyPI mit dem nächsten Release, vorher relative Links und Bild lösen; Kurzbeschreibung auf Gitee (Projektverantwortlicher).
+
 ### 2026-12-31 – README zuerst chinesisch, öffentlicher Beispielbericht (REP-00, UF-01, NG-F13, A-07; D-30)
 
 - **README (UF-01, A-07):** beginnt chinesisch, danach englisch. Neu: Bild und PDFs des Beispielberichts, Übersicht der Prüfungen und Regelpakete, Kurzstart mit `pip install neurogrid`, Adressen von PyPI, GitHub und Gitee, Bitte, keine Probandendaten in Issues hochzuladen.
