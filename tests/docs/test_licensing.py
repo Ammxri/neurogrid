@@ -331,6 +331,7 @@ def test_no_case_collision_with_licenses_folder() -> None:
         ("docs/zh/reference/rules.md", "CC-BY-4.0"),
         ("docs/_data/labels.zh.yaml", "CC-BY-4.0"),
         ("README.md", "CC-BY-4.0"),
+        ("examples/report.zh.pdf", "CC-BY-4.0"),
         ("DATA_SOURCES.md", "CC-BY-4.0"),
         ("THIRD_PARTY_NOTICES.txt", f"CC-BY-4.0 AND {REPRODUCED}"),
         ("tests/fixtures/synthetic/edf_ok/sub-01_task-rest_eeg.edf", "CC-BY-4.0"),
